@@ -103,8 +103,47 @@ export async function GET(request) {
       return NextResponse.json({ error: "Taller no encontrado" }, { status: 404 });
     }
 
-    const reminder = getReminderDefault(workshop);
-    const postWorkshop = getPostWorkshopDefault(workshop);
+    let reminder = getReminderDefault(workshop);
+    let postWorkshop = getPostWorkshopDefault(workshop);
+
+    // Cargar plantillas personalizadas guardadas si existen
+    const savedTemplates = await prisma.adminNote.findMany({
+      where: {
+        category: "workshop_comms",
+        title: {
+          in: [
+            `${workshopId}_reminder`,
+            `${workshopId}_post_workshop`,
+            "default_reminder",
+            "default_post_workshop",
+          ],
+        },
+      },
+    });
+
+    const savedReminder =
+      savedTemplates.find((t) => t.title === `${workshopId}_reminder`) ||
+      savedTemplates.find((t) => t.title === "default_reminder");
+    if (savedReminder) {
+      try {
+        const parsed = JSON.parse(savedReminder.content);
+        if (parsed.subject && parsed.bodyText) {
+          reminder = { subject: parsed.subject, body: parsed.bodyText };
+        }
+      } catch {}
+    }
+
+    const savedPost =
+      savedTemplates.find((t) => t.title === `${workshopId}_post_workshop`) ||
+      savedTemplates.find((t) => t.title === "default_post_workshop");
+    if (savedPost) {
+      try {
+        const parsed = JSON.parse(savedPost.content);
+        if (parsed.subject && parsed.bodyText) {
+          postWorkshop = { subject: parsed.subject, body: parsed.bodyText };
+        }
+      } catch {}
+    }
 
     const orders = await prisma.order.findMany({
       where: {
@@ -148,6 +187,60 @@ export async function POST(request) {
     }
 
     const body = await request.json();
+
+    // Guardar plantilla si la acción es save_template
+    if (body.action === "save_template") {
+      const { workshopId, type, subject, bodyText, saveAsDefault } = body;
+      if (!workshopId || !type || !subject || !bodyText) {
+        return NextResponse.json({ error: "Faltan campos para guardar" }, { status: 400 });
+      }
+
+      const noteTitle = `${workshopId}_${type}`;
+      const payload = JSON.stringify({ subject, bodyText });
+
+      const existing = await prisma.adminNote.findFirst({
+        where: { category: "workshop_comms", title: noteTitle },
+      });
+
+      if (existing) {
+        await prisma.adminNote.update({
+          where: { id: existing.id },
+          data: { content: payload },
+        });
+      } else {
+        await prisma.adminNote.create({
+          data: {
+            title: noteTitle,
+            category: "workshop_comms",
+            content: payload,
+          },
+        });
+      }
+
+      if (saveAsDefault) {
+        const defaultTitle = `default_${type}`;
+        const existingDefault = await prisma.adminNote.findFirst({
+          where: { category: "workshop_comms", title: defaultTitle },
+        });
+        if (existingDefault) {
+          await prisma.adminNote.update({
+            where: { id: existingDefault.id },
+            data: { content: payload },
+          });
+        } else {
+          await prisma.adminNote.create({
+            data: {
+              title: defaultTitle,
+              category: "workshop_comms",
+              content: payload,
+            },
+          });
+        }
+      }
+
+      return NextResponse.json({ success: true, message: "Plantilla guardada correctamente" });
+    }
+
     const { workshopId, type, subject, bodyText, isTest, testEmail } = body;
 
     if (!workshopId || !subject || !bodyText) {

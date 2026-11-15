@@ -57,6 +57,9 @@ export default function WorkshopGroupClient({ workshop, initialOrders }) {
   const [sendingComms, setSendingComms] = useState(false);
   const [commsFeedback, setCommsFeedback] = useState(null);
   const [testEmail, setTestEmail] = useState('hola@musicabalu.com');
+  const [savingTemplate, setSavingTemplate] = useState(false);
+  const [saveAsDefault, setSaveAsDefault] = useState(false);
+  const [saveSuccessMsg, setSaveSuccessMsg] = useState('');
 
   const parts = (workshop.dateText || '').split('|').map(s => s.trim());
   const schedulePart = parts[0] || workshop.dateText;
@@ -66,6 +69,8 @@ export default function WorkshopGroupClient({ workshop, initialOrders }) {
     setModalType(type);
     setLoadingTemplate(true);
     setCommsFeedback(null);
+    setSaveSuccessMsg('');
+    setSaveAsDefault(false);
     try {
       const res = await fetch(`/api/admin/workshop-comms?workshopId=${workshop.id}`);
       const data = await res.json();
@@ -80,6 +85,40 @@ export default function WorkshopGroupClient({ workshop, initialOrders }) {
       alert('Error de conexión');
     } finally {
       setLoadingTemplate(false);
+    }
+  };
+
+  const handleSaveTemplate = async () => {
+    setSavingTemplate(true);
+    setSaveSuccessMsg('');
+    try {
+      const res = await fetch('/api/admin/workshop-comms', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'save_template',
+          workshopId: workshop.id,
+          type: modalType,
+          subject,
+          bodyText,
+          saveAsDefault,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setSaveSuccessMsg(
+          saveAsDefault
+            ? '✅ Guardado para este taller y como plantilla por defecto'
+            : '✅ Cambios guardados para este taller'
+        );
+        setTimeout(() => setSaveSuccessMsg(''), 4000);
+      } else {
+        alert('Error al guardar: ' + (data.error || ''));
+      }
+    } catch (e) {
+      alert('Error de conexión al guardar plantilla');
+    } finally {
+      setSavingTemplate(false);
     }
   };
 
@@ -536,6 +575,61 @@ export default function WorkshopGroupClient({ workshop, initialOrders }) {
                   <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '6px' }}>
                     💡 Los marcadores <code>[Nombre Madre/Padre]</code>, <code>[Nombre del peque]</code> y <code>[Email]</code> se rellenarán con los datos reales de cada familia.
                   </div>
+                </div>
+
+                {/* Barra para Guardar Cambios de la Plantilla */}
+                <div style={{
+                  backgroundColor: '#f8fafc',
+                  border: '1.5px solid #cbd5e1',
+                  borderRadius: '12px',
+                  padding: '12px 16px',
+                  marginBottom: '18px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: '12px'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      onClick={handleSaveTemplate}
+                      disabled={savingTemplate}
+                      style={{
+                        backgroundColor: '#0f172a',
+                        color: 'white',
+                        border: 'none',
+                        padding: '9px 18px',
+                        borderRadius: '8px',
+                        fontWeight: '700',
+                        fontSize: '0.88rem',
+                        cursor: savingTemplate ? 'not-allowed' : 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        boxShadow: '0 2px 6px rgba(15, 23, 42, 0.15)'
+                      }}
+                    >
+                      <span>💾</span>
+                      <span>{savingTemplate ? 'Guardando...' : 'Guardar cambios'}</span>
+                    </button>
+
+                    <label style={{ fontSize: '0.84rem', color: '#475569', display: 'inline-flex', alignItems: 'center', gap: '6px', cursor: 'pointer', userSelect: 'none' }}>
+                      <input
+                        type="checkbox"
+                        checked={saveAsDefault}
+                        onChange={(e) => setSaveAsDefault(e.target.checked)}
+                        style={{ accentColor: '#00B2E3', width: '16px', height: '16px' }}
+                      />
+                      <span>Guardar también como plantilla por defecto para futuros talleres</span>
+                    </label>
+                  </div>
+
+                  {saveSuccessMsg && (
+                    <span style={{ fontSize: '0.88rem', color: '#16a34a', fontWeight: '800' }}>
+                      {saveSuccessMsg}
+                    </span>
+                  )}
                 </div>
 
                 {commsFeedback && (
