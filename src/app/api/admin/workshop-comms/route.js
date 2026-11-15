@@ -14,23 +14,44 @@ function getReminderDefault(workshop) {
   const addressPart = parts[1] || "";
 
   return {
-    subject: "🧸 Ya casi estamos: Este sábado nos vemos en el Taller de Música en Familia 🎵",
+    subject: "🧸 Este sábado nos vemos en el taller (¡y tenéis un mes de regalo en Musicabalú!) 🎵",
     body: `¡Hola, [Nombre Madre/Padre]!
 
-Quedan solo un par de días para compartir nuestro ratito de música en familia en ${workshop.title.replace(/^Taller en\s+/i, "")}.
+Quedan ya pocos días para compartir nuestro ratito de música en familia en ${workshop.title.replace(/^Taller en\s+/i, "")} con [Nombre del peque]. ¡Tengo muchísimas ganas de recibiros y vivir esta experiencia juntos!
 
-Te escribo este breve mensaje para recordarte los detalles de tu sesión y que podáis venir con toda la tranquilidad del mundo:
+Te escribo este mensaje con 3 cosas muy importantes para vuestra sesión:
 
-🗓️ Cuándo: ${schedulePart}
-📍 Dónde: ${addressPart.replace(/^📍\s*/, "")}
-👶 Peque: [Nombre del peque]
+---
 
-3 detallitos rápidos para la sesión:
-1. Puntualidad: Os recomiendo llegar unos 5-10 minutitos antes para entrar con calma y acomodarnos en el espacio.
-2. Ropa cómoda: Venid con ropa con la que os podáis mover a gusto. Entraremos al aula descalzos (en calcetines).
-3. Un solo adulto acompañante: Recordad que cada peque viene acompañado de un solo adulto (mamá, papá o alguien con quien tenga ese vínculo especial) para asegurar el aforo y la magia de la sesión.
+🎁 1. Vuestro Regalo: 1 Mes Completo en la Comunidad Musicabalú
+Para ir calentando motores y que vuestro peque empiece a familiarizarse con algunas de las melodías que cantaremos y jugaremos el sábado, os acabo de activar 1 MES GRATIS de acceso ilimitado a toda la plataforma familiar de Musicabalú (con todas las canciones, nanas, recitados y píldoras en vídeo).
 
-Venid con muchas ganas de jugar, cantar y dejaros llevar. ¡Estoy deseando conoceros y vivirlo juntos!
+Podéis entrar desde hoy mismo con este correo ([Email]) en:
+👉 https://musicabalu.com/login
+
+---
+
+🗓️ 2. Recordatorio de los datos de vuestro taller
+• Cuándo: ${schedulePart}
+• Dónde: ${addressPart.replace(/^📍\s*/, "")}
+• Peque: [Nombre del peque]
+
+---
+
+⚠️ 3. Indicaciones importantes para la sesión (Aviso acompañante)
+Recordad que cada peque viene acompañado de un solo adulto (mamá, papá, abuelo/a o alguien con quien tenga un vínculo afectivo cercano). 
+
+Si al final viene otra persona diferente a quien realizó la inscripción, por favor reenvíale este correo antes del sábado, ya que es fundamental que quien entre al aula conozca estas pautas básicas:
+
+• Puntualidad: Llegad unos 5-10 minutos antes para entrar con calma y quitarnos los zapatos sin prisas.
+• Ropa cómoda y sin calzado: Entraremos al aula descalzos (en calcetines), tanto peques como adultos.
+• Clima de escucha (espacio no verbal): Dentro del aula intentamos no hablar entre nosotros ni con el peque salvo que sea totalmente imprescindible. El habla distrae el oído musical infantil. Nos comunicamos cantando, con miradas, silencios y gestos.
+• Respeto al ritmo de cada niño: No forzamos a los peques a hacer nada, ni les movemos brazos o piernas para seguir ritmos ni les corregimos. Si quieren moverse libremente o quedarse observando, les dejamos su espacio.
+• Atención plena (sin móviles ni juguetes): Los teléfonos deben permanecer guardados y en silencio, y no está permitido hacer fotos ni vídeos durante la sesión para proteger la intimidad de los peques y mantener la magia del momento. Tampoco se introducen juguetes de casa.
+
+---
+
+Venid con muchas ganas de jugar, cantar y dejaros llevar. ¡Nos vemos este sábado!
 
 Un abrazo grande,
 Javi.`
@@ -40,24 +61,20 @@ Javi.`
 // Plantilla por defecto de Post-Taller (con la modificación aprobada por Javi)
 function getPostWorkshopDefault(workshop) {
   return {
-    subject: "💛 ¡Gracias por este sábado! (y un regalito para seguir con la música en casa)",
+    subject: "💛 ¡Gracias por este sábado! (y cómo seguir jugando con la música en casa)",
     body: `¡Hola, [Nombre Madre/Padre]!
 
 Quería darte las gracias de corazón por venir a compartir el taller de música este sábado con [Nombre del peque].
 
 Para mí fue un momento muy especial ver cómo los peques reaccionan al silencio, a los recitados y a las canciones cuando les damos ese espacio libre de pantallas y de ruido verbal. Espero que disfrutarais de ese ratito juntos tanto como yo disfruté compartiéndolo con vosotros.
 
-¿Os habéis quedado con ganas de más música?
-Varias familias me preguntabais el sábado cómo seguir haciendo esto en el día a día. Como ya te creamos tu acceso al inscribirte, tienes disponibles algunas de nuestras canciones abiertas en la web:
+¿Os habéis quedado con ganas de seguir jugando en casa?
+Recordad que tenéis todavía prácticamente todo vuestro MES DE REGALO activo en la Comunidad Musicabalú para seguir haciendo estas mismas canciones en vuestra rutina diaria:
 👉 https://musicabalu.com/login (con tu correo: [Email])
 
-Y si queréis tener toda la biblioteca completa (con todas las canciones y recitados que grabo y las píldoras formativas en vídeo) puedes unirte a nuestra Comunidad Familiar Musicabalú:
-* Cuota mensual: 3,90 € / mes (sin permanencia).
-* O plan anual: 39 € / año (2 meses de regalo).
+Allí tenéis todas las canciones que cantamos el sábado, nanas para la hora de dormir y pequeños juegos musicales en vídeo para hacer con pañuelos o masajes.
 
-👉 https://musicabalu.com/tienda
-
-Sea como sea, fue un auténtico placer compartir música con vosotros este fin de semana. ¡Espero que nos volvamos a encontrar muy pronto!
+Fue un auténtico placer compartir música con vosotros. ¡Espero que nos volvamos a encontrar muy pronto en el aula!
 
 Un abrazo con mucho ritmo,
 Javi.`
@@ -200,6 +217,45 @@ export async function POST(request) {
       },
       include: { user: true },
     });
+
+    // Si es recordatorio, activar automáticamente 1 mes gratis de suscripción completa (hasActiveSub = true, subExpiresAt = +30 días)
+    if (type === "reminder") {
+      const userIds = orders.map((o) => o.userId).filter(Boolean);
+      const emailsToActivate = orders
+        .map((o) => {
+          let extra = {};
+          try { extra = o.shippingData ? JSON.parse(o.shippingData) : {}; } catch {}
+          return (extra.email || o.user?.email || "").trim().toLowerCase();
+        })
+        .filter(Boolean);
+
+      const expiresDate = new Date();
+      expiresDate.setDate(expiresDate.getDate() + 30);
+
+      try {
+        if (userIds.length > 0) {
+          await prisma.user.updateMany({
+            where: { id: { in: userIds } },
+            data: {
+              hasActiveSub: true,
+              subExpiresAt: expiresDate,
+            },
+          });
+        }
+        if (emailsToActivate.length > 0) {
+          await prisma.user.updateMany({
+            where: { email: { in: emailsToActivate } },
+            data: {
+              hasActiveSub: true,
+              subExpiresAt: expiresDate,
+            },
+          });
+        }
+        console.log(`✅ Activado 1 mes de suscripción de regalo a ${emailsToActivate.length} familias del taller ${workshopId}`);
+      } catch (subErr) {
+        console.error("⚠️ Error activando suscripción de regalo a familias del taller:", subErr);
+      }
+    }
 
     let sentCount = 0;
     const errors = [];
