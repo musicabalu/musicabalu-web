@@ -24,6 +24,7 @@ async function runBackup() {
     waitlists: () => prisma.waitlist.findMany(),
     videoScripts: () => prisma.videoScript.findMany(),
     adminNotes: () => prisma.adminNote.findMany(),
+    giftCodes: () => prisma.giftCode.findMany(),
     activities: () => prisma.activity.findMany(),
     contentPills: () => prisma.contentPill.findMany(),
     activityLogs: () => prisma.activityLog.findMany(),
