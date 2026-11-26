@@ -100,7 +100,7 @@ export default async function BlogPostPage({ params }) {
           </h2>
           <p className={styles.ctaText}>
             Accede a nuestra biblioteca familiar con canciones sin letra en distintos modos y
-            métricas, recitados rítmicos y píldoras breves de ciencia y práctica musical para
+            métricas, recitados y píldoras breves de ciencia y práctica musical para
             compartir con tu peque cada semana.
           </p>
           <div className={styles.ctaButtons}>

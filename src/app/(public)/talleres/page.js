@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { PrismaClient } from "@prisma/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import TalleresBookingList from './TalleresBookingList';
 
 const prisma = new PrismaClient();
 
@@ -204,129 +205,7 @@ export default async function TalleresPage() {
               Elige tu sesión y reserva tu plaza
             </h2>
             
-            {activeWorkshops.length === 0 ? (
-              <p style={{ margin: '0 0 20px 0', color: '#64748b', fontStyle: 'italic' }}>
-                Ahora mismo no hay talleres programados. Síguenos en Instagram para enterarte de los próximos.
-              </p>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '560px', margin: '0 auto 32px auto' }}>
-                {activeWorkshops.map(w => {
-                  const parts = (w.dateText || '').split('|').map(s => s.trim());
-                  const schedulePart = parts[0] || w.dateText;
-                  const addressPart = parts[1] || null;
-                  const soldCount = countByWorkshopId[w.id] || 0;
-                  const isFull = w.isSoldOut || soldCount >= 10;
-
-                  if (isFull) {
-                    return (
-                      <a 
-                        key={w.id}
-                        href={`https://wa.me/34633715302?text=Hola%20Musicabalú,%20quería%20apuntarme%20a%20la%20lista%20de%20espera%20del%20taller%20${encodeURIComponent(w.title)}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        style={{ 
-                          display: 'flex', 
-                          flexDirection: 'column',
-                          backgroundColor: '#f1f5f9', 
-                          color: '#64748b', 
-                          padding: '18px 20px', 
-                          borderRadius: '14px', 
-                          textDecoration: 'none', 
-                          border: '2px dashed #cbd5e1',
-                          transition: 'transform 0.2s',
-                          alignItems: 'center'
-                        }}
-                      >
-                        <span style={{ fontWeight: '800', fontSize: '1.12rem', marginBottom: '6px', textDecoration: 'line-through', color: '#94a3b8' }}>{w.title}</span>
-                        <span style={{ fontSize: '0.95rem', marginBottom: addressPart ? '4px' : '10px', color: '#94a3b8' }}>🗓️ {schedulePart}</span>
-                        {addressPart && (
-                          <span style={{ fontSize: '0.88rem', marginBottom: '10px', color: '#94a3b8' }}>{addressPart}</span>
-                        )}
-                        <span style={{ backgroundColor: '#e2e8f0', color: '#475569', padding: '5px 14px', borderRadius: '20px', fontSize: '0.85rem', fontWeight: 'bold' }}>Taller Completo - Apuntarse a la lista de espera</span>
-                      </a>
-                    );
-                  }
-                  
-                  const checkoutHref =
-                    w.stripeLink && w.stripeLink.includes("stripe.com")
-                      ? w.stripeLink
-                      : `/api/workshop-checkout?workshopId=${w.id}`;
-
-                  const remainingSpots = Math.max(0, 10 - soldCount);
-
-                  return (
-                    <a 
-                      key={w.id}
-                      href={checkoutHref} 
-                      style={{ 
-                        display: 'flex', 
-                        flexDirection: 'column',
-                        backgroundColor: 'var(--color-cyan)', 
-                        color: 'white', 
-                        padding: '18px 20px', 
-                        borderRadius: '14px', 
-                        textDecoration: 'none', 
-                        boxShadow: '0 6px 14px rgba(0, 178, 227, 0.22)',
-                        transition: 'transform 0.2s',
-                        alignItems: 'center'
-                      }}
-                    >
-                      <span style={{ fontWeight: '800', fontSize: '1.15rem', marginBottom: '6px' }}>{w.title}</span>
-                      <span style={{ fontSize: '0.96rem', fontWeight: '600', marginBottom: addressPart ? '4px' : '10px' }}>🗓️ {schedulePart}</span>
-                      {addressPart && (
-                        <span style={{ fontSize: '0.88rem', opacity: '0.95', marginBottom: '10px' }}>{addressPart}</span>
-                      )}
-
-                      {remainingSpots <= 3 ? (
-                        <span style={{
-                          backgroundColor: '#fee2e2',
-                          color: '#991b1b',
-                          border: '1.5px solid #f87171',
-                          padding: '3px 12px',
-                          borderRadius: '999px',
-                          fontSize: '0.82rem',
-                          fontWeight: '800',
-                          marginBottom: '8px',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '4px'
-                        }}>
-                          🔴 {remainingSpots === 1 ? 'Queda 1 plaza' : `Quedan ${remainingSpots} plazas`}
-                        </span>
-                      ) : remainingSpots <= 5 ? (
-                        <span style={{
-                          backgroundColor: '#fef3c7',
-                          color: '#92400e',
-                          border: '1.5px solid #fbbf24',
-                          padding: '3px 12px',
-                          borderRadius: '999px',
-                          fontSize: '0.82rem',
-                          fontWeight: '800',
-                          marginBottom: '8px',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '4px'
-                        }}>
-                          🟡 Quedan {remainingSpots} plazas
-                        </span>
-                      ) : null}
-
-                      <span style={{
-                        backgroundColor: 'white',
-                        color: 'var(--color-dark)',
-                        padding: '6px 16px',
-                        borderRadius: '999px',
-                        fontSize: '0.88rem',
-                        fontWeight: '800',
-                        marginTop: '2px'
-                      }}>
-                        Reservar plaza →
-                      </span>
-                    </a>
-                  );
-                })}
-              </div>
-            )}
+            <TalleresBookingList workshops={activeWorkshops} countByWorkshopId={countByWorkshopId} />
             
             <Link 
               href="/" 

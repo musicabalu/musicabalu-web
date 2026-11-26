@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import React from 'react';
+import CentrosDianaList, { centrosDiana } from './CentrosDianaList';
 
 export const metadata = {
   title: 'Propuestas de Formaciones · Centros y Escuelas Infantiles | Admin Musicabalú',
@@ -80,6 +81,22 @@ export default function PropuestasFormacionesAdminPage() {
             <p style={{ margin: 0, fontSize: '0.9rem', color: '#64748b', lineHeight: '1.5' }}>
               Capacitamos a las educadoras en la MLT de Gordon, dotándolas de rutinas vivas sin pantallas y convirtiendo el centro en un <strong>Centro Colaborador Musicabalú</strong>.
             </p>
+            <a
+              href="#directorio-centros"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                marginTop: '10px',
+                fontSize: '0.82rem',
+                fontWeight: '800',
+                color: '#0284c7',
+                textDecoration: 'none',
+              }}
+            >
+              <span>📍</span>
+              <span>Ver {centrosDiana?.length || 20} centros homólogos a EMPI ↓</span>
+            </a>
           </div>
 
           <div style={{ backgroundColor: 'white', padding: '16px 18px', borderRadius: '14px', border: '1.5px solid #cbd5e1' }}>
@@ -104,7 +121,10 @@ export default function PropuestasFormacionesAdminPage() {
         </div>
       </section>
 
-      {/* 2. RESOLUCIÓN DE DUDAS ESTRATÉGICAS CLAVE */}
+      {/* 2. DIRECTORIO DE CENTROS DIANA (PERFIL EMPI EN TODA ESPAÑA) */}
+      <CentrosDianaList />
+
+      {/* 3. RESOLUCIÓN DE DUDAS ESTRATÉGICAS CLAVE */}
       <h2 style={{ fontSize: '1.6rem', color: '#0f172a', marginBottom: '18px', fontWeight: '800' }}>
         Resolución de Dudas Clave: Financiación, FUNDAE, CPR y Licencias
       </h2>
@@ -231,7 +251,7 @@ export default function PropuestasFormacionesAdminPage() {
 
       </div>
 
-      {/* 3. CATÁLOGO DE MODALIDADES DE PROPUESTAS */}
+      {/* 4. CATÁLOGO DE MODALIDADES DE PROPUESTAS */}
       <h2 style={{ fontSize: '1.6rem', color: '#0f172a', marginBottom: '18px', fontWeight: '800' }}>
         Las 4 Modalidades de Propuestas para Centros
       </h2>
@@ -404,7 +424,7 @@ export default function PropuestasFormacionesAdminPage() {
 
       </div>
 
-      {/* 4. PROTOCOLO OPERATIVO DE NEGOCIACIÓN PASO A PASO */}
+      {/* 5. PROTOCOLO OPERATIVO DE NEGOCIACIÓN PASO A PASO */}
       <section style={{
         backgroundColor: 'white',
         border: '1.5px solid #e2e8f0',

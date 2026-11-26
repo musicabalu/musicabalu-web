@@ -390,7 +390,7 @@ export default function GuiaAulaAdminPage() {
               2. Alternar Canciones y Recitados
             </h3>
             <p style={{ margin: 0, fontSize: '0.9rem', color: '#475569', lineHeight: 1.55 }}>
-              Los recitados rítmicos sin melodía (<em>El trenecito</em>, <em>Limpio, muevo, bailo</em>, <em>Chiqui Pan</em>) centran toda la atención del cerebro del bebé en el pulso y el movimiento sin saturarlo.
+              Los recitados sin melodía (<em>El trenecito</em>, <em>Limpio, muevo, bailo</em>, <em>Chiqui Pan</em>) centran toda la atención del cerebro del bebé en el pulso y el movimiento sin saturarlo.
             </p>
           </div>
 

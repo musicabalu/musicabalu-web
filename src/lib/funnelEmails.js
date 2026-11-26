@@ -155,7 +155,7 @@ export function getFunnelEmail(step, { name, email }) {
           <div style="background-color: #fef2f2; border-left: 4px solid #f87171; padding: 14px 18px; margin: 24px 0; border-radius: 8px;">
             <strong style="color: #991b1b; font-size: 16px;">El enfoque de Musicabalú es 100% natural y comunicativo:</strong><br/>
             <span style="color: #374151;">
-              A través de recitados rítmicos, canciones en diferentes modos musicales (no todo es el típico "do-re-mi" infantil) y movimiento libre, los peques absorben la música igual que aprendieron a decir "mamá" o "agua": jugando.
+              A través de recitados, canciones en diferentes modos musicales (no todo es el típico "do-re-mi" infantil) y movimiento libre, los peques absorben la música igual que aprendieron a decir "mamá" o "agua": jugando.
             </span>
           </div>
 

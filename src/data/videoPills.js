@@ -22,7 +22,7 @@ export const VIDEO_PILLS = [
     youtubeId: "9Qwq04kl11M",
     youtubeUrl: "https://youtube.com/shorts/9Qwq04kl11M",
     isFree: false,
-    ideaClave: "En Musicabalú no solo cantamos, ¡también recitamos! Usar recitados rítmicos sin notas musicales y canciones melódicas ricas nos permite trabajar el ritmo y la afinación de forma separada y clara. Esto evita que el cerebro del bebé se sature con estímulos simultáneos, permitiéndole interiorizar mucho mejor la estructura de la música.",
+    ideaClave: "En Musicabalú no solo cantamos, ¡también recitamos! Usar recitados sin notas musicales y canciones melódicas ricas nos permite trabajar el ritmo y la afinación de forma separada y clara. Esto evita que el cerebro del bebé se sature con estímulos simultáneos, permitiéndole interiorizar mucho mejor la estructura de la música.",
     aplicacionPractica: "Dedica pequeños ratos diferentes: un momento para jugar con rimas y ritmos hablados (usando 'pa-pa' o palmadas suaves), y otro momento independiente para cantar melodías tranquilas sin letra (usando 'pam-pam')."
   },
   {
@@ -102,5 +102,18 @@ export const VIDEO_PILLS = [
     isFree: false,
     ideaClave: "El contacto visual en la educación temprana comunica al niño que él es el destinatario de la música. Tu mirada es más potente que cualquier instrumento musical: activa de inmediato su atención, su seguridad afectiva y su capacidad natural de imitación.",
     aplicacionPractica: "Mírale a los ojos cuando cantes. Cada vez que hagas un juego de manos o una canción en casa, agáchate a su altura y mírale directo a los ojos. Conecta con la mirada y aprenderá e imitará la música muchísimo mejor."
+  },
+  {
+    id: 9,
+    numero: 9,
+    title: "Huevos fritos musicales (Juego de contrastes)",
+    categoria: "practica",
+    categoriaLabel: "Consejos Prácticos en Casa",
+    categoriaIcon: "🍳",
+    youtubeId: "DIS_gNvDf5c",
+    youtubeUrl: "https://youtube.com/shorts/DIS_gNvDf5c",
+    isFree: false,
+    ideaClave: "En este juego cocinamos unos «huevos fritos musicales» en una sartén con pelotitas blandas (o huevos sonoros y un pandero). La clave pedagógica está en el contraste: utilizamos una canción con dos secciones muy diferenciadas (en el vídeo usamos nuestra canción Cubana). La primera parte es rítmica y marcada, invitando a hacer un movimiento más vertical; la segunda parte se transforma en una melodía ondulante y suave, que nos lleva a un movimiento fluido continuo y circular. Experimentar este contraste en su propio cuerpo ayuda al niño a interiorizar el pulso, el peso y el flujo musical sin necesidad de explicaciones teóricas.",
+    aplicacionPractica: "Coge en casa una sartén pequeña y un par de pelotas blandas de tela o espuma (si tienes huevos sonoros o un pequeño pandero, ¡también genial!). Pon la «Canción cubana» de Musicabalú. Si ya te la sabes, cántala! (sin preocuparte de si tu peque la canta o no). En la primera parte, haz saltar los huevos en la sartén al ritmo de la música. Cuando escuches el cambio a la segunda parte más melódica, frena los saltos y haz movimientos circulares lentos y suaves, meciendo la sartén en el aire como si enfriaras la comida. ¡A tu peque le fascinará imitarte y anticipar cuándo llega el cambio de música!"
   }
 ];

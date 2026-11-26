@@ -520,13 +520,13 @@ export async function POST(request) {
 
         } else if (metadata.type === 'workshop' || metadata.productType === 'workshop') {
           // 4. Inscripción en Taller Familiar Pop-up
-          const targetEmail = session.customer_details?.email || session.customer_email;
-          const customerName = session.customer_details?.name || "Familia";
-          const customerPhone = session.customer_details?.phone || "No indicado";
+          const targetEmail = metadata.email || session.customer_details?.email || session.customer_email;
+          const customerName = metadata.adultName || session.customer_details?.name || "Familia";
+          const customerPhone = metadata.phone || session.customer_details?.phone || "No indicado";
           const childField = (session.custom_fields || []).find(f => f.key === "child_name");
           const birthField = (session.custom_fields || []).find(f => f.key === "child_birth_date");
-          const childName = childField?.text?.value || "Peque";
-          const childBirthDate = birthField?.text?.value || "";
+          const childName = metadata.childName || childField?.text?.value || "Peque";
+          const childBirthDate = metadata.childBirthDate || birthField?.text?.value || "";
           const childInfo = childBirthDate ? `${childName} (${childBirthDate})` : childName;
 
           let user = null;

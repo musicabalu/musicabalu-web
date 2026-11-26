@@ -295,6 +295,34 @@
   box-shadow: 0 6px 20px rgba(0,0,0,0.06);
 }
 
+.trackCardFree {
+  border: 1.5px solid #00B2E3;
+  background: white;
+  box-shadow: 0 4px 14px rgba(0, 178, 227, 0.08);
+}
+
+.trackCardFree:hover {
+  transform: translateY(-2px);
+  border-color: #0099c2;
+  box-shadow: 0 8px 24px rgba(0, 178, 227, 0.16);
+}
+
+.trackCardPlaying {
+  border-color: #10b981 !important;
+  background-color: #f0fdf4 !important;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.15) !important;
+}
+
+.freeBadge {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #bae6fd;
+}
+
 .lockedBadge {
   background: #f1f5f9;
   color: #64748b;
@@ -304,36 +332,6 @@
   border-radius: 999px;
 }
 
-/* Bloque Escaparate Tienda */
-.storeShowcase {
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  border: 1.5px solid #cbd5e1;
-  border-radius: 24px;
-  padding: 28px 24px;
-  margin-top: 36px;
-}
-
-.storeGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.storeItem {
-  background: white;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 20px;
-  text-align: center;
-  transition: all 0.2s ease;
-}
-
-.storeItem:hover {
-  transform: translateY(-3px);
-  border-color: #00B2E3;
-  box-shadow: 0 8px 20px rgba(0, 178, 227, 0.1);
-}
 
 /* Reproductor inferior fijo */
 .playerBar {

@@ -3,8 +3,10 @@
 import React, { useState, useEffect, useRef, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { VIDEO_PILLS } from '@/data/videoPills';
 import styles from './PaqueteRegalo.module.css';
 
+// Audios exclusivos diseñados para los instrumentos de la caja física
 const BOX_TRACKS = [
   {
     id: 'cancion-panuelos',
@@ -44,20 +46,15 @@ const BOX_TRACKS = [
   },
 ];
 
-const VIDEO_PILLS_PREVIEW = [
-  { numero: 1, title: 'Edwin Gordon y la MLT', desc: 'Cómo aprenden música los bebés de forma natural igual que el lenguaje hablado.' },
-  { numero: 2, title: '¿Por qué canciones y recitados?', desc: 'El valor de separar melodía de ritmo sin la distracción de la palabra.' },
-  { numero: 3, title: 'Música y lenguaje', desc: 'Conexión cerebral entre balbuceo vocal y vocabulario musical.' },
-  { numero: 4, title: 'El balbuceo musical', desc: 'Respuestas tempranas y cómo identificarlas en casa.' },
-  { numero: 5, title: 'Ritmo en brazos', desc: 'Juegos corporales y movimiento continuo de apego.' },
-  { numero: 6, title: 'Contrastar para dormir', desc: 'Uso de modos menores y nanas para regular el descanso.' }
-];
+// Canciones y recitados de muestra gratuitos de la Comunidad Musicabalú
+const FREE_TITLES = ['Cumbia Balú', 'Duérmete', 'Chiqui Pan', 'Cuando te diga'];
 
 function PaqueteRegaloContent({ allTracks }) {
   const searchParams = useSearchParams();
   const urlEmail = searchParams.get('email') || '';
   const urlName = searchParams.get('name') || '';
 
+  const [isMounted, setIsMounted] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [isUnlocked, setIsUnlocked] = useState(false);
@@ -66,25 +63,28 @@ function PaqueteRegaloContent({ allTracks }) {
   // Tabs: 'caja' | 'canciones' | 'recitados' | 'pildoras'
   const [activeTab, setActiveTab] = useState('caja');
 
-  // Reproductor de audio
-  const [currentTrackIndex, setCurrentTrackIndex] = useState(null);
+  // Reproductor unificado
+  const [currentAudio, setCurrentAudio] = useState(null); // { id, title, src, type }
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
 
-  // Modal para items bloqueados
+  // Modales
   const [showModal, setShowModal] = useState(false);
   const [modalTitle, setModalTitle] = useState('');
+  const [activeVideoModal, setActiveVideoModal] = useState(null);
 
   const audioRef = useRef(null);
 
-  // Comprobar si ya está desbloqueado
+  // Comprobar si ya está registrado en este dispositivo
   useEffect(() => {
-    const savedUnlocked = localStorage.getItem('musicabalu_caja_unlocked');
-    const savedEmail = localStorage.getItem('musicabalu_caja_email');
-    const savedName = localStorage.getItem('musicabalu_caja_name');
+    setIsMounted(true);
 
-    if (urlEmail || savedUnlocked === 'true' || savedEmail) {
+    const savedUnlocked = localStorage.getItem('musicabalu_caja_unlocked') === 'true';
+    const savedEmail = localStorage.getItem('musicabalu_caja_email') || '';
+    const savedName = localStorage.getItem('musicabalu_caja_name') || '';
+
+    if (urlEmail || savedUnlocked || savedEmail) {
       setIsUnlocked(true);
       setEmail(urlEmail || savedEmail || '');
       setName(urlName || savedName || '');
@@ -96,7 +96,7 @@ function PaqueteRegaloContent({ allTracks }) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             action: 'VISITA_PAQUETE_REGALO',
-            details: 'Acceso a /paquete-regalo desde email/QR',
+            details: 'Acceso a /paquete-regalo desde email',
             email: urlEmail
           })
         }).catch(() => {});
@@ -121,7 +121,7 @@ function PaqueteRegaloContent({ allTracks }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'DESBLOQUEO_PAQUETE_REGALO',
-          details: `Activó sus 3 audios de la caja (${name || 'Sin nombre'})`,
+          details: `Activó su caja regalo (${name || 'Sin nombre'})`,
           email
         })
       }).catch(() => {});
@@ -146,13 +146,13 @@ function PaqueteRegaloContent({ allTracks }) {
     return `${minutes}:${seconds.toString().padStart(2, '0')}`;
   };
 
-  const playBoxTrack = (idx) => {
-    if (idx < 0 || idx >= BOX_TRACKS.length) return;
-    const track = BOX_TRACKS[idx];
-    setCurrentTrackIndex(idx);
+  // Reproducción de cualquier audio (caja o comunidad gratuita)
+  const playAudio = (audioObj) => {
+    if (!audioObj || !audioObj.src) return;
+    setCurrentAudio(audioObj);
 
     if (audioRef.current) {
-      audioRef.current.src = track.src;
+      audioRef.current.src = audioObj.src;
       audioRef.current.currentTime = 0;
       const playPromise = audioRef.current.play();
       if (playPromise !== undefined) {
@@ -171,15 +171,15 @@ function PaqueteRegaloContent({ allTracks }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'REPRODUCIR_PAQUETE_REGALO',
-          details: track.title,
+          details: audioObj.title,
           email
         })
       }).catch(() => {});
     }
   };
 
-  const togglePlayBoxTrack = (idx) => {
-    if (currentTrackIndex === idx && audioRef.current) {
+  const togglePlayAudio = (audioObj) => {
+    if (currentAudio?.id === audioObj.id && audioRef.current) {
       if (isPlaying) {
         audioRef.current.pause();
         setIsPlaying(false);
@@ -191,12 +191,13 @@ function PaqueteRegaloContent({ allTracks }) {
       }
       return;
     }
-    playBoxTrack(idx);
+    playAudio(audioObj);
   };
 
   const toggleBottomPlay = () => {
-    if (!audioRef.current || currentTrackIndex === null) {
-      playBoxTrack(0);
+    if (!audioRef.current || !currentAudio) {
+      const first = BOX_TRACKS[0];
+      playAudio({ id: first.id, title: first.title, src: first.src, type: 'Caja' });
       return;
     }
     if (isPlaying) {
@@ -211,8 +212,23 @@ function PaqueteRegaloContent({ allTracks }) {
   };
 
   const handleNext = () => {
-    const nextIdx = currentTrackIndex !== null ? (currentTrackIndex + 1) % BOX_TRACKS.length : 0;
-    playBoxTrack(nextIdx);
+    // Si la pista actual es de la caja, pasa a la siguiente de la caja
+    const boxIdx = BOX_TRACKS.findIndex((t) => t.id === currentAudio?.id);
+    if (boxIdx !== -1) {
+      const nextIdx = (boxIdx + 1) % BOX_TRACKS.length;
+      const nextTrack = BOX_TRACKS[nextIdx];
+      playAudio({ id: nextTrack.id, title: nextTrack.title, src: nextTrack.src, type: 'Caja' });
+      return;
+    }
+
+    // Si es una pista gratuita de la comunidad
+    const freeCommunityTracks = (allTracks || []).filter((t) => FREE_TITLES.includes(t.title));
+    const commIdx = freeCommunityTracks.findIndex((t) => t.title === currentAudio?.title);
+    if (commIdx !== -1 && freeCommunityTracks.length > 0) {
+      const nextIdx = (commIdx + 1) % freeCommunityTracks.length;
+      const nextT = freeCommunityTracks[nextIdx];
+      playAudio({ id: nextT.title, title: nextT.title, src: nextT.url, type: nextT.type });
+    }
   };
 
   const handlePrev = () => {
@@ -220,8 +236,22 @@ function PaqueteRegaloContent({ allTracks }) {
       audioRef.current.currentTime = 0;
       return;
     }
-    const prevIdx = currentTrackIndex !== null ? (currentTrackIndex - 1 + BOX_TRACKS.length) % BOX_TRACKS.length : 0;
-    playBoxTrack(prevIdx);
+
+    const boxIdx = BOX_TRACKS.findIndex((t) => t.id === currentAudio?.id);
+    if (boxIdx !== -1) {
+      const prevIdx = (boxIdx - 1 + BOX_TRACKS.length) % BOX_TRACKS.length;
+      const prevTrack = BOX_TRACKS[prevIdx];
+      playAudio({ id: prevTrack.id, title: prevTrack.title, src: prevTrack.src, type: 'Caja' });
+      return;
+    }
+
+    const freeCommunityTracks = (allTracks || []).filter((t) => FREE_TITLES.includes(t.title));
+    const commIdx = freeCommunityTracks.findIndex((t) => t.title === currentAudio?.title);
+    if (commIdx !== -1 && freeCommunityTracks.length > 0) {
+      const prevIdx = (commIdx - 1 + freeCommunityTracks.length) % freeCommunityTracks.length;
+      const prevT = freeCommunityTracks[prevIdx];
+      playAudio({ id: prevT.title, title: prevT.title, src: prevT.url, type: prevT.type });
+    }
   };
 
   const handleSeek = (e) => {
@@ -232,17 +262,20 @@ function PaqueteRegaloContent({ allTracks }) {
     }
   };
 
-  const currentPlayingTrack = currentTrackIndex !== null ? BOX_TRACKS[currentTrackIndex] : null;
+  // Filtrado de canciones y recitados
+  const cancionesList = (allTracks || []).filter((t) => t.type === 'Canción');
+  const recitadosList = (allTracks || []).filter((t) => t.type === 'Recitado');
 
-  // Filtrado de pistas bloqueadas según pestaña
-  let lockedTracks = [];
-  if (activeTab === 'canciones') {
-    lockedTracks = (allTracks || []).filter((t) => t.type === 'Canción');
-  } else if (activeTab === 'recitados') {
-    lockedTracks = (allTracks || []).filter((t) => t.type === 'Recitado');
+  // Loading preventivo de hidratación
+  if (!isMounted) {
+    return (
+      <div style={{ maxWidth: '540px', margin: '60px auto', textAlign: 'center', color: '#64748b' }}>
+        🎁 Cargando tu espacio de música...
+      </div>
+    );
   }
 
-  // PANTALLA 1: Puerta de Entrada Exprés (Captura de Lead sin fricción)
+  // PANTALLA 1: Puerta de Entrada Exprés (Formulario Nombre + Email para activar la caja)
   if (!isUnlocked) {
     return (
       <div style={{ maxWidth: '640px', margin: '40px auto 80px' }}>
@@ -252,8 +285,8 @@ function PaqueteRegaloContent({ allTracks }) {
           <h1 style={{ fontSize: '1.9rem', fontWeight: '900', color: '#0f172a', margin: '0 0 12px 0' }}>
             ¡Te damos la bienvenida a Musicabalú!
           </h1>
-          <p style={{ color: '#475569', fontSize: '1rem', lineHeight: '1.6', margin: '0 0 28px 0' }}>
-            Introduce tu nombre y correo electrónico para activar las <strong>2 canciones y 1 recitado</strong> creados especialmente para los instrumentos de tu caja de regalo.
+          <p style={{ color: '#475569', fontSize: '1rem', lineHeight: '1.6', margin: '0 0 24px 0' }}>
+            Introduce tu nombre y correo electrónico para activar las <strong>2 canciones y 1 recitado</strong> de tu caja, junto a las <strong>muestras gratuitas</strong> de nuestra comunidad.
           </p>
 
           <form onSubmit={handleUnlockSubmit}>
@@ -278,14 +311,14 @@ function PaqueteRegaloContent({ allTracks }) {
           </form>
 
           <p style={{ color: '#94a3b8', fontSize: '0.8rem', marginTop: '16px', marginBottom: 0 }}>
-            🔒 Acceso directo sin contraseñas. Guardamos tu espacio para que siempre puedas volver.
+            🔒 Acceso directo sin contraseñas. Guardamos tu espacio para que siempre puedas volver desde este dispositivo.
           </p>
         </div>
       </div>
     );
   }
 
-  // PANTALLA 2: Plataforma Completa Integrada (Fórmula Embudo)
+  // PANTALLA 2: Plataforma Completa Desbloqueada
   return (
     <div>
       {/* Elemento de audio nativo */}
@@ -310,7 +343,7 @@ function PaqueteRegaloContent({ allTracks }) {
           {name ? `¡Hola, ${name}!` : '¡Hola, familia!'}
         </h1>
         <p className={styles.heroSub}>
-          Aquí tienes las <strong>2 canciones y 1 recitado</strong> diseñados para jugar con los pañuelos, huevos y saquitos de tu caja física. Pulsa cualquier botón y empieza a jugar con tu peque.
+          Aquí tienes las <strong>2 canciones y 1 recitado</strong> diseñados para jugar con los pañuelos, huevos y saquitos de tu caja, más las <strong>canciones, recitados y píldora en vídeo gratuitos</strong> de la comunidad.
         </p>
 
         {/* Explicación Pedagógica Gordon MLT */}
@@ -355,28 +388,6 @@ function PaqueteRegaloContent({ allTracks }) {
         </button>
       </div>
 
-      {/* Banner de desbloqueo Comunidad */}
-      <div className={styles.unlockBanner}>
-        <div style={{ flex: 1 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-            <span style={{ fontSize: '1.3rem' }}>✨</span>
-            <strong style={{ fontSize: '1.1rem', color: '#0f172a' }}>Comunidad Familiar Musicabalú</strong>
-          </div>
-          <p style={{ margin: 0, fontSize: '0.92rem', color: '#475569', lineHeight: '1.45' }}>
-            ¿Queréis más música para vuestra rutina? Desbloquea más de 50 canciones, nanas, recitados y píldoras en vídeo para disfrutar sin pantallas.
-          </p>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-          <div style={{ textAlign: 'right' }}>
-            <span style={{ fontSize: '1.4rem', fontWeight: '900', color: 'var(--color-cyan, #00B2E3)' }}>3,90 €</span>
-            <small style={{ color: '#64748b', fontSize: '0.85rem' }}> / mes</small>
-          </div>
-          <Link href="/tienda/sub_mensual" className={styles.btnDesbloquear}>
-            Desbloquear Todo →
-          </Link>
-        </div>
-      </div>
-
       {/* CONTENIDO SEGÚN PESTAÑA */}
 
       {/* 1. PESTAÑA: MI CAJA DE MÚSICA */}
@@ -404,9 +415,9 @@ function PaqueteRegaloContent({ allTracks }) {
 
           {/* Grilla de las 3 pistas de la caja */}
           <div className={styles.boxTracksGrid}>
-            {BOX_TRACKS.map((track, idx) => {
-              const isThisPlaying = currentTrackIndex === idx && isPlaying;
-              const isSelected = currentTrackIndex === idx;
+            {BOX_TRACKS.map((track) => {
+              const isThisPlaying = currentAudio?.id === track.id && isPlaying;
+              const isSelected = currentAudio?.id === track.id;
 
               return (
                 <div
@@ -439,7 +450,7 @@ function PaqueteRegaloContent({ allTracks }) {
                     </div>
 
                     <button
-                      onClick={() => togglePlayBoxTrack(idx)}
+                      onClick={() => togglePlayAudio({ id: track.id, title: track.title, src: track.src, type: 'Caja' })}
                       className={`${styles.playActionBtn} ${isThisPlaying ? styles.playActionBtnActive : ''}`}
                     >
                       <span>{isThisPlaying ? '⏸️' : '▶️'}</span>
@@ -464,116 +475,291 @@ function PaqueteRegaloContent({ allTracks }) {
             })}
           </div>
 
-          {/* ESCAPARATE DE LA TIENDA: Ampliar la Caja de Instrumentos */}
-          <div className={styles.storeShowcase}>
-            <div style={{ textAlign: 'center', maxWidth: '600px', margin: '0 auto' }}>
-              <span style={{ backgroundColor: '#e2e8f0', color: '#475569', fontSize: '0.75rem', fontWeight: '800', padding: '3px 12px', borderRadius: '999px', textTransform: 'uppercase' }}>
-                Tienda de Instrumentos
-              </span>
-              <h3 style={{ margin: '8px 0 6px 0', fontSize: '1.4rem', color: '#0f172a', fontWeight: '900' }}>
-                🧸 ¿Queréis ampliar la orquesta en casa?
+          {/* MUESTRAS GRATUITAS DE LA COMUNIDAD */}
+          <div style={{ marginTop: '36px', paddingTop: '28px', borderTop: '2px dashed #e2e8f0' }}>
+            <div style={{ marginBottom: '18px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', backgroundColor: '#e0f2fe', color: '#0369a1', padding: '4px 12px', borderRadius: '999px', fontSize: '0.8rem', fontWeight: '800', marginBottom: '8px' }}>
+                ✨ Muestras Abiertas Adicionales
+              </div>
+              <h3 style={{ margin: '0 0 6px 0', fontSize: '1.25rem', color: '#0f172a', fontWeight: '900' }}>
+                Audios y vídeo de la Comunidad incluidos en tu acceso
               </h3>
-              <p style={{ margin: 0, color: '#64748b', fontSize: '0.92rem', lineHeight: '1.5' }}>
-                Seleccionamos instrumentos acústicos de alta calidad, afinados y libres de plásticos estridentes, ideales para las manitas de tu peque.
+              <p style={{ margin: 0, fontSize: '0.92rem', color: '#64748b', lineHeight: '1.5' }}>
+                Además de las 3 pistas de tu caja, tienes acceso libre a estas 2 canciones, 2 recitados y 1 píldora en vídeo:
               </p>
             </div>
 
-            <div className={styles.storeGrid}>
-              <div className={styles.storeItem}>
-                <div style={{ fontSize: '2.4rem', marginBottom: '8px' }}>🔔</div>
-                <h4 style={{ margin: '0 0 6px 0', fontSize: '1.05rem', color: '#0f172a', fontWeight: '800' }}>Campanas Afinadas</h4>
-                <p style={{ margin: '0 0 14px 0', fontSize: '0.85rem', color: '#64748b', lineHeight: '1.4' }}>
-                  Afinación precisa diatónica para descubrir las notas tocando y experimentando.
-                </p>
-                <Link href="/tienda" style={{ color: '#00B2E3', fontWeight: '800', fontSize: '0.9rem', textDecoration: 'none' }}>
-                  Ver en la Tienda →
-                </Link>
-              </div>
+            <div className={styles.tracksGrid} style={{ marginBottom: '20px' }}>
+              {/* Canciones de muestra */}
+              {cancionesList.filter((t) => FREE_TITLES.includes(t.title)).map((track) => {
+                const isThisPlaying = currentAudio?.title === track.title && isPlaying;
+                const isSelected = currentAudio?.title === track.title;
+                return (
+                  <div
+                    key={track.title}
+                    onClick={() => togglePlayAudio({ id: track.title, title: track.title, src: track.url, type: 'Canción' })}
+                    className={`${styles.trackCard} ${styles.trackCardFree} ${isSelected ? styles.trackCardPlaying : ''}`}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                      <span style={{ fontSize: '0.8rem', fontWeight: '700', color: '#00B2E3', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                        🎵 Canción
+                      </span>
+                      <span className={styles.freeBadge}>
+                        {isThisPlaying ? '▶️ Sonando' : '✨ Muestra Gratuita'}
+                      </span>
+                    </div>
+                    <h4 style={{ margin: '0 0 14px 0', fontSize: '1.15rem', color: '#0f172a', fontWeight: '800' }}>
+                      {track.title}
+                    </h4>
+                    <span style={{ fontSize: '0.85rem', color: '#00B2E3', fontWeight: '700' }}>
+                      {isThisPlaying ? 'Pausar audio ⏸️' : 'Toca para reproducir ▶️'}
+                    </span>
+                  </div>
+                );
+              })}
 
-              <div className={styles.storeItem}>
-                <div style={{ fontSize: '2.4rem', marginBottom: '8px' }}>🪘</div>
-                <h4 style={{ margin: '0 0 6px 0', fontSize: '1.05rem', color: '#0f172a', fontWeight: '800' }}>Percusión Acústica</h4>
-                <p style={{ margin: '0 0 14px 0', fontSize: '0.85rem', color: '#64748b', lineHeight: '1.4' }}>
-                  Panderetas de madera natural, claves y crótalos respetuosos con su oído.
-                </p>
-                <Link href="/tienda" style={{ color: '#00B2E3', fontWeight: '800', fontSize: '0.9rem', textDecoration: 'none' }}>
-                  Ver en la Tienda →
-                </Link>
-              </div>
+              {/* Recitados de muestra */}
+              {recitadosList.filter((t) => FREE_TITLES.includes(t.title)).map((track) => {
+                const isThisPlaying = currentAudio?.title === track.title && isPlaying;
+                const isSelected = currentAudio?.title === track.title;
+                return (
+                  <div
+                    key={track.title}
+                    onClick={() => togglePlayAudio({ id: track.title, title: track.title, src: track.url, type: 'Recitado' })}
+                    className={`${styles.trackCard} ${styles.trackCardFree} ${isSelected ? styles.trackCardPlaying : ''}`}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                      <span style={{ fontSize: '0.8rem', fontWeight: '700', color: '#00B2E3', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                        🗣️ Recitado
+                      </span>
+                      <span className={styles.freeBadge}>
+                        {isThisPlaying ? '▶️ Sonando' : '✨ Muestra Gratuita'}
+                      </span>
+                    </div>
+                    <h4 style={{ margin: '0 0 14px 0', fontSize: '1.15rem', color: '#0f172a', fontWeight: '800' }}>
+                      {track.title}
+                    </h4>
+                    <span style={{ fontSize: '0.85rem', color: '#00B2E3', fontWeight: '700' }}>
+                      {isThisPlaying ? 'Pausar audio ⏸️' : 'Toca para reproducir ▶️'}
+                    </span>
+                  </div>
+                );
+              })}
 
-              <div className={styles.storeItem}>
-                <div style={{ fontSize: '2.4rem', marginBottom: '8px' }}>🎁</div>
-                <h4 style={{ margin: '0 0 6px 0', fontSize: '1.05rem', color: '#0f172a', fontWeight: '800' }}>Tarjetas Regalo</h4>
-                <p style={{ margin: '0 0 14px 0', fontSize: '0.85rem', color: '#64748b', lineHeight: '1.4' }}>
-                  Regala un año entero de música respetuosa a otra familia amiga.
-                </p>
-                <Link href="/regalo" style={{ color: '#00B2E3', fontWeight: '800', fontSize: '0.9rem', textDecoration: 'none' }}>
-                  Ver Opciones →
-                </Link>
-              </div>
+              {/* Píldora de muestra */}
+              {VIDEO_PILLS.filter((p) => p.isFree).map((p) => (
+                <div
+                  key={p.numero}
+                  onClick={() => setActiveVideoModal(p)}
+                  className={`${styles.trackCard} ${styles.trackCardFree}`}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
+                    <span style={{ fontWeight: '800', color: '#00B2E3', fontSize: '0.85rem' }}>
+                      🎬 Píldora #{p.numero}
+                    </span>
+                    <span className={styles.freeBadge}>✨ Vídeo Gratuito</span>
+                  </div>
+                  <h4 style={{ margin: '0 0 6px 0', fontSize: '1.05rem', color: '#0f172a', fontWeight: '800' }}>
+                    {p.title}
+                  </h4>
+                  <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748b', lineHeight: '1.4' }}>
+                    {p.ideaClave ? `${p.ideaClave.substring(0, 95)}...` : 'Consejos y pedagogía MLT'}
+                  </p>
+                  <div style={{ marginTop: '12px', fontSize: '0.82rem', fontWeight: '700', color: '#00B2E3' }}>
+                    ▶ Ver vídeo y consejos prácticos
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ textAlign: 'center', padding: '12px 16px', backgroundColor: '#f8fafc', borderRadius: '12px', border: '1px solid #e2e8f0', fontSize: '0.88rem', color: '#64748b' }}>
+              💡 <em>Puedes explorar todo el repertorio en las pestañas superiores (<strong>Canciones</strong>, <strong>Recitados</strong> y <strong>Píldoras</strong>).</em>
             </div>
           </div>
         </div>
       )}
 
-      {/* 2. PESTAÑA: PÍLDORAS MLT (VÍDEOS) */}
+      {/* 2. PESTAÑA: CANCIONES DE LA COMUNIDAD */}
+      {activeTab === 'canciones' && (
+        <div>
+          <div style={{ marginBottom: '18px', padding: '12px 16px', backgroundColor: '#eff6ff', borderRadius: '12px', border: '1px solid #bfdbfe', fontSize: '0.88rem', color: '#1e40af' }}>
+            💡 <strong>Muestras abiertas:</strong> Puedes escuchar gratis <em>Cumbia Balú</em> y <em>Duérmete</em>. El resto de canciones se desbloquean con la suscripción a la comunidad.
+          </div>
+          <div className={styles.tracksGrid}>
+            {cancionesList.map((track) => {
+              const isFree = FREE_TITLES.includes(track.title);
+              const isThisPlaying = currentAudio?.title === track.title && isPlaying;
+              const isSelected = currentAudio?.title === track.title;
+
+              return (
+                <div
+                  key={track.title}
+                  onClick={() => {
+                    if (isFree) {
+                      togglePlayAudio({ id: track.title, title: track.title, src: track.url, type: 'Canción' });
+                    } else {
+                      setModalTitle(track.title);
+                      setShowModal(true);
+                    }
+                  }}
+                  className={`${styles.trackCard} ${isFree ? styles.trackCardFree : styles.trackCardLocked} ${isSelected && isFree ? styles.trackCardPlaying : ''}`}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                    <span style={{ fontSize: '0.8rem', fontWeight: '700', color: isFree ? '#00B2E3' : '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                      🎵 Canción
+                    </span>
+                    {isFree ? (
+                      <span className={styles.freeBadge}>
+                        {isThisPlaying ? '▶️ Sonando' : '✨ Muestra Gratuita'}
+                      </span>
+                    ) : (
+                      <span className={styles.lockedBadge}>🔒 Comunidad</span>
+                    )}
+                  </div>
+
+                  <h4 style={{ margin: '0 0 14px 0', fontSize: '1.15rem', color: isFree ? '#0f172a' : '#64748b', fontWeight: '800' }}>
+                    {track.title}
+                  </h4>
+
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span style={{ fontSize: '0.85rem', color: isFree ? '#00B2E3' : '#94a3b8', fontWeight: '700' }}>
+                      {isFree ? (isThisPlaying ? 'Pausar audio ⏸️' : 'Toca para reproducir ▶️') : 'Toca para desbloquear 🔒'}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* 3. PESTAÑA: RECITADOS DE LA COMUNIDAD */}
+      {activeTab === 'recitados' && (
+        <div>
+          <div style={{ marginBottom: '18px', padding: '12px 16px', backgroundColor: '#eff6ff', borderRadius: '12px', border: '1px solid #bfdbfe', fontSize: '0.88rem', color: '#1e40af' }}>
+            💡 <strong>Muestras abiertas:</strong> Puedes escuchar gratis <em>Chiqui Pan</em> y <em>Cuando te diga</em>. El resto de recitados se desbloquean con la comunidad.
+          </div>
+          <div className={styles.tracksGrid}>
+            {recitadosList.map((track) => {
+              const isFree = FREE_TITLES.includes(track.title);
+              const isThisPlaying = currentAudio?.title === track.title && isPlaying;
+              const isSelected = currentAudio?.title === track.title;
+
+              return (
+                <div
+                  key={track.title}
+                  onClick={() => {
+                    if (isFree) {
+                      togglePlayAudio({ id: track.title, title: track.title, src: track.url, type: 'Recitado' });
+                    } else {
+                      setModalTitle(track.title);
+                      setShowModal(true);
+                    }
+                  }}
+                  className={`${styles.trackCard} ${isFree ? styles.trackCardFree : styles.trackCardLocked} ${isSelected && isFree ? styles.trackCardPlaying : ''}`}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                    <span style={{ fontSize: '0.8rem', fontWeight: '700', color: isFree ? '#00B2E3' : '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                      🗣️ Recitado
+                    </span>
+                    {isFree ? (
+                      <span className={styles.freeBadge}>
+                        {isThisPlaying ? '▶️ Sonando' : '✨ Muestra Gratuita'}
+                      </span>
+                    ) : (
+                      <span className={styles.lockedBadge}>🔒 Comunidad</span>
+                    )}
+                  </div>
+
+                  <h4 style={{ margin: '0 0 14px 0', fontSize: '1.15rem', color: isFree ? '#0f172a' : '#64748b', fontWeight: '800' }}>
+                    {track.title}
+                  </h4>
+
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span style={{ fontSize: '0.85rem', color: isFree ? '#00B2E3' : '#94a3b8', fontWeight: '700' }}>
+                      {isFree ? (isThisPlaying ? 'Pausar audio ⏸️' : 'Toca para reproducir ▶️') : 'Toca para desbloquear 🔒'}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* 4. PESTAÑA: PÍLDORAS MLT */}
       {activeTab === 'pildoras' && (
-        <div className={styles.tracksGrid}>
-          {VIDEO_PILLS_PREVIEW.map((p) => (
-            <div
-              key={p.numero}
-              onClick={() => {
-                setModalTitle(`Píldora #${p.numero}: ${p.title}`);
-                setShowModal(true);
-              }}
-              className={`${styles.trackCard} ${styles.trackCardLocked}`}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
-                <span style={{ fontWeight: '800', color: '#64748b', fontSize: '0.85rem' }}>🎬 Píldora #{p.numero}</span>
-                <span className={styles.lockedBadge}>🔒 Comunidad</span>
-              </div>
-              <h4 style={{ margin: '0 0 6px 0', fontSize: '1.05rem', color: '#1e293b', fontWeight: '800' }}>{p.title}</h4>
-              <p style={{ margin: 0, fontSize: '0.88rem', color: '#64748b', lineHeight: '1.4' }}>{p.desc}</p>
-            </div>
-          ))}
+        <div>
+          <div style={{ marginBottom: '18px', padding: '12px 16px', backgroundColor: '#eff6ff', borderRadius: '12px', border: '1px solid #bfdbfe', fontSize: '0.88rem', color: '#1e40af' }}>
+            💡 <strong>Muestra abierta:</strong> Puedes ver gratis la Píldora #5 <em>«Ritmo en brazos»</em> con su vídeo y consejos prácticos para casa.
+          </div>
+          <div className={styles.tracksGrid}>
+            {VIDEO_PILLS.map((p) => {
+              const isFree = p.isFree;
+
+              return (
+                <div
+                  key={p.numero}
+                  onClick={() => {
+                    if (isFree) {
+                      setActiveVideoModal(p);
+                    } else {
+                      setModalTitle(`Píldora #${p.numero}: ${p.title}`);
+                      setShowModal(true);
+                    }
+                  }}
+                  className={`${styles.trackCard} ${isFree ? styles.trackCardFree : styles.trackCardLocked}`}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
+                    <span style={{ fontWeight: '800', color: isFree ? '#00B2E3' : '#64748b', fontSize: '0.85rem' }}>
+                      🎬 Píldora #{p.numero}
+                    </span>
+                    {isFree ? (
+                      <span className={styles.freeBadge}>✨ Vídeo Gratuito</span>
+                    ) : (
+                      <span className={styles.lockedBadge}>🔒 Comunidad</span>
+                    )}
+                  </div>
+                  <h4 style={{ margin: '0 0 6px 0', fontSize: '1.05rem', color: isFree ? '#0f172a' : '#1e293b', fontWeight: '800' }}>
+                    {p.title}
+                  </h4>
+                  <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748b', lineHeight: '1.4' }}>
+                    {p.ideaClave ? `${p.ideaClave.substring(0, 95)}...` : 'Consejos y pedagogía MLT'}
+                  </p>
+                  <div style={{ marginTop: '12px', fontSize: '0.82rem', fontWeight: '700', color: isFree ? '#00B2E3' : '#94a3b8' }}>
+                    {isFree ? '▶ Ver vídeo y consejos' : 'Toca para desbloquear 🔒'}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 
-      {/* 3. PESTAÑAS: CANCIONES O RECITADOS BLOQUEADOS */}
-      {(activeTab === 'canciones' || activeTab === 'recitados') && (
-        <div className={styles.tracksGrid}>
-          {lockedTracks.map((track) => (
-            <div
-              key={track.title}
-              onClick={() => {
-                setModalTitle(track.title);
-                setShowModal(true);
-              }}
-              className={`${styles.trackCard} ${styles.trackCardLocked}`}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: '700', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                  {track.type}
-                </span>
-                <span className={styles.lockedBadge}>🔒 Comunidad</span>
-              </div>
-
-              <h4 style={{ margin: '0 0 14px 0', fontSize: '1.15rem', color: '#64748b', fontWeight: '800' }}>
-                {track.title}
-              </h4>
-
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.85rem', color: '#94a3b8', fontWeight: '600' }}>
-                  Toca para desbloquear 🔒
-                </span>
-              </div>
-            </div>
-          ))}
+      {/* Banner de desbloqueo Comunidad al pie de la página */}
+      <div className={styles.unlockBanner} style={{ marginTop: '40px', marginBottom: '80px' }}>
+        <div style={{ flex: 1 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+            <span style={{ fontSize: '1.3rem' }}>✨</span>
+            <strong style={{ fontSize: '1.1rem', color: '#0f172a' }}>Comunidad Familiar Musicabalú</strong>
+          </div>
+          <p style={{ margin: 0, fontSize: '0.92rem', color: '#475569', lineHeight: '1.45' }}>
+            ¿Queréis más música para vuestra rutina? Desbloquea más de 40 canciones, nanas, recitados y píldoras en vídeo para disfrutar sin pantallas.
+          </p>
         </div>
-      )}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+          <div style={{ textAlign: 'right' }}>
+            <span style={{ fontSize: '1.4rem', fontWeight: '900', color: 'var(--color-cyan, #00B2E3)' }}>3,90 €</span>
+            <small style={{ color: '#64748b', fontSize: '0.85rem' }}> / mes</small>
+          </div>
+          <Link href="/tienda/sub_mensual" className={styles.btnDesbloquear}>
+            Desbloquear Todo →
+          </Link>
+        </div>
+      </div>
 
       {/* Reproductor Flotante Inferior */}
-      {currentPlayingTrack && (
+      {currentAudio && (
         <div className={styles.playerBar}>
           <div className={styles.playerControls}>
             <button onClick={handlePrev} className={styles.playerNavBtn} title="Anterior">
@@ -589,12 +775,12 @@ function PaqueteRegaloContent({ allTracks }) {
 
           <div className={styles.playerTrackInfo}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-              <strong style={{ fontSize: '0.98rem', color: '#0f172a' }}>{currentPlayingTrack.title}</strong>
+              <strong style={{ fontSize: '0.98rem', color: '#0f172a' }}>{currentAudio.title}</strong>
               <button
                 onClick={() => {
                   if (audioRef.current) audioRef.current.pause();
                   setIsPlaying(false);
-                  setCurrentTrackIndex(null);
+                  setCurrentAudio(null);
                 }}
                 className={styles.playerCloseBtn}
               >
@@ -613,6 +799,55 @@ function PaqueteRegaloContent({ allTracks }) {
               />
               <span style={{ fontSize: '11px', color: '#64748b', minWidth: '32px' }}>{formatTime(duration)}</span>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal de Vídeo Gratuito para la Píldora MLT */}
+      {activeVideoModal && (
+        <div className={styles.modalOverlay} onClick={() => setActiveVideoModal(null)}>
+          <div className={styles.modalContent} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '680px' }}>
+            <button className={styles.modalCloseBtn} onClick={() => setActiveVideoModal(null)}>×</button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+              <span className={styles.freeBadge}>🎬 Píldora #{activeVideoModal.numero}</span>
+              <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: '700' }}>{activeVideoModal.categoriaLabel}</span>
+            </div>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: '900', color: '#0f172a', margin: '0 0 14px 0' }}>
+              {activeVideoModal.title}
+            </h3>
+
+            {/* Video Embed */}
+            {activeVideoModal.youtubeId && (
+              <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, borderRadius: '14px', overflow: 'hidden', marginBottom: '18px', backgroundColor: '#0f172a' }}>
+                <iframe
+                  src={`https://www.youtube.com/embed/${activeVideoModal.youtubeId}?autoplay=1`}
+                  title={activeVideoModal.title}
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+                />
+              </div>
+            )}
+
+            <div style={{ textAlign: 'left', backgroundColor: '#f8fafc', padding: '16px', borderRadius: '14px', border: '1px solid #e2e8f0', marginBottom: '18px' }}>
+              <div style={{ fontWeight: '800', color: '#0f172a', marginBottom: '4px', fontSize: '0.9rem' }}>
+                💡 Idea clave:
+              </div>
+              <p style={{ margin: '0 0 10px 0', fontSize: '0.88rem', color: '#475569', lineHeight: '1.5' }}>
+                {activeVideoModal.ideaClave}
+              </p>
+              <div style={{ fontWeight: '800', color: '#00B2E3', marginBottom: '4px', fontSize: '0.9rem' }}>
+                🎯 Aplicación práctica en casa:
+              </div>
+              <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569', lineHeight: '1.5' }}>
+                {activeVideoModal.aplicacionPractica}
+              </p>
+            </div>
+
+            <button onClick={() => setActiveVideoModal(null)} className={styles.btnSubmitGate} style={{ padding: '12px' }}>
+              Entendido, volver a las canciones
+            </button>
           </div>
         </div>
       )}

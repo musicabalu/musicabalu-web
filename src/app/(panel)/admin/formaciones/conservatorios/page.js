@@ -169,7 +169,7 @@ export default function ProgramasConservatoriosAdminPage() {
                 <span style={{ fontSize: '0.85rem', color: '#718096', fontWeight: 600 }}>2 horas</span>
               </div>
               <p style={{ margin: '0 0 8px 0', fontSize: '0.92rem', color: '#4a5568', lineHeight: 1.6 }}>
-                El cuerpo como primer instrumento: peso, flujo, espacio y tiempo (Análisis del Movimiento de Rudolf Laban). El movimiento continuo y fluido frente al pulso rígido o robótico. Métricas habituales (dobles y triples) vs. Métricas inusuales (amalgamas 5/8, 7/8). Patrones de macrobeats y microbeats. Los recitados rítmicos sin base armónica como herramienta de desarrollo de la percepción temporal.
+                El cuerpo como primer instrumento: peso, flujo, espacio y tiempo (Análisis del Movimiento de Rudolf Laban). El movimiento continuo y fluido frente al pulso rígido o robótico. Métricas habituales (dobles y triples) vs. Métricas inusuales (amalgamas 5/8, 7/8). Patrones de macrobeats y microbeats. Los recitados sin base armónica como herramienta de desarrollo de la percepción temporal.
               </p>
               <div style={{ fontSize: '0.82rem', color: '#718096' }}>
                 <strong>Conceptos clave:</strong> Laban Movement Analysis, Macro/Microbeats, Métricas inusuales, Flow & Weight.

@@ -2,11 +2,13 @@
 
 import React, { useState, useEffect } from 'react';
 import AudioPlayer from '@/components/AudioPlayer';
+import { ACTIVIDADES_FORMACION } from '@/data/formacionesActividades';
 
 export default function FormacionesPlataforma() {
   const [titulos, setTitulos] = useState({});
   const [activeTab, setActiveTab] = useState('apuntes');
   const [currentIndex, setCurrentIndex] = useState(null);
+  const [categoriaActividad, setCategoriaActividad] = useState('todas');
 
   useEffect(() => {
     // Leer el JSON estático de la carpeta public
@@ -38,6 +40,7 @@ export default function FormacionesPlataforma() {
 
   const tabs = [
     { id: 'apuntes', label: 'Apuntes', color: 'var(--color-green)' },
+    { id: 'actividades', label: '🎥 Actividades en Vídeo', color: '#805ad5' },
     { id: 'canciones', label: 'Canciones', color: 'var(--color-pink)' },
     { id: 'recitados', label: 'Recitados', color: 'var(--color-cyan)' },
     { id: 'karaokes', label: 'Karaokes', color: 'var(--color-yellow)' }
@@ -45,14 +48,19 @@ export default function FormacionesPlataforma() {
 
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
-    if (tabId === 'apuntes') {
+    if (tabId === 'apuntes' || tabId === 'actividades') {
+      const details = tabId === 'apuntes' ? 'Visualizó los Apuntes' : 'Visualizó Vídeos de Actividades';
       fetch('/api/activity', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'Plataforma', details: 'Visualizó los Apuntes' })
+        body: JSON.stringify({ action: 'Plataforma', details })
       }).catch(err => console.error(err));
     }
   };
+
+  const actividadesFiltradas = categoriaActividad === 'todas'
+    ? ACTIVIDADES_FORMACION
+    : ACTIVIDADES_FORMACION.filter(a => a.categoria === categoriaActividad);
 
   return (
     <div style={{ paddingBottom: currentIndex !== null ? '120px' : '40px', maxWidth: '1000px', margin: '0 auto' }}>
@@ -85,7 +93,7 @@ export default function FormacionesPlataforma() {
         ))}
       </div>
 
-      {/* Renderizado Condicional: Apuntes o Lista de Audios */}
+      {/* Renderizado Condicional: Apuntes, Actividades en Vídeo o Lista de Audios */}
       {activeTab === 'apuntes' ? (
         <div style={{ marginTop: '20px', borderRadius: '12px', overflow: 'hidden', boxShadow: 'var(--shadow-md)' }}>
           <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0 }}>
@@ -97,6 +105,168 @@ export default function FormacionesPlataforma() {
               allowFullScreen={true} 
               style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
             ></iframe>
+          </div>
+        </div>
+      ) : activeTab === 'actividades' ? (
+        <div style={{ marginTop: '20px' }}>
+          {/* Banner explicativo del dolor real y valor pedagógico */}
+          <div style={{
+            backgroundColor: '#faf5ff',
+            border: '2px solid #e9d8fd',
+            borderRadius: '16px',
+            padding: '20px 24px',
+            marginBottom: '24px',
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: '16px'
+          }}>
+            <span style={{ fontSize: '2rem', lineHeight: 1 }}>💡</span>
+            <div>
+              <h3 style={{ margin: '0 0 6px 0', fontSize: '1.15rem', color: '#581c87', fontWeight: '800' }}>
+                Videoteca de Actividades Prácticas de Aula
+              </h3>
+              <p style={{ margin: 0, color: '#6b21a8', fontSize: '0.92rem', lineHeight: '1.6' }}>
+                Sabemos que después del taller lo que más cuesta recordar es el detalle vivo de <strong>cómo se ejecutan las actividades</strong> con los niños (el movimiento, la colocación, los silencios y los apoyos), aunque estén escritas en los apuntes. Aquí tienes el paso a paso en vídeo de cada dinámica trabajada en la formación para consultar siempre que quieras antes de tus sesiones.
+              </p>
+            </div>
+          </div>
+
+          {/* Filtros por categoría */}
+          <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', marginBottom: '24px', flexWrap: 'wrap' }}>
+            {[
+              { id: 'todas', label: 'Todas las dinámicas' },
+              { id: 'movimiento', label: 'Movimiento y Espacio' },
+              { id: 'vocal', label: 'Exploración Vocal' },
+              { id: 'ritmo', label: 'Ritmo y Métrica' },
+              { id: 'rutinas', label: 'Rutinas de Aula' }
+            ].map(cat => (
+              <button
+                key={cat.id}
+                onClick={() => setCategoriaActividad(cat.id)}
+                style={{
+                  padding: '7px 16px',
+                  borderRadius: '20px',
+                  border: '1.5px solid',
+                  borderColor: categoriaActividad === cat.id ? '#805ad5' : '#e2e8f0',
+                  backgroundColor: categoriaActividad === cat.id ? '#805ad5' : 'white',
+                  color: categoriaActividad === cat.id ? 'white' : '#475569',
+                  fontSize: '0.85rem',
+                  fontWeight: '700',
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease'
+                }}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Grid de Actividades */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
+            {actividadesFiltradas.map(act => (
+              <div
+                key={act.id}
+                style={{
+                  backgroundColor: 'white',
+                  borderRadius: '16px',
+                  border: '1.5px solid #e2e8f0',
+                  padding: '22px',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.03)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  transition: 'transform 0.15s ease'
+                }}
+              >
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                    <span style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      backgroundColor: '#f3e8ff',
+                      color: '#6b21a8',
+                      fontSize: '0.78rem',
+                      fontWeight: '800',
+                      padding: '4px 10px',
+                      borderRadius: '999px'
+                    }}>
+                      <span>{act.categoriaIcon}</span>
+                      <span>{act.categoriaLabel}</span>
+                    </span>
+                    <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: '600' }}>
+                      ⏱️ {act.duracion}
+                    </span>
+                  </div>
+
+                  <h3 style={{ fontSize: '1.15rem', color: '#0f172a', margin: '0 0 10px 0', fontWeight: '800' }}>
+                    {act.numero}. {act.titulo}
+                  </h3>
+
+                  <p style={{ fontSize: '0.88rem', color: '#475569', lineHeight: '1.5', margin: '0 0 14px 0' }}>
+                    {act.descripcion}
+                  </p>
+
+                  <div style={{
+                    backgroundColor: '#f8fafc',
+                    borderRadius: '10px',
+                    padding: '12px 14px',
+                    marginBottom: '14px',
+                    border: '1px solid #f1f5f9'
+                  }}>
+                    <div style={{ fontSize: '0.8rem', color: '#64748b', marginBottom: '4px' }}>
+                      <strong>Material:</strong> {act.materiales}
+                    </div>
+                    <div style={{ fontSize: '0.8rem', color: '#64748b' }}>
+                      <strong>Referencia:</strong> {act.cancionAsociada}
+                    </div>
+                  </div>
+
+                  <div style={{ marginBottom: '14px' }}>
+                    <strong style={{ fontSize: '0.82rem', color: '#334155', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'block', marginBottom: '6px' }}>
+                      Paso a paso clave:
+                    </strong>
+                    <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.84rem', color: '#475569', lineHeight: '1.5' }}>
+                      {act.puntosClave.map((punto, i) => (
+                        <li key={i} style={{ marginBottom: '4px' }}>{punto}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Área de Reproductor o Estado del Vídeo */}
+                <div style={{ marginTop: '10px', paddingTop: '14px', borderTop: '1px solid #f1f5f9' }}>
+                  {act.youtubeId ? (
+                    <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, borderRadius: '10px', overflow: 'hidden' }}>
+                      <iframe
+                        src={`https://www.youtube.com/embed/${act.youtubeId}`}
+                        title={act.titulo}
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+                      />
+                    </div>
+                  ) : (
+                    <div style={{
+                      backgroundColor: '#f8fafc',
+                      border: '1px dashed #cbd5e1',
+                      borderRadius: '10px',
+                      padding: '14px',
+                      textAlign: 'center'
+                    }}>
+                      <div style={{ fontSize: '1.4rem', marginBottom: '4px' }}>🎬</div>
+                      <div style={{ fontSize: '0.85rem', fontWeight: '800', color: '#334155', marginBottom: '2px' }}>
+                        Cápsula en vídeo en preparación
+                      </div>
+                      <p style={{ margin: 0, fontSize: '0.78rem', color: '#64748b' }}>
+                        Estamos grabando y editando este contenido específico para formaciones. Consulta mientras tanto la guía y los apuntes.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       ) : (

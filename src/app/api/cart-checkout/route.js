@@ -69,7 +69,7 @@ export async function POST(request) {
       };
 
       if (isSubscription) {
-        const isAnnual = dbProd.id === 'sub_anual' || dbProd.name.toLowerCase().includes('anual') || dbProd.price >= 3000;
+        const isAnnual = dbProd.id === 'sub_anual' || dbProd.id === 'sub_anual_empi' || dbProd.name.toLowerCase().includes('anual') || dbProd.price >= 3000;
         priceData.recurring = { interval: isAnnual ? 'year' : 'month' };
       }
 

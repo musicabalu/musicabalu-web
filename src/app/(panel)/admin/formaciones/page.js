@@ -242,7 +242,7 @@ export default function FormacionesHubAdminPage() {
 
       </div>
 
-      {/* ARQUITECTURA TÉCNICA MULTI-CURSO */}
+      {/* ARQUITECTURA ESTRATÉGICA DE LOS 3 ACCESOS */}
       <section style={{
         backgroundColor: '#f8fafc',
         border: '1.5px solid #e2e8f0',
@@ -252,24 +252,42 @@ export default function FormacionesHubAdminPage() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
           <span style={{ fontSize: '1.3rem' }}>🧭</span>
           <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#0f172a', fontWeight: '800' }}>
-            Visión Técnica: Arquitectura de Formaciones en Musicabalú
+            Arquitectura Estratégica de Accesos: Formaciones vs. Comunidad vs. Centros
           </h3>
         </div>
-        <p style={{ color: '#475569', fontSize: '0.92rem', lineHeight: '1.6', margin: '0 0 14px 0' }}>
-          La plataforma online (<code>/formaciones/plataforma</code>) está diseñada de forma modular:
+        <p style={{ color: '#475569', fontSize: '0.92rem', lineHeight: '1.6', margin: '0 0 16px 0' }}>
+          Diferenciación de contenidos para evitar canibalización y maximizar el valor percibido por cada perfil:
         </p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
-          <div style={{ backgroundColor: 'white', padding: '12px 16px', borderRadius: '10px', border: '1px solid #cbd5e1' }}>
-            <strong style={{ color: 'var(--color-cyan, #00B2E3)', fontSize: '0.88rem', display: 'block', marginBottom: '2px' }}>🎵 Núcleo Compartido</strong>
-            <span style={{ fontSize: '0.82rem', color: '#64748b' }}>Biblioteca transversal de canciones y recitados comunes a todos los perfiles.</span>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
+          <div style={{ backgroundColor: 'white', padding: '16px 18px', borderRadius: '12px', border: '1.5px solid #cbd5e1' }}>
+            <strong style={{ color: '#805ad5', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
+              <span>🎓</span> 1. Formación Educadores
+            </strong>
+            <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.82rem', color: '#64748b', lineHeight: '1.6' }}>
+              <li><strong>Dossier / Apuntes teóricos</strong> completos en Google Slides.</li>
+              <li><strong>Kit de Audios:</strong> Canciones, recitados y karaokes usados en el curso.</li>
+              <li><strong>⭐ Videoteca de Actividades:</strong> Cápsulas en vídeo paso a paso para no olvidar cómo dinamizar cada juego en el aula.</li>
+            </ul>
           </div>
-          <div style={{ backgroundColor: 'white', padding: '12px 16px', borderRadius: '10px', border: '1px solid #cbd5e1' }}>
-            <strong style={{ color: 'var(--color-pink, #F4436C)', fontSize: '0.88rem', display: 'block', marginBottom: '2px' }}>📚 Apuntes por Colectivo</strong>
-            <span style={{ fontSize: '0.82rem', color: '#64748b' }}>Presentaciones de Google Slides y guías de aula diferenciadas según el curso activo.</span>
+          <div style={{ backgroundColor: 'white', padding: '16px 18px', borderRadius: '12px', border: '1.5px solid #cbd5e1' }}>
+            <strong style={{ color: 'var(--color-pink, #F4436C)', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
+              <span>🏡</span> 2. Familias (Comunidad)
+            </strong>
+            <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.82rem', color: '#64748b', lineHeight: '1.6' }}>
+              <li><strong>Repertorio completo y creciente:</strong> Todas las canciones y recitados del catálogo.</li>
+              <li><strong>Píldoras para el hogar:</strong> Consejos de vínculo, sueño, juego y crianza.</li>
+              <li><strong>Karaokes para cantar en casa:</strong> Melodía al piano para autonomía del peque.</li>
+            </ul>
           </div>
-          <div style={{ backgroundColor: 'white', padding: '12px 16px', borderRadius: '10px', border: '1px solid #cbd5e1' }}>
-            <strong style={{ color: '#805ad5', fontSize: '0.88rem', display: 'block', marginBottom: '2px' }}>🔐 Acceso Individual</strong>
-            <span style={{ fontSize: '0.82rem', color: '#64748b' }}>Cada educadora o alumno matriculado accede con su cuenta sin ver cursos no adquiridos.</span>
+          <div style={{ backgroundColor: 'white', padding: '16px 18px', borderRadius: '12px', border: '1.5px solid #cbd5e1' }}>
+            <strong style={{ color: 'var(--color-cyan, #00B2E3)', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
+              <span>🏫</span> 3. Licencia de Centro
+            </strong>
+            <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.82rem', color: '#64748b', lineHeight: '1.6' }}>
+              <li><strong>Todo el repertorio musical</strong> de aula (audios + karaokes).</li>
+              <li><strong>Guía de Centro / Programación:</strong> Secuencia didáctica anual.</li>
+              <li><strong>Palanca de formación:</strong> Para acceder a la metodología viva y vídeos de actividades, se contrata la formación de claustro.</li>
+            </ul>
           </div>
         </div>
       </section>

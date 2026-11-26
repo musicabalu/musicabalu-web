@@ -12,7 +12,7 @@ Una melodía con carácter solemne y misterioso, perfecta para explorar el peso 
 💡 Idea para jugar en casa: Convertíos en una manada de elefantes por el salón; dad pisadas pesadas y firmes sintiendo el pulso en el suelo, y balancead los brazos como trompas lentas.
 👉 Escúchala aquí: https://musicabalu.com/comunidad/canciones
 
-🗣️ DOS NUEVOS RECITADOS RÍTMICOS:
+🗣️ DOS NUEVOS RECITADOS:
 1️⃣ "La esponja" (Métrica triple)
 Un ritmo continuo, fluido y ondulante que invita a la relajación y al movimiento circular.
 💡 Idea para jugar en casa: Perfecto para la hora del baño o el masaje. Acompaña el recitado deslizando la esponja o tus manos suavemente por sus brazos y espalda al compás.
@@ -33,7 +33,7 @@ export default function AdminComunicacionesPage() {
   const [loadingLists, setLoadingLists] = useState(true);
 
   const [audience, setAudience] = useState("comunidad"); // comunidad | presencial
-  const [subject, setSubject] = useState("🎵 Novedades de este viernes: Soy un elefante y dos recitados rítmicos 💛");
+  const [subject, setSubject] = useState("🎵 Novedades de este viernes: Soy un elefante y dos recitados 💛");
   const [bodyText, setBodyText] = useState(DEFAULT_FRIDAY_TEMPLATE);
   const [testEmail, setTestEmail] = useState("hola@musicabalu.com");
 
@@ -246,7 +246,7 @@ export default function AdminComunicacionesPage() {
             <button
               type="button"
               onClick={() => {
-                setSubject("🎵 Novedades de este viernes: Soy un elefante y dos recitados rítmicos 💛");
+                setSubject("🎵 Novedades de este viernes: Soy un elefante y dos recitados 💛");
                 setBodyText(DEFAULT_FRIDAY_TEMPLATE);
               }}
               style={{

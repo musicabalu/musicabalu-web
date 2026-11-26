@@ -79,7 +79,7 @@ export default function BlogIndexPage() {
           </h2>
           <p className={styles.ctaText}>
             En la <strong>Comunidad Musicabalú</strong> encontrarás todas nuestras canciones
-            originales en distintos modos y métricas, recitados rítmicos y píldoras breves en
+            originales en distintos modos y métricas, recitados y píldoras breves en
             vídeo para disfrutar en familia desde solo 3,90 €/mes.
           </p>
           <div className={styles.ctaButtons}>

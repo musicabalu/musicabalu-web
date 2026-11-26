@@ -737,60 +737,164 @@ export const estrategiaHtml = `<!DOCTYPE html>
     <li><strong>El salto al formato Híbrido/Online:</strong> Aprovechar las presenciales para grabar material audiovisual. Esto permitirá crear un producto empaquetado (vídeos + 1 tutoría mensual en Zoom) vendible a toda España y Latinoamérica con un margen del 100%.</li>
   </ul>
   
-  <h4>Base de Datos Inicial de Prospectos de Proximidad (Pedagogías Activas)</h4>
-  <p>Centros y escuelas infantiles de referencia que apuestan por metodologías activas (Montessori, Waldorf, Reggio Emilia, escuelas vivas), con comunidades de familias altamente implicadas y salas diáfanas idóneas para acoger la formación:</p>
+  <h4>Directorio Estratégico de Centros Homólogos a EMPI (Toda España)</h4>
+  <p>Selección exhaustiva de escuelas infantiles (0-3 y 0-6 años) que comparten de manera fiel el ADN de <strong>EMPI</strong>: <strong>metodologías activas (Reggio Emilia, Pikler, Montessori, pedagogía de la luz y el asombro), instalaciones de primer nivel con grandes salas diáfanas y luz natural</strong>, rechazo a la sobreestimulación de pantallas y comunidades de familias altamente comprometidas con la educación temprana:</p>
 
-  <table style="margin-top: 15px; margin-bottom: 25px;">
+  <table style="margin-top: 15px; margin-bottom: 25px; font-size: 8.5pt;">
     <thead>
       <tr>
-        <th>Provincia</th>
-        <th>Centro / Proyecto</th>
-        <th>Enfoque Pedagógico</th>
-        <th>Ubicación</th>
+        <th style="width: 14%;">Zona / CCAA</th>
+        <th style="width: 26%;">Centro / Proyecto</th>
+        <th style="width: 32%;">ADN Pedagógico e Instalaciones (Perfil EMPI)</th>
+        <th style="width: 28%;">Contacto Directo</th>
       </tr>
     </thead>
     <tbody>
-      <!-- ALICANTE -->
-      <tr><td rowspan="4"><strong>Alicante</strong></td><td><strong>Nuestra Escuela Garabatos</strong></td><td>Pedagogía respetuosa y activa 0-3 · Claustro formativo</td><td>Alicante (San Blas)</td></tr>
-      <tr><td><strong>Espai La Semilla</strong></td><td>Escuela libre y activa · Crianza compartida y respetuosa</td><td>San Vicente del Raspeig</td></tr>
-      <tr><td><strong>Colegio Waldorf Alicante</strong></td><td>Pedagogía Waldorf oficial · Alta cultura musical sin pantallas</td><td>Mutxamel</td></tr>
-      <tr><td><strong>Montessori School Alicante</strong></td><td>Pedagogía Montessori (0-6 años) · Comunidad familiar activa</td><td>San Juan de Alicante</td></tr>
+      <!-- COMUNIDAD DE MADRID -->
+      <tr class="hl"><td colspan="4" style="background:#f8f9fa; font-weight:700; color:var(--dark);">📍 Comunidad de Madrid</td></tr>
+      <tr>
+        <td><strong>Madrid (Norte)</strong></td>
+        <td><strong>Escuela Infantil Reggio</strong><br><small>Las Tablas (San Juan de Ortega, 20)</small></td>
+        <td>Referente nacional en filosofía Reggio Emilia. Arquitectura premiada como "tercer educador", grandes salas diáfanas y ateliers de luz.</td>
+        <td>914 275 527 / 681 263 676<br><small>informacion@escuelainfantilreggio.es<br>escuelainfantilreggio.es</small></td>
+      </tr>
+      <tr>
+        <td><strong>Madrid (Este)</strong></td>
+        <td><strong>El Mundo de Mozart</strong><br><small>San Blas / Las Mercedes (Nanclares de Oca, 14)</small></td>
+        <td>Pionera en neuroeducación, estimulación musical e inteligencias múltiples 0-3 años. Salas de psicomotricidad de alta calidad.</td>
+        <td>91 747 09 71 / 605 81 20 80<br><small>info@elmundodemozart.com<br>elmundodemozart.com</small></td>
+      </tr>
+      <tr>
+        <td><strong>Madrid (Centro)</strong></td>
+        <td><strong>Espacio Rayuela</strong><br><small>C/ Noblejas, 7 (Centro)</small></td>
+        <td>Proyecto de educación infantil activa centrado en movimiento libre (Pikler), autonomía y calma. Entorno cálido con materiales nobles.</td>
+        <td>699 828 690<br><small>info@espaciorayuela.com<br>espaciorayuela.com</small></td>
+      </tr>
 
-      <!-- VALENCIA -->
-      <tr><td rowspan="4"><strong>Valencia</strong></td><td><strong>Mi Cole Ruzafa</strong></td><td>Proyecto de innovación activa y respetuosa 0-3</td><td>Valencia (Ruzafa)</td></tr>
-      <tr><td><strong>Valencia Montessori School</strong></td><td>Centro Montessori acreditado (0-6 años) · Familias implicadas</td><td>La Cañada (Paterna)</td></tr>
-      <tr><td><strong>Escuela Infantil Waldorf El Farol</strong></td><td>Pedagogía Waldorf · Importancia central del ritmo y la voz</td><td>Valencia capital</td></tr>
-      <tr><td><strong>Escuela Libre La Tribu</strong></td><td>Pedagogía activa y libre · Acompañamiento respetuoso</td><td>Massamagrell</td></tr>
+      <!-- CATALUÑA -->
+      <tr class="hl"><td colspan="4" style="background:#f8f9fa; font-weight:700; color:var(--dark);">📍 Cataluña (Barcelona)</td></tr>
+      <tr>
+        <td><strong>Barcelona (Poblenou)</strong></td>
+        <td><strong>Montessori Kinder Barcelona</strong><br><small>C/ del Llatzeret, 9</small></td>
+        <td>Proyecto activo 0-6 años que fusiona Montessori, Pikler y Reggio Emilia. Entorno multilingüe con amplias salas diáfanas de experimentación.</td>
+        <td>93 179 17 57 / 640 673 262<br><small>informacionkinder@gmail.com<br>kinderbarcelona.com</small></td>
+      </tr>
+      <tr>
+        <td><strong>Barcelona (Sarrià)</strong></td>
+        <td><strong>Escola Infantil Mafalda</strong><br><small>Sarrià-Sant Gervasi</small></td>
+        <td>Escuela activa con enfoque de neurociencia, cultura de pensamiento, talleres Reggio Emilia y jardín exterior naturalizado.</td>
+        <td>93 203 14 50<br><small>info@escolamafalda.cat<br>escolamafalda.cat</small></td>
+      </tr>
+      <tr>
+        <td><strong>Barcelona (Norte)</strong></td>
+        <td><strong>Petit Kinder</strong><br><small>Av. República Argentina / Vallcarca</small></td>
+        <td>Educación temprana activa en 5 pilares: naturaleza, multilingüismo, Montessori, Pikler y Reggio Emilia.</td>
+        <td>93 218 84 12 / 608 72 31 16<br><small>info@petitkinder.eu<br>petitkinder.eu</small></td>
+      </tr>
 
-      <!-- ALMERÍA -->
-      <tr><td rowspan="4"><strong>Almería</strong></td><td><strong>Escuela Infantil Duna</strong></td><td>Crianza respetuosa, apego seguro y metodología activa</td><td>Almería capital</td></tr>
-      <tr><td><strong>Espacio Activo Saltamontes</strong></td><td>Pedagogía activa en la naturaleza y crianza respetuosa</td><td>Aguadulce / Roquetas</td></tr>
-      <tr><td><strong>CEI Nubes</strong></td><td>Estimulación temprana sensorial y juego libre 0-3</td><td>Almería capital</td></tr>
-      <tr><td><strong>Colegio Almedina (Infantil)</strong></td><td>Innovación educativa, estimulación temprana y familias</td><td>Almería capital</td></tr>
+      <!-- COMUNIDAD VALENCIANA -->
+      <tr class="hl"><td colspan="4" style="background:#f8f9fa; font-weight:700; color:var(--dark);">📍 Comunidad Valenciana</td></tr>
+      <tr>
+        <td><strong>Alicante (Sur)</strong></td>
+        <td><strong>Piccolo Montessori & Active School</strong><br><small>Torrevieja (Av. Valle Inclán, 23)</small></td>
+        <td>Escuela activa homologada que integra Montessori, Reggio Emilia, Pikler y Waldorf. Instalaciones excepcionales con luz natural y jardines.</td>
+        <td>966 704 802 / 640 619 909<br><small>info@escuelainfantilpiccolo.com<br>escuelainfantilpiccolo.com</small></td>
+      </tr>
+      <tr>
+        <td><strong>Alicante (Capital)</strong></td>
+        <td><strong>Nuestra Escuela Garabatos</strong><br><small>San Blas (C/ Jávea, 15)</small></td>
+        <td>Referente 0-3 años en Alicante de pedagogía respetuosa, apego seguro y sala de psicomotricidad diáfana. Gran claustro formativo.</td>
+        <td>965 173 001 / 647 793 117<br><small>direccion@nuestraescuelagarabatos.com<br>nuestraescuelagarabatos.es</small></td>
+      </tr>
+      <tr>
+        <td><strong>Alicante (Mutxamel)</strong></td>
+        <td><strong>Colegio Waldorf Alicante</strong><br><small>Mutxamel</small></td>
+        <td>Pedagogía Waldorf oficial. Máxima valoración del ritmo y la voz cantada sin pantallas, en salas de madera y luz natural.</td>
+        <td>965 95 38 72 / 638 95 01 23<br><small>info@waldorfalicante.com<br>waldorfalicante.com</small></td>
+      </tr>
+      <tr>
+        <td><strong>Valencia (Centro)</strong></td>
+        <td><strong>CEI Les Petits</strong><br><small>Ciutat Vella (C/ Quart, 24)</small></td>
+        <td>Escuela infantil de inspiración Reggio Emilia y Pikler, con talleres de arte, experimentación sensorial y salas diáfanas.</td>
+        <td>673 809 645<br><small>info@lespetits.es<br>lespetits.es</small></td>
+      </tr>
+      <tr>
+        <td><strong>Valencia (Paterna)</strong></td>
+        <td><strong>Valencia Montessori School</strong><br><small>La Cañada (Paterna)</small></td>
+        <td>Comunidad educativa activa 0-6 años en entorno natural, salas amplias de madera preparadas y familias muy comprometidas.</td>
+        <td>961 82 86 64<br><small>info@valenciamontessori.org<br>valenciamontessori.org</small></td>
+      </tr>
+      <tr>
+        <td><strong>Valencia (Capital)</strong></td>
+        <td><strong>Escuela Infantil Waldorf El Farol</strong><br><small>Valencia capital</small></td>
+        <td>Centro Waldorf con música viva y rimas diarias como pilar troncal del neurodesarrollo.</td>
+        <td>638 41 87 23 / 963 84 55 12<br><small>info@escuelawaldorfvalencia.com<br>escuelawaldorfvalencia.com</small></td>
+      </tr>
 
-      <!-- GRANADA -->
-      <tr><td rowspan="4"><strong>Granada</strong></td><td><strong>Escuela Waldorf Granada (El Sendero)</strong></td><td>Pedagogía Waldorf homologada · Música y ritmo diario</td><td>Ogíjares (Granada)</td></tr>
-      <tr><td><strong>Granada International Montessori School</strong></td><td>Montessori auténtico 0-6 años · Guías formadas</td><td>Granada</td></tr>
-      <tr><td><strong>La Huerta de la Alegría</strong></td><td>Escuela viva y activa en la naturaleza · Familias implicadas</td><td>Monachil (Granada)</td></tr>
-      <tr><td><strong>Centro Infantil Patatín Patatán</strong></td><td>Metodologías activas, expresión artística y psicomotricidad</td><td>Granada capital</td></tr>
+      <!-- ANDALUCÍA -->
+      <tr class="hl"><td colspan="4" style="background:#f8f9fa; font-weight:700; color:var(--dark);">📍 Andalucía</td></tr>
+      <tr>
+        <td><strong>Sevilla (Centro)</strong></td>
+        <td><strong>Sevilla Reggio Emilia School</strong><br><small>C/ Torneo, 21</small></td>
+        <td>Proyecto centrado en los 100 lenguajes del niño de Loris Malaguzzi y el movimiento libre. Gran afinidad con Musicabalú.</td>
+        <td>611 620 403<br><small>info@sevillareggioemiliaschool.es<br>sevillareggioemiliaschool.es</small></td>
+      </tr>
+      <tr>
+        <td><strong>Sevilla (Aljarafe)</strong></td>
+        <td><strong>CEI Simón Verde</strong><br><small>Gelves (C/ Cornisa del Aljarafe)</small></td>
+        <td>Primer ciclo 0-3 años integrando Reggio Emilia, Pikler, Montessori y Waldorf en un espacio privilegiado con jardines y salas diáfanas.</td>
+        <td>954 183 890 / 690 626 168<br><small>lourdes@eisimonverde.com<br>eisimonverde.com</small></td>
+      </tr>
+      <tr>
+        <td><strong>Málaga (Capital)</strong></td>
+        <td><strong>Centro Internacional María Montessori (CIMM)</strong><br><small>C/ Godino, 3</small></td>
+        <td>Comunidad Infantil (0-3 años) acreditada con ambientes amplios preparados y comunidad de familias de alta implicación.</td>
+        <td>952 91 21 05 / 640 33 60 63<br><small>secretaria@cimm.es<br>montessorimalaga.com</small></td>
+      </tr>
+      <tr>
+        <td><strong>Granada (Área Metrop.)</strong></td>
+        <td><strong>Escuela Waldorf Granada (El Sendero)</strong><br><small>Ogíjares</small></td>
+        <td>Centro Waldorf homologado con cultura de canto diario, juegos de dedos y salas acústicamente cálidas de madera y corcho.</td>
+        <td>958 59 86 52 / 651 89 27 34<br><small>info@waldorfgranada.org<br>waldorfgranada.org</small></td>
+      </tr>
+      <tr>
+        <td><strong>Almería (Capital)</strong></td>
+        <td><strong>Escuela Infantil Duna</strong><br><small>Almería capital</small></td>
+        <td>Centro pionero en apego seguro, psicomotricidad relacional y metodologías activas para 0-3 años.</td>
+        <td>950 22 71 82 / 622 14 88 50<br><small>info@escueladuna.es<br>escueladuna.es</small></td>
+      </tr>
 
-      <!-- ALBACETE -->
-      <tr><td rowspan="4"><strong>Albacete</strong></td><td><strong>Escuela Infantil Nubes de Algodón</strong></td><td>Pedagogía activa, estimulación musical y apego seguro</td><td>Albacete capital</td></tr>
-      <tr><td><strong>CEI El Duendecillo</strong></td><td>Proyecto respetuoso centrado en psicomotricidad y juego libre</td><td>Albacete capital</td></tr>
-      <tr><td><strong>Espacio Educativo Ágora</strong></td><td>Pedagogía activa, estimulación temprana y crianza compartida</td><td>Albacete capital</td></tr>
-      <tr><td><strong>Colegio Montessori Albacete</strong></td><td>Inspiración Montessori y metodologías activas en infantil</td><td>Albacete capital</td></tr>
+      <!-- ARAGÓN -->
+      <tr class="hl"><td colspan="4" style="background:#f8f9fa; font-weight:700; color:var(--dark);">📍 Aragón (Zaragoza)</td></tr>
+      <tr>
+        <td><strong>Zaragoza (Centro)</strong></td>
+        <td><strong>Educando Contigo</strong><br><small>C/ Mayores de Aragón, 1</small></td>
+        <td>Escuela infantil 0-3 inspirada en Montessori, respeto a los ritmos naturales y movimiento libre de Pikler.</td>
+        <td>637 01 56 17 / 687 72 92 05<br><small>info@educandocontigo.es<br>educandocontigo.es</small></td>
+      </tr>
+      <tr>
+        <td><strong>Zaragoza (Arrabal)</strong></td>
+        <td><strong>enDARA Escuela Infantil Inclusiva</strong><br><small>C/ Baluarte Aragonés, 7</small></td>
+        <td>Metodologías activas (Reggio Emilia, Pikler y Montessori) con aulas diáfanas de experimentación sensorial y luz.</td>
+        <td>639 65 48 44<br><small>info@endara.es<br>endara.es</small></td>
+      </tr>
+
+      <!-- PAÍS VASCO -->
+      <tr class="hl"><td colspan="4" style="background:#f8f9fa; font-weight:700; color:var(--dark);">📍 País Vasco</td></tr>
+      <tr>
+        <td><strong>Donostia - San Sebastián</strong></td>
+        <td><strong>Kabia Haur Eskola</strong><br><small>Riberas de Loiola (Pablo Sarasate, 1)</small></td>
+        <td>Referente en pedagogías activas (Montessori y Emmi Pikler), desarrollo motriz autónomo y atmósfera sosegada y natural.</td>
+        <td>625 556 981<br><small>info@kabiahaurreskola.eus<br>kabiahaurreskola.eus</small></td>
+      </tr>
+      <tr>
+        <td><strong>Bilbao (Artxanda)</strong></td>
+        <td><strong>Montessori Gran Bilbao</strong><br><small>Artxandamendi Bidea, 1</small></td>
+        <td>Entorno natural privilegiado en Artxanda, comunidad infantil 0-3 años en madera y enfoque Montessori internacional.</td>
+        <td>944 45 32 10 / 688 85 41 23<br><small>info@montessorigranbilbao.com<br>montessorigranbilbao.com</small></td>
+      </tr>
     </tbody>
   </table>
-
-  <h4>Expansión Nacional Secundaria (Otras CCAA)</h4>
-  <p>Escuelas de referencia nacional para fases posteriores:</p>
-  <ul class="checklist">
-    <li><strong>Madrid:</strong> E.I. Nemomarlin, Smart Nursery, Menagar.</li>
-    <li><strong>Barcelona:</strong> Escola Petit Far, Nemomarlin Gràcia, Llar D' Infants Goi Goi.</li>
-    <li><strong>Sevilla:</strong> E.I. Solyluna, E.I. Oliver, CEI Rainbow.</li>
-    <li><strong>Málaga:</strong> E.I. Maitena, C.E.I. Patito Amarillo, E.I. Santa Paula.</li>
-    <li><strong>Zaragoza:</strong> Érase una vez, G.I. Peter Pan, E.I. Trompitas.</li>
-  </ul>
 </div>
 
   <h2 style="font-family:'Quicksand',sans-serif; font-size:13pt; color:var(--dark); margin:35px 0 15px; border-bottom:2px solid var(--border); padding-bottom:6px;">6.3 Talleres Familiares Puntuales (0 a 3 años)</h2>
@@ -1111,7 +1215,7 @@ export const estrategiaHtml = `<!DOCTYPE html>
   
   <h4>Grabación de contenido web recurrente (~2 h 45 min / sem)</h4>
   <ul class="checklist">
-    <li>Grabar 1 canción y 1 recitado rítmico a la semana para los bloques de Invierno y Primavera (T2/T3). Composiciones propias.</li>
+    <li>Grabar 1 canción y 1 recitado a la semana para los bloques de Invierno y Primavera (T2/T3). Composiciones propias.</li>
     <li>Preparar el set de grabación (luces, micro, cámara) y hacer tomas rápidas.</li>
     <li>Edición mínima de audio/vídeo y subida a la plataforma web.</li>
   </ul>

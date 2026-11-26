@@ -177,9 +177,53 @@ export default function PackagingAdminPage() {
         </div>
 
         {/* Guía de Diseño de la Tarjeta Física */}
-        <h3 style={{ fontSize: "1.15rem", fontWeight: "900", color: "#0f172a", marginBottom: "14px" }}>
-          📐 Especificaciones para Diseñar e Imprimir la Tarjeta Física
-        </h3>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px", flexWrap: "wrap", gap: "10px" }}>
+          <h3 style={{ fontSize: "1.15rem", fontWeight: "900", color: "#0f172a", margin: 0 }}>
+            📐 Tarjeta Física Octavilla (A7: 7,4 × 10,5 cm)
+          </h3>
+          <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
+            <a
+              href="/tarjeta-paquete-regalo.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px",
+                fontSize: "0.82rem",
+                fontWeight: "700",
+                color: "#0284c7",
+                backgroundColor: "#e0f2fe",
+                padding: "6px 12px",
+                borderRadius: "10px",
+                textDecoration: "none",
+                border: "1px solid #bae6fd",
+              }}
+            >
+              👁️ Ver / Imprimir Tarjeta A7
+            </a>
+            <a
+              href="/tarjeta_octavilla_paquete_regalo.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px",
+                fontSize: "0.82rem",
+                fontWeight: "700",
+                color: "#e11d48",
+                backgroundColor: "#ffe4e6",
+                padding: "6px 12px",
+                borderRadius: "10px",
+                textDecoration: "none",
+                border: "1px solid #fecdd3",
+              }}
+            >
+              📄 Descargar PDF
+            </a>
+          </div>
+        </div>
         <div style={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "14px", padding: "20px" }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "18px" }}>
             <div>
@@ -187,9 +231,9 @@ export default function PackagingAdminPage() {
                 📄 Formato y Papel Recomendado
               </strong>
               <ul style={{ margin: 0, paddingLeft: "18px", fontSize: "0.87rem", color: "#475569", lineHeight: "1.6" }}>
-                <li>Tamaño: <strong>A6 (10,5 × 14,8 cm)</strong> o 10 × 15 cm. Cabe perfecta sobre el papel de seda en la caja.</li>
-                <li>Gramaje: <strong>Cartulina estucada mate de 350 g</strong> (tacto de postal prémium, no se dobla).</li>
-                <li>Acabado: Mate antihuellas para que se pueda escribir a boli sin que resbale la tinta.</li>
+                <li>Tamaño: <strong>Octavilla A6 / A7</strong>. Formato ideal que respira sobre el papel de seda.</li>
+                <li>Gramaje: <strong>Cartulina de 180 g (Librería Soledad)</strong>. Excelente cuerpo para este formato y tacto suave para escribir a mano.</li>
+                <li>Acabado: Mate antihuellas para escribir a mano con bolígrafo o pluma sin que resbale.</li>
               </ul>
             </div>
 
@@ -435,21 +479,40 @@ export default function PackagingAdminPage() {
             </thead>
             <tbody>
               <tr style={{ borderBottom: "1px solid #f1f5f9" }}>
-                <td style={{ padding: "12px 14px", color: "#1e293b" }}>Materiales (2 pañuelos gasa + 2 huevos sonoros + 2 saquitos)</td>
+                <td style={{ padding: "12px 14px", color: "#1e293b" }}>
+                  <strong>Materiales musicales</strong> (2 pañuelos de gasa + 2 huevos sonoros + 2 saquitos de peso)
+                </td>
                 <td style={{ padding: "12px 14px" }}>~6,50 €</td>
                 <td style={{ padding: "12px 14px" }}>325,00 €</td>
               </tr>
               <tr style={{ borderBottom: "1px solid #f1f5f9" }}>
-                <td style={{ padding: "12px 14px", color: "#1e293b" }}>Packaging (Caja blanca impresa + papel seda + tarjeta QR + pegatina)</td>
-                <td style={{ padding: "12px 14px" }}>~3,50 €</td>
-                <td style={{ padding: "12px 14px" }}>175,00 €</td>
+                <td style={{ padding: "12px 14px", color: "#1e293b" }}>
+                  Caja postal blanca + papel de seda
+                </td>
+                <td style={{ padding: "12px 14px" }}>~2,50 €</td>
+                <td style={{ padding: "12px 14px" }}>125,00 €</td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid #f1f5f9", backgroundColor: "#f0fdf4" }}>
+                <td style={{ padding: "12px 14px", color: "#166534" }}>
+                  <strong>Tarjetas con QR y dedicatoria (Librería Soledad)</strong><br />
+                  <span style={{ fontSize: "0.8rem", color: "#15803d" }}>Octavillas a 2 caras en cartulina 180g (precio real cerrado)</span>
+                </td>
+                <td style={{ padding: "12px 14px", fontWeight: "700", color: "#166534" }}>0,30 €</td>
+                <td style={{ padding: "12px 14px", fontWeight: "700", color: "#166534" }}>15,00 €</td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid #f1f5f9" }}>
+                <td style={{ padding: "12px 14px", color: "#1e293b" }}>
+                  Pegatinas redondas cierre (logo / corazón)
+                </td>
+                <td style={{ padding: "12px 14px" }}>~0,15 €</td>
+                <td style={{ padding: "12px 14px" }}>7,50 €</td>
               </tr>
               <tr style={{ backgroundColor: "#f0f9ff", fontWeight: "800", color: "#0369a1" }}>
                 <td style={{ padding: "14px" }}>COSTE TOTAL POR CAJA</td>
-                <td style={{ padding: "14px" }}>10,00 €</td>
-                <td style={{ padding: "14px" }}>500,00 €</td>
+                <td style={{ padding: "14px" }}>9,45 €</td>
+                <td style={{ padding: "14px" }}>472,50 €</td>
               </tr>
-              <tr style={{ backgroundColor: "#f0fdf4", fontWeight: "800", color: "#15803d" }}>
+              <tr style={{ backgroundColor: "#ecfdf5", fontWeight: "800", color: "#065f46" }}>
                 <td style={{ padding: "14px" }}>PVP VENTA RECOMENDADO</td>
                 <td style={{ padding: "14px" }}>29,90 €</td>
                 <td style={{ padding: "14px" }}>1.495,00 €</td>
@@ -459,7 +522,7 @@ export default function PackagingAdminPage() {
         </div>
 
         <div style={{ marginTop: "18px", padding: "14px 18px", backgroundColor: "#faf5ff", border: "1px solid #e9d5ff", borderRadius: "12px", color: "#6b21a8", fontSize: "0.92rem", fontWeight: "700" }}>
-          🎉 Beneficio neto estimado: ~995 € de margen limpio en las 50 cajas (66 % de margen bruto).
+          🎉 Beneficio neto estimado: ~1.022,50 € de margen limpio en las 50 cajas (68,4 % de margen bruto).
         </div>
       </div>
     </div>

@@ -26,7 +26,7 @@ export default function EmpiLandingClient({ product, hasFullAccess }) {
       <div
         style={{
           display: "flex",
-          justifyContent: "space-between",
+          justifyContent: "center",
           alignItems: "center",
           padding: "16px 24px",
           backgroundColor: "#f8fafc",
@@ -53,24 +53,6 @@ export default function EmpiLandingClient({ product, hasFullAccess }) {
             height={45}
             style={{ objectFit: "contain" }}
           />
-        </div>
-
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px",
-            backgroundColor: "#fef3c7",
-            color: "#92400e",
-            padding: "6px 16px",
-            borderRadius: "999px",
-            fontSize: "0.85rem",
-            fontWeight: "800",
-            border: "1px solid #fde68a",
-          }}
-        >
-          <span>⭐</span>
-          <span>Centro Pionero en Innovación Pedagógica Musical</span>
         </div>
       </div>
 
@@ -186,7 +168,7 @@ export default function EmpiLandingClient({ product, hasFullAccess }) {
             Acceso ilimitado a la comunidad Musicabalú durante un año
           </h2>
           <p style={{ color: "#475569", fontSize: "1rem", lineHeight: "1.55", margin: "0 0 18px" }}>
-            Todas las canciones, recitados rítmicos, juegos y píldoras pedagógicas en vídeo para cantar y disfrutar juntos desde cualquier dispositivo.
+            Todas las canciones, recitados, juegos y píldoras pedagógicas en vídeo para cantar y disfrutar juntos desde cualquier dispositivo.
           </p>
 
           <div style={{ display: "flex", alignItems: "baseline", gap: "16px", marginBottom: "8px" }}>
@@ -202,54 +184,28 @@ export default function EmpiLandingClient({ product, hasFullAccess }) {
             Menos de 2,45 € al mes · Tarifa bonificada congelada para familias de EMPI
           </p>
 
-          {/* Cupón */}
+          {/* Ventaja directa */}
           <div
             style={{
               display: "inline-flex",
               alignItems: "center",
-              gap: "12px",
+              gap: "10px",
               backgroundColor: "#fef9e7",
               border: "2px solid #fed65e",
-              padding: "8px 16px",
+              padding: "10px 18px",
               borderRadius: "14px",
               marginBottom: "12px",
               flexWrap: "wrap",
             }}
           >
-            <span style={{ fontSize: "0.9rem", color: "#854d0e", fontWeight: "600" }}>Cupón exclusivo:</span>
-            <span
-              style={{
-                backgroundColor: "#fed65e",
-                color: "#451a03",
-                fontFamily: "monospace",
-                fontWeight: "900",
-                fontSize: "1.15rem",
-                padding: "3px 12px",
-                borderRadius: "8px",
-                letterSpacing: "1px",
-              }}
-            >
-              EMPI2026
+            <span style={{ fontSize: "1.1rem" }}>🎉</span>
+            <span style={{ fontSize: "0.95rem", color: "#854d0e", fontWeight: "700" }}>
+              Descuento directo aplicado automáticamente para familias de EMPI
             </span>
-            <button
-              onClick={handleCopyCoupon}
-              style={{
-                background: "#ffffff",
-                border: "1px solid #d97706",
-                color: "#92400e",
-                padding: "4px 10px",
-                borderRadius: "6px",
-                fontSize: "0.8rem",
-                fontWeight: "700",
-                cursor: "pointer",
-              }}
-            >
-              {copiedCoupon ? "✓ ¡Copiado!" : "Copiar"}
-            </button>
           </div>
 
           <p style={{ fontSize: "0.85rem", color: "#64748b", margin: 0 }}>
-            ✨ Promoción de inicio de curso activa hasta el <strong>31 de diciembre</strong>.
+            ✨ Promoción exclusiva de inicio de curso activa hasta el <strong>31 de diciembre</strong>.
           </p>
         </div>
 

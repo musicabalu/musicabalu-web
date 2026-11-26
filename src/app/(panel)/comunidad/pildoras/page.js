@@ -18,7 +18,9 @@ export default async function PildorasPage() {
     include: { enrollments: { where: { status: { in: ['active', 'pending'] } } } }
   });
 
-  const hasFullAccess = user?.hasActiveSub || user?.enrollments.some(e => e.status === 'active') || user?.role === 'admin';
+  const isSubExpired = user?.subExpiresAt && new Date(user.subExpiresAt) < new Date();
+  const hasActiveSub = Boolean(user?.hasActiveSub && !isSubExpired);
+  const hasFullAccess = hasActiveSub || user?.enrollments.some(e => e.status === 'active') || user?.role === 'admin';
   const isPresential = user?.enrollments.some(e => e.status === 'active' || e.status === 'pending');
   const role = user?.role;
 

@@ -18,7 +18,9 @@ export default async function PanelServerLayout({ children }) {
     include: { enrollments: true },
   });
 
-  const hasFullAccess = user?.hasActiveSub || user?.enrollments.some(e => e.status === 'active');
+  const isSubExpired = user?.subExpiresAt && new Date(user.subExpiresAt) < new Date();
+  const hasActiveSub = Boolean(user?.hasActiveSub && !isSubExpired);
+  const hasFullAccess = hasActiveSub || user?.enrollments.some(e => e.status === 'active');
   const isPresential = user?.enrollments.some(e => e.status === 'active' || e.status === 'pending');
 
   return (

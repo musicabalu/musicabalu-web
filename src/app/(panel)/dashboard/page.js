@@ -16,7 +16,8 @@ export default async function DashboardPage({ searchParams }) {
   });
 
   const isPresential = user?.enrollments.some(e => e.status === 'active' || e.status === 'pending');
-  const hasActiveSub = user?.hasActiveSub;
+  const isSubExpired = user?.subExpiresAt && new Date(user.subExpiresAt) < new Date();
+  const hasActiveSub = Boolean(user?.hasActiveSub && !isSubExpired);
   const isB2B = user?.role === 'educador' || user?.role === 'admin';
 
   return (

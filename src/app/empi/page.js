@@ -33,10 +33,9 @@ export default async function EmpiLandingPage() {
       user?.role === "admin";
   }
 
-  // Buscar el producto de suscripción
-  const subProduct = await prisma.product.findFirst({
-    where: { type: "subscription", isActive: true },
-    orderBy: { price: "asc" },
+  // Buscar el producto de suscripción anual exclusivo de EMPI
+  const subProduct = await prisma.product.findUnique({
+    where: { id: "sub_anual_empi" },
   });
 
   const productData = subProduct

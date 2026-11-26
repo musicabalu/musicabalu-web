@@ -116,8 +116,7 @@ export default function CartelEmpiPage() {
               <p className="price-detail">Menos de 2,45 € al mes · Todo el repertorio y sesiones en audio</p>
 
               <div className="coupon-pill">
-                <span>Cupón de descuento:</span>
-                <span className="coupon-code">EMPI2026</span>
+                <span>✨ Tarifa bonificada aplicada directamente al escanear</span>
               </div>
 
               <p className="validity-note">

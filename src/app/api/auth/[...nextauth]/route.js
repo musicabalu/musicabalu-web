@@ -76,7 +76,8 @@ export const authOptions = {
     async session({ session, user }) {
       session.user.id = user.id;
       session.user.role = user.role;
-      session.user.hasActiveSub = user.hasActiveSub;
+      const isSubExpired = user.subExpiresAt && new Date(user.subExpiresAt) < new Date();
+      session.user.hasActiveSub = Boolean(user.hasActiveSub && !isSubExpired);
       return session;
     },
   },

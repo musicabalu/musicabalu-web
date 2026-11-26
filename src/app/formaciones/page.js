@@ -93,13 +93,18 @@ export default function Formaciones() {
             </div>
             <div className={styles.contentCard}>
               <div className={styles.cardIcon}>💃</div>
-              <h4>El Movimiento</h4>
-              <p>Aprenderás a usar el cuerpo sin coreografías cerradas. Fomentaremos un movimiento fluido que activa el cerebro.</p>
+              <h4>Movimiento y Voz</h4>
+              <p>Aprenderás a usar el cuerpo sin coreografías cerradas. Fomentaremos un movimiento fluido que activa el cerebro y perderás el miedo a tu voz con exploración vocal.</p>
             </div>
             <div className={styles.contentCard}>
-              <div className={styles.cardIcon}>📚</div>
-              <h4>Material Incluido</h4>
-              <p>Tras la formación, te llevarás los apuntes completos y los audios para aprender las canciones tranquilamente.</p>
+              <div className={styles.cardIcon}>🎧</div>
+              <h4>Audios y Karaokes</h4>
+              <p>Acceso permanente a las canciones, recitados y a las versiones instrumentales al piano (karaokes) para cantar tú directamente en clase.</p>
+            </div>
+            <div className={styles.contentCard} style={{ border: '2px solid var(--color-cyan)', backgroundColor: '#f0fdfa' }}>
+              <div className={styles.cardIcon}>🎥</div>
+              <h4 style={{ color: 'var(--color-cyan)' }}>Videoteca de Actividades</h4>
+              <p><strong>Lo que nadie más ofrece:</strong> Cápsulas en vídeo paso a paso para que nunca olvides cómo se dinamizan las actividades prácticas trabajadas en el taller.</p>
             </div>
           </div>
         </section>

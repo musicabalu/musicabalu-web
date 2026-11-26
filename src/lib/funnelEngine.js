@@ -12,10 +12,15 @@ export async function processFunnel({ sendNow = true } = {}) {
   });
   const unsubSet = new Set(unsubs.map((u) => (u.title || "").toLowerCase().trim()));
 
-  // 2. Todos los logs de entrada al regalo
+  // 2. Todos los logs de entrada al regalo del embudo de redes (excluyendo activaciones de la caja física)
   const initialLogs = await prisma.activityLog.findMany({
     where: {
-      details: { contains: "/regalo" },
+      details: { contains: "desde /regalo" },
+      NOT: [
+        { details: { contains: "caja" } },
+        { action: { contains: "Caja" } },
+        { details: { contains: "paquete" } }
+      ]
     },
     include: {
       user: {
@@ -67,6 +72,16 @@ export async function processFunnel({ sendNow = true } = {}) {
     // Si ha pedido baja
     if (unsubSet.has(email)) {
       statusSummary.unsubscribedExcluded++;
+      continue;
+    }
+
+    // Si es un usuario de la caja física de regalo, no entra en el embudo de ventas de redes
+    const isCajaUser = (user.activityLogs || []).some(
+      (l) => (l.action && l.action.toLowerCase().includes("caja")) ||
+             (l.details && l.details.toLowerCase().includes("caja")) ||
+             (l.details && l.details.toLowerCase().includes("paquete-regalo"))
+    );
+    if (isCajaUser) {
       continue;
     }
 
