@@ -9,24 +9,10 @@ import styles from './PaqueteRegalo.module.css';
 // Audios exclusivos diseñados para los instrumentos de la caja física
 const BOX_TRACKS = [
   {
-    id: 'cancion-panuelo-sonoro',
-    title: 'Canción 1: Pañuelo sonoro',
-    subtitle: 'Movimiento continuo y marcado, fluidez y contraste',
-    instrument: '2 Pañuelos',
-    instrumentIcon: '🧣',
-    badgeBg: '#fdf2f8',
-    badgeColor: '#be185d',
-    borderColor: '#f472b6',
-    src: '/audios/paquete-regalo/panuelo-sonoro.mp3',
-    guideIntro: 'Canción frigia sin letra con dos partes muy diferenciadas que invitan a mezclar un movimiento ondulante con otro más marcado y vertical.',
-    guide: 'Sostened un pañuelo trazando ondas suaves en el aire en la primera parte… acompañad ese movimiento con todo el cuerpo de la manera más fluida posible. En la parte intermedia, que cambia de métrica y es mucho más rítmica, haced en el aire movimientos más verticales y secos.',
-  },
-  {
     id: 'cancion-mi-saquito',
-    title: 'Canción 2: Mi saquito',
+    title: 'Canción 1: Mi saquito',
     subtitle: 'Pulsación rítmica, contrastes dinámicos y parada',
     instrument: '2 Saquitos de psicomotricidad',
-    instrumentIcon: '🧸',
     badgeBg: '#fef3c7',
     badgeColor: '#b45309',
     borderColor: '#fbbf24',
@@ -35,11 +21,22 @@ const BOX_TRACKS = [
     guide: 'Cuando el saquito se mueve como un conejito va dando saltos al ritmo de la música por el suelo, por el cuerpo de nuestro bebé, por nuestra cabeza, etc. Cuando se convierte en cochecito, va rodando por la alfombra, por la cama, por la pared. Tumbaros en el suelo y jugad como niños… y recordad que cuando los coches se chocan hacen “Piii”.',
   },
   {
+    id: 'cancion-panuelo-sonoro',
+    title: 'Canción 2: Pañuelo sonoro',
+    subtitle: 'Movimiento continuo y marcado, fluidez y contraste',
+    instrument: '2 Pañuelos',
+    badgeBg: '#fdf2f8',
+    badgeColor: '#be185d',
+    borderColor: '#f472b6',
+    src: '/audios/paquete-regalo/panuelo-sonoro.mp3',
+    guideIntro: 'Canción frigia sin letra con dos partes muy diferenciadas que invitan a mezclar un movimiento ondulante con otro más marcado y vertical.',
+    guide: 'Sostened un pañuelo trazando ondas suaves en el aire en la primera parte… acompañad ese movimiento con todo el cuerpo de la manera más fluida posible. En la parte intermedia, que cambia de métrica y es mucho más rítmica, haced en el aire movimientos más verticales y secos.',
+  },
+  {
     id: 'recitado-con-gracia-y-con-salero',
     title: 'Recitado: Con gracia y con salero',
     subtitle: 'Métrica rítmica pura, propiocepción y peso corporal',
     instrument: '2 Huevos sonoros',
-    instrumentIcon: '🥚',
     badgeBg: '#eff6ff',
     badgeColor: '#1d4ed8',
     borderColor: '#60a5fa',
@@ -356,8 +353,8 @@ function PaqueteRegaloContent({ allTracks }) {
             <h3 style={{ margin: '0 0 6px 0', fontSize: '1rem', color: '#1e293b', fontWeight: '800' }}>
               ¿Por qué estas melodías no tienen letras con historias?
             </h3>
-            <p style={{ margin: 0, fontSize: '0.92rem', color: '#475569', lineHeight: '1.55' }}>
-              En Musicabalú componemos toda la música basándonos en la <strong>Teoría del Aprendizaje Musical (MLT) de Edwin Gordon</strong>. Al liberar al cerebro infantil de la sobrecarga de la palabra el peque absorbe la melodía y el ritmo con total naturalidad, exactamente igual que aprende su idioma materno.
+            <p style={{ margin: 0, fontSize: '0.92rem', color: '#475569', lineHeight: '1.6' }}>
+              En Musicabalú componemos toda la música basándonos en la <strong>Teoría del Aprendizaje Musical (MLT) de Edwin Gordon</strong>. Por esto muchas veces no usamos letras y, si las utilizamos, no pretendemos que cuenten una historia, sino que acompañen un movimiento o un juego. Al liberar al cerebro infantil de la sobrecarga de la palabra el peque absorbe la melodía y el ritmo con total naturalidad, exactamente igual que aprende su idioma materno.
             </p>
           </div>
         </div>
@@ -422,15 +419,12 @@ function PaqueteRegaloContent({ allTracks }) {
             border: '1.5px solid #e2e8f0',
             borderRadius: '16px',
             padding: '18px 20px',
-            marginBottom: '26px',
-            color: '#334155',
-            fontSize: '0.93rem',
-            lineHeight: '1.6'
+            marginBottom: '26px'
           }}>
-            <p style={{ margin: '0 0 10px 0' }}>
+            <p style={{ margin: '0 0 10px 0', fontSize: '0.92rem', color: '#334155', lineHeight: '1.6' }}>
               Recomendamos escuchar tranquilamente las canciones y el recitado varias veces hasta aprenderlas y, si se siente seguridad con la melodía y el ritmo, cantarlas al jugar con los materiales (ya sea con los audios de fondo o sin ellos).
             </p>
-            <p style={{ margin: 0, color: '#64748b', fontSize: '0.88rem' }}>
+            <p style={{ margin: 0, fontSize: '0.92rem', color: '#334155', lineHeight: '1.6' }}>
               Aquí os lanzamos algunas sugerencias de juego acompañados de cada audio, aunque os invitamos a ser creativos y adaptarlos a la edad, el momento y los gustos de cada peque.
             </p>
           </div>
@@ -454,8 +448,7 @@ function PaqueteRegaloContent({ allTracks }) {
                           className={styles.instrumentBadge}
                           style={{ backgroundColor: track.badgeBg, color: track.badgeColor }}
                         >
-                          <span>{track.instrumentIcon}</span>
-                          <span>{track.instrument}</span>
+                          {track.instrument}
                         </span>
                         {isSelected && (
                           <span style={{ fontSize: '0.75rem', fontWeight: '800', color: '#00B2E3' }}>
@@ -484,15 +477,15 @@ function PaqueteRegaloContent({ allTracks }) {
                   <div className={styles.guideCard}>
                     <span style={{ fontSize: '1.2rem', lineHeight: '1' }}>✨</span>
                     <div>
-                      <strong style={{ fontSize: '0.88rem', color: '#1e293b', display: 'block', marginBottom: '6px' }}>
+                      <strong style={{ fontSize: '0.92rem', color: '#1e293b', display: 'block', marginBottom: '8px' }}>
                         Idea para jugar en casa con {track.instrument.toLowerCase()}:
                       </strong>
                       {track.guideIntro && (
-                        <p style={{ margin: '0 0 8px 0', fontSize: '0.88rem', color: '#334155', lineHeight: '1.5', fontStyle: 'italic' }}>
+                        <p style={{ margin: '0 0 8px 0', fontSize: '0.92rem', color: '#475569', lineHeight: '1.6' }}>
                           {track.guideIntro}
                         </p>
                       )}
-                      <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569', lineHeight: '1.5' }}>
+                      <p style={{ margin: 0, fontSize: '0.92rem', color: '#475569', lineHeight: '1.6' }}>
                         {track.guide}
                       </p>
                     </div>
