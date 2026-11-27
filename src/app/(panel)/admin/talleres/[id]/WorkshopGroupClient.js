@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import styles from '../../grupos/[id]/grupo.module.css';
+import { getWorkshopCapacity } from '@/lib/workshopCapacity';
 
 function parseFlexibleDate(input) {
   if (!input) return null;
@@ -287,7 +288,7 @@ export default function WorkshopGroupClient({ workshop, initialOrders }) {
       <div className={styles.header}>
         <h1 className={styles.title}>{workshop.title}</h1>
         <p className={styles.subtitle}>
-          🕒 {schedulePart} {addressPart ? ` • ${addressPart}` : ''} &bull; <strong>{orders.length} / 10 plazas ocupadas</strong>
+          🕒 {schedulePart} {addressPart ? ` • ${addressPart}` : ''} &bull; <strong>{orders.length} / {getWorkshopCapacity(workshop)} plazas ocupadas</strong>
         </p>
       </div>
 

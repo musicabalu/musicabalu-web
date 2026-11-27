@@ -3,6 +3,7 @@ import { PrismaClient } from "@prisma/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TallerReservaClient from "./TallerReservaClient";
+import { getWorkshopCapacity } from "@/lib/workshopCapacity";
 
 const prisma = new PrismaClient();
 export const dynamic = "force-dynamic";
@@ -33,11 +34,13 @@ export default async function TallerReservaPage() {
   }
 
   const workshopsWithStatus = workshops.map((w) => {
+    const capacity = getWorkshopCapacity(w);
     const sold = countByWorkshopId[w.id] || 0;
-    const isFull = w.isSoldOut || sold >= 10;
+    const isFull = w.isSoldOut || sold >= capacity;
     return {
       ...w,
       soldCount: sold,
+      capacity,
       isFull,
     };
   });

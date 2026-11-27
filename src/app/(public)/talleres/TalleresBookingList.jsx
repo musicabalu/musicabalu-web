@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { getWorkshopCapacity } from "@/lib/workshopCapacity";
 
 function calculateAgeInMonths(birthDateStr) {
   if (!birthDateStr) return null;
@@ -132,9 +133,10 @@ export default function TalleresBookingList({ workshops = [], countByWorkshopId 
             const parts = (w.dateText || "").split("|").map((s) => s.trim());
             const schedulePart = parts[0] || w.dateText;
             const addressPart = parts[1] || null;
+            const capacity = getWorkshopCapacity(w);
             const soldCount = countByWorkshopId[w.id] || 0;
-            const isFull = w.isSoldOut || soldCount >= 10;
-            const remainingSpots = Math.max(0, 10 - soldCount);
+            const isFull = w.isSoldOut || soldCount >= capacity;
+            const remainingSpots = Math.max(0, capacity - soldCount);
 
             if (isFull) {
               return (

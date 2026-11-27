@@ -5,6 +5,7 @@ import { PrismaClient } from "@prisma/client"
 import { revalidatePath } from "next/cache"
 import Link from 'next/link'
 import dashStyles from '../dashboard.module.css'
+import { getWorkshopCapacity } from "@/lib/workshopCapacity"
 
 const prisma = new PrismaClient()
 export const dynamic = 'force-dynamic'
@@ -256,9 +257,10 @@ export default async function AdminTalleresPage() {
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 {workshops.map(w => {
+                  const capacity = getWorkshopCapacity(w)
                   const sessionOrders = ordersByWorkshop[w.id] || []
                   const soldCount = sessionOrders.length
-                  const isFull = w.isSoldOut || soldCount >= 10
+                  const isFull = w.isSoldOut || soldCount >= capacity
 
                   return (
                     <div key={w.id} style={{ backgroundColor: 'white', padding: '18px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
@@ -274,7 +276,7 @@ export default async function AdminTalleresPage() {
                               borderRadius: '999px',
                               fontWeight: '800'
                             }}>
-                              👥 {soldCount} / 10 plazas
+                              👥 {soldCount} / {capacity} plazas
                             </span>
                             {!w.isActive && <span style={{ fontSize: '0.78rem', backgroundColor: '#f1f5f9', padding: '2px 8px', borderRadius: '12px' }}>Oculto</span>}
                             {isFull && <span style={{ fontSize: '0.78rem', backgroundColor: '#fee2e2', color: '#ef4444', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' }}>Completo</span>}

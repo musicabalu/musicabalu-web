@@ -7,6 +7,7 @@ import crypto from "crypto";
 import path from "path";
 import fs from "fs";
 import { execSync } from "child_process";
+import { getWorkshopCapacity } from "@/lib/workshopCapacity";
 
 // Este código no se usa en pruebas locales por ahora, 
 // pero está listo para cuando subamos la web a Vercel.
@@ -571,6 +572,8 @@ export async function POST(request) {
               });
             }
 
+            const workshopCap = getWorkshopCapacity(metadata.workshopId);
+
             if (metadata.workshopId) {
               soldCount = await prisma.order.count({
                 where: {
@@ -580,12 +583,12 @@ export async function POST(request) {
                 }
               });
 
-              if (soldCount >= 10) {
+              if (soldCount >= workshopCap) {
                 await prisma.workshop.update({
                   where: { id: metadata.workshopId },
                   data: { isSoldOut: true }
                 });
-                console.log(`🔒 Taller ${metadata.workshopId} marcado automáticamente como COMPLETO (10/10 plazas)`);
+                console.log(`🔒 Taller ${metadata.workshopId} marcado automáticamente como COMPLETO (${soldCount}/${workshopCap} plazas)`);
               }
             }
           } catch (orderErr) {
@@ -617,8 +620,8 @@ export async function POST(request) {
             await transport.sendMail({
               from: process.env.EMAIL_FROM,
               to: "hola@musicabalu.com",
-              subject: `🧸 Nueva Inscripción a Taller (${soldCount}/10): ${customerName}`,
-              text: `¡Nueva plaza reservada en Taller!\n\nOcupación actual: ${soldCount} / 10 plazas${soldCount >= 10 ? " (¡TALLER COMPLETO! Cerrado automáticamente)" : ""}\nTaller: ${metadata.productName}\nAdulto: ${customerName}\nPeque: ${childInfo}\nTeléfono: ${customerPhone}\nEmail: ${targetEmail}\nImporte: ${((session.amount_total || 2000) / 100).toFixed(2)} €`
+              subject: `🧸 Nueva Inscripción a Taller (${soldCount}/${workshopCap}): ${customerName}`,
+              text: `¡Nueva plaza reservada en Taller!\n\nOcupación actual: ${soldCount} / ${workshopCap} plazas${soldCount >= workshopCap ? " (¡TALLER COMPLETO! Cerrado automáticamente)" : ""}\nTaller: ${metadata.productName}\nAdulto: ${customerName}\nPeque: ${childInfo}\nTeléfono: ${customerPhone}\nEmail: ${targetEmail}\nImporte: ${((session.amount_total || 2000) / 100).toFixed(2)} €`
             });
           } catch (emailErr) {
             console.error("⚠️ Error enviando emails de taller:", emailErr);

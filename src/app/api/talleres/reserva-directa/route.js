@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { PrismaClient } from "@prisma/client";
 import { createTransport } from "nodemailer";
+import { getWorkshopCapacity } from "@/lib/workshopCapacity";
 
 const prisma = new PrismaClient();
 
@@ -166,14 +167,15 @@ export async function POST(request) {
       },
     });
 
-    // 4. Actualizar conteo de plazas y marcar sold out si llega a 10
+    // 4. Actualizar conteo de plazas y marcar sold out si llega al límite
+    const workshopCap = getWorkshopCapacity(workshop);
     const newTotalCount = currentOrdersCount + 1;
-    if (newTotalCount >= 10) {
+    if (newTotalCount >= workshopCap) {
       await prisma.workshop.update({
         where: { id: workshop.id },
         data: { isSoldOut: true },
       });
-      console.log(`🔒 Taller ${workshop.title} completado (10/10 plazas) tras inscripción directa`);
+      console.log(`🔒 Taller ${workshop.title} completado (${newTotalCount}/${workshopCap} plazas) tras inscripción directa`);
     }
 
     // 5. Enviar emails de confirmación

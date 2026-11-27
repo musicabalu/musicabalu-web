@@ -25,6 +25,7 @@ export async function processFunnel({ sendNow = true } = {}) {
     include: {
       user: {
         include: {
+          orders: true,
           activityLogs: {
             orderBy: { createdAt: "asc" },
           },
@@ -63,8 +64,9 @@ export async function processFunnel({ sendNow = true } = {}) {
   };
 
   for (const [email, { user, initialOptIn }] of userMap.entries()) {
-    // Si ya tiene suscripción de pago activa, no le vendemos suscripción
-    if (user.hasActiveSub) {
+    // Si ya tiene suscripción de pago activa o pedido de suscripción, no le vendemos suscripción
+    const hasPaidSub = user.hasActiveSub || (user.orders || []).some(o => o.productType === 'subscription' && o.status === 'completed');
+    if (hasPaidSub) {
       statusSummary.subscribersExcluded++;
       continue;
     }
