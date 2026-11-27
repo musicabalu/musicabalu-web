@@ -9,40 +9,43 @@ import styles from './PaqueteRegalo.module.css';
 // Audios exclusivos diseñados para los instrumentos de la caja física
 const BOX_TRACKS = [
   {
-    id: 'cancion-panuelos',
-    title: 'Canción 1: Juego con los Pañuelos de Gasa',
-    subtitle: 'Movimiento continuo, fluidez y juego visual',
-    instrument: '2 Pañuelos de gasa',
+    id: 'cancion-panuelo-sonoro',
+    title: 'Canción 1: Pañuelo sonoro',
+    subtitle: 'Movimiento continuo y marcado, fluidez y contraste',
+    instrument: '2 Pañuelos',
     instrumentIcon: '🧣',
     badgeBg: '#fdf2f8',
     badgeColor: '#be185d',
     borderColor: '#f472b6',
-    src: '/audios/canciones/panuelos.mp3',
-    guide: 'Sostened un pañuelo en cada mano (o dadle uno a vuestro peque y otro a vosotras). Moveos por el espacio trazando ondas suaves en el aire. En las partes lentas, dejadlo flotar y caer suavemente. Podéis jugar a esconderos detrás de él y aparecer cantando el final de la frase.',
+    src: '/audios/paquete-regalo/panuelo-sonoro.mp3',
+    guideIntro: 'Canción frigia sin letra con dos partes muy diferenciadas que invitan a mezclar un movimiento ondulante con otro más marcado y vertical.',
+    guide: 'Sostened un pañuelo trazando ondas suaves en el aire en la primera parte… acompañad ese movimiento con todo el cuerpo de la manera más fluida posible. En la parte intermedia, que cambia de métrica y es mucho más rítmica, haced en el aire movimientos más verticales y secos.',
   },
   {
-    id: 'cancion-huevos',
-    title: 'Canción 2: Juego con los Huevos Sonoros',
+    id: 'cancion-mi-saquito',
+    title: 'Canción 2: Mi saquito',
     subtitle: 'Pulsación rítmica, contrastes dinámicos y parada',
-    instrument: '2 Huevos maraca',
-    instrumentIcon: '🥚',
-    badgeBg: '#eff6ff',
-    badgeColor: '#1d4ed8',
-    borderColor: '#60a5fa',
-    src: '/audios/canciones/cumbiabalu.mp3',
-    guide: 'Haced sonar los dos huevitos juntos siguiendo el pulso de la música. Jugad a esconder uno detrás de la espalda y sacarlo con energía, o hacedlos rodar suavemente por el suelo. Cuando la música respire o haga una pausa, ¡quietos como estatuas sin mover los huevos!',
-  },
-  {
-    id: 'recitado-saquitos',
-    title: 'Recitado: Juego con los Saquitos de Peso',
-    subtitle: 'Métrica rítmica pura, propiocepción y peso corporal',
     instrument: '2 Saquitos de psicomotricidad',
     instrumentIcon: '🧸',
     badgeBg: '#fef3c7',
     badgeColor: '#b45309',
     borderColor: '#fbbf24',
-    src: '/audios/recitados/chiquipan.mp3',
-    guide: 'Colocad un saquito sobre cada rodilla de vuestro peque (o sobre vuestros hombros o cabeza si jugáis sentados). El peso del saquito ayuda al cerebro infantil a ubicar su propio cuerpo en el espacio (propiocepción). Acompañad el ritmo del recitado meciendo o pasando el saquito de una mano a otra con suavidad.',
+    src: '/audios/paquete-regalo/mi-saquito.mp3',
+    guideIntro: 'Canción eólica con letra que sugiere un juego con diferentes movimientos, desde saltitos de conejito a “rodar” por el suelo o cualquier superficie. Además, también se pueden convertir en avioncitos o en cualquier animal o vehículo que se nos ocurra.',
+    guide: 'Cuando el saquito se mueve como un conejito va dando saltos al ritmo de la música por el suelo, por el cuerpo de nuestro bebé, por nuestra cabeza, etc. Cuando se convierte en cochecito, va rodando por la alfombra, por la cama, por la pared. Tumbaros en el suelo y jugad como niños… y recordad que cuando los coches se chocan hacen “Piii”.',
+  },
+  {
+    id: 'recitado-con-gracia-y-con-salero',
+    title: 'Recitado: Con gracia y con salero',
+    subtitle: 'Métrica rítmica pura, propiocepción y peso corporal',
+    instrument: '2 Huevos sonoros',
+    instrumentIcon: '🥚',
+    badgeBg: '#eff6ff',
+    badgeColor: '#1d4ed8',
+    borderColor: '#60a5fa',
+    src: '/audios/paquete-regalo/con-gracia-y-con-salero.mp3',
+    guideIntro: 'Recitado de métrica doble con letra que sugiere diferentes tipos de movimientos.',
+    guide: 'Haced sonar los dos huevitos juntos siguiendo el pulso de la música. Recordad que los huevitos pueden sonar diferentes si se mueven en el aire, se golpean el uno con el otro, se “masajeen” en el suelo… o incluso pueden ser silenciosos si las manos se mueven por el aire muy lentamente. Probad y sed creativos jugando. La letra del recitado os va a dar pie a realizar muchos tipos de movimiento y de sonidos.',
   },
 ];
 
@@ -343,7 +346,7 @@ function PaqueteRegaloContent({ allTracks }) {
           {name ? `¡Hola, ${name}!` : '¡Hola, familia!'}
         </h1>
         <p className={styles.heroSub}>
-          Aquí tienes las <strong>2 canciones y 1 recitado</strong> diseñados para jugar con los pañuelos, huevos y saquitos de tu caja, más las <strong>canciones, recitados y píldora en vídeo gratuitos</strong> de la comunidad.
+          Aquí tienes las <strong>2 canciones y 1 recitado</strong> diseñados para jugar con los pañuelos, huevos sonoros y saquitos de tu caja, más las <strong>canciones, recitados y píldora en vídeo gratuitos de nuestra Comunidad</strong>.
         </p>
 
         {/* Explicación Pedagógica Gordon MLT */}
@@ -354,7 +357,7 @@ function PaqueteRegaloContent({ allTracks }) {
               ¿Por qué estas melodías no tienen letras con historias?
             </h3>
             <p style={{ margin: 0, fontSize: '0.92rem', color: '#475569', lineHeight: '1.55' }}>
-              En Musicabalú componemos toda la música basándonos en la <strong>Teoría del Aprendizaje Musical (MLT) de Edwin Gordon</strong>. Al liberar al cerebro infantil de la sobrecarga de la palabra y los sintetizadores estridentes, el peque absorbe la entonación y el ritmo puro con total naturalidad, exactamente igual que aprende su idioma materno.
+              En Musicabalú componemos toda la música basándonos en la <strong>Teoría del Aprendizaje Musical (MLT) de Edwin Gordon</strong>. Al liberar al cerebro infantil de la sobrecarga de la palabra el peque absorbe la melodía y el ritmo con total naturalidad, exactamente igual que aprende su idioma materno.
             </p>
           </div>
         </div>
@@ -399,7 +402,7 @@ function PaqueteRegaloContent({ allTracks }) {
             border: '1.5px solid #86efac',
             borderRadius: '16px',
             padding: '14px 18px',
-            marginBottom: '24px',
+            marginBottom: '18px',
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
@@ -411,6 +414,25 @@ function PaqueteRegaloContent({ allTracks }) {
             <div>
               <strong>Consejo para el día a día:</strong> Añade esta página a la pantalla de inicio de tu móvil (tocando <em>Compartir → Añadir a pantalla de inicio</em>) para abrir tu reproductor de Musicabalú con 1 solo toque siempre que vayáis a jugar.
             </div>
+          </div>
+
+          {/* Recomendaciones didácticas de juego */}
+          <div style={{
+            backgroundColor: '#f8fafc',
+            border: '1.5px solid #e2e8f0',
+            borderRadius: '16px',
+            padding: '18px 20px',
+            marginBottom: '26px',
+            color: '#334155',
+            fontSize: '0.93rem',
+            lineHeight: '1.6'
+          }}>
+            <p style={{ margin: '0 0 10px 0' }}>
+              Recomendamos escuchar tranquilamente las canciones y el recitado varias veces hasta aprenderlas y, si se siente seguridad con la melodía y el ritmo, cantarlas al jugar con los materiales (ya sea con los audios de fondo o sin ellos).
+            </p>
+            <p style={{ margin: 0, color: '#64748b', fontSize: '0.88rem' }}>
+              Aquí os lanzamos algunas sugerencias de juego acompañados de cada audio, aunque os invitamos a ser creativos y adaptarlos a la edad, el momento y los gustos de cada peque.
+            </p>
           </div>
 
           {/* Grilla de las 3 pistas de la caja */}
@@ -462,9 +484,14 @@ function PaqueteRegaloContent({ allTracks }) {
                   <div className={styles.guideCard}>
                     <span style={{ fontSize: '1.2rem', lineHeight: '1' }}>✨</span>
                     <div>
-                      <strong style={{ fontSize: '0.85rem', color: '#1e293b', display: 'block', marginBottom: '2px' }}>
+                      <strong style={{ fontSize: '0.88rem', color: '#1e293b', display: 'block', marginBottom: '6px' }}>
                         Idea para jugar en casa con {track.instrument.toLowerCase()}:
                       </strong>
+                      {track.guideIntro && (
+                        <p style={{ margin: '0 0 8px 0', fontSize: '0.88rem', color: '#334155', lineHeight: '1.5', fontStyle: 'italic' }}>
+                          {track.guideIntro}
+                        </p>
+                      )}
                       <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569', lineHeight: '1.5' }}>
                         {track.guide}
                       </p>

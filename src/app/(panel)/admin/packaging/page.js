@@ -148,30 +148,30 @@ export default function PackagingAdminPage() {
           <div style={{ borderLeft: "4px solid #f472b6", backgroundColor: "#fff1f2", padding: "16px", borderRadius: "0 12px 12px 0" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "4px" }}>
               <span style={{ fontSize: "1.1rem" }}>🧣</span>
-              <strong style={{ color: "#9f1239", fontSize: "0.95rem" }}>Canción 1: Juego con Pañuelos</strong>
+              <strong style={{ color: "#9f1239", fontSize: "0.95rem" }}>Canción 1: Pañuelo sonoro</strong>
             </div>
             <p style={{ margin: "4px 0 0 0", fontSize: "0.85rem", color: "#881337", lineHeight: "1.5" }}>
-              Diseñada para <strong>movimiento continuo y fluidez</strong>. Estimula el seguimiento visual en bebés y la coordinación motriz gruesa al lanzar y atrapar el pañuelo.
-            </p>
-          </div>
-
-          <div style={{ borderLeft: "4px solid #60a5fa", backgroundColor: "#eff6ff", padding: "16px", borderRadius: "0 12px 12px 0" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "4px" }}>
-              <span style={{ fontSize: "1.1rem" }}>🥚</span>
-              <strong style={{ color: "#1e40af", fontSize: "0.95rem" }}>Canción 2: Juego con Huevos Sonoros</strong>
-            </div>
-            <p style={{ margin: "4px 0 0 0", fontSize: "0.85rem", color: "#1e3a8a", lineHeight: "1.5" }}>
-              Enfocada en <strong>pulsación rítmica, dinámicas (forte/piano) y paradas</strong>. Desarrolla el autocontrol inhibitorio y la precisión motriz fina.
+              Canción frigia sin letra para <strong>2 Pañuelos</strong>. Mezcla movimiento ondulante continuo con partes rítmicas verticales y secas.
             </p>
           </div>
 
           <div style={{ borderLeft: "4px solid #fbbf24", backgroundColor: "#fffbeb", padding: "16px", borderRadius: "0 12px 12px 0" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "4px" }}>
               <span style={{ fontSize: "1.1rem" }}>🧸</span>
-              <strong style={{ color: "#92400e", fontSize: "0.95rem" }}>Recitado: Juego con Saquitos de Peso</strong>
+              <strong style={{ color: "#92400e", fontSize: "0.95rem" }}>Canción 2: Mi saquito</strong>
             </div>
             <p style={{ margin: "4px 0 0 0", fontSize: "0.85rem", color: "#78350f", lineHeight: "1.5" }}>
-              Ritmo puro en métrica binaria o ternaria para trabajar <strong>propiocepción y peso corporal</strong>. Ayuda al peque a percibir los límites de su cuerpo y a relajarse.
+              Canción eólica con letra para <strong>2 Saquitos de psicomotricidad</strong>. Juegos de conejito dando saltitos o cochecito rodando por el cuerpo.
+            </p>
+          </div>
+
+          <div style={{ borderLeft: "4px solid #60a5fa", backgroundColor: "#eff6ff", padding: "16px", borderRadius: "0 12px 12px 0" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "4px" }}>
+              <span style={{ fontSize: "1.1rem" }}>🥚</span>
+              <strong style={{ color: "#1e40af", fontSize: "0.95rem" }}>Recitado: Con gracia y con salero</strong>
+            </div>
+            <p style={{ margin: "4px 0 0 0", fontSize: "0.85rem", color: "#1e3a8a", lineHeight: "1.5" }}>
+              Recitado de métrica doble con letra para <strong>2 Huevos sonoros</strong>. Pulsación, contrastes sonoros en el aire o suelo, y movimiento corporal.
             </p>
           </div>
         </div>

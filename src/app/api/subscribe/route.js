@@ -80,7 +80,7 @@ export async function POST(request) {
             </p>
 
             <p>
-              ¡Qué alegría que ya tengáis con vosotras la <strong>Caja Regalo de Musicabalú</strong>!
+              ¡Qué alegría que ya hayas abierto la <strong>Caja Regalo de Musicabalú</strong>!
             </p>
 
             <p>
@@ -99,7 +99,7 @@ export async function POST(request) {
             </div>
 
             <p>
-              Dentro de tu espacio tienes disponibles las <strong>canciones y recitados diseñados para los pañuelos de seda, huevos sonoros y saquitos de peso</strong> de tu caja, además de muestras de canciones, recitados y una píldora formativa en vídeo de nuestra comunidad.
+              Dentro de tu espacio tienes disponibles las <strong>dos canciones y el recitado diseñados para los pañuelos, huevos sonoros y saquitos de psicomotricidad</strong> de tu caja, además de muestras de canciones, recitados y una píldora formativa en vídeo de nuestra Comunidad.
             </p>
 
             <p>
@@ -110,8 +110,8 @@ export async function POST(request) {
               Un abrazo grande,
             </p>
             <p style="font-weight: 700; color: #1a202c; margin-top: 0;">
-              Javi Balú.<br/>
-              <span style="font-weight: 400; color: #718096; font-size: 14px;">Musicabalú</span>
+              Javi.<br/>
+              <span style="font-weight: 600; color: #00B2E3; font-size: 14px;">Musicabalú</span>
             </p>
 
             ${getNewsletterFooterHtml(cleanEmail, true)}
