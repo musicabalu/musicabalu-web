@@ -32,7 +32,7 @@ export default function PackagingAdminPage() {
           🎁 Paquete Regalo
         </h1>
         <p style={{ color: "#64748b", fontSize: "1.05rem", lineHeight: "1.6", margin: 0 }}>
-          Estrategia completa de la caja de regalo física de Musicabalú: tarjeta con QR, contenido musical exclusivo (2 canciones + 1 recitado), landing de desbloqueo, manual de packaging y escandallo de costes.
+          Estrategia completa de la caja de regalo física de Musicabalú: tarjeta con QR, contenido musical exclusivo (2 canciones + 1 recitado), landing de desbloqueo, manual de producción y escandallo real de costes.
         </p>
       </div>
 
@@ -51,13 +51,13 @@ export default function PackagingAdminPage() {
       }}>
         <div>
           <span style={{ backgroundColor: "#0284c7", color: "white", fontSize: "0.75rem", fontWeight: "800", padding: "3px 10px", borderRadius: "999px", textTransform: "uppercase" }}>
-            Página Pública Creada
+            Página Pública en Producción
           </span>
           <h3 style={{ margin: "6px 0 4px 0", color: "#0369a1", fontSize: "1.25rem", fontWeight: "900" }}>
             Landing de Desbloqueo: <code style={{ fontSize: "1.05rem", backgroundColor: "white", padding: "2px 8px", borderRadius: "6px", border: "1px solid #7dd3fc" }}>/paquete-regalo</code>
           </h3>
           <p style={{ margin: 0, color: "#0c4a6e", fontSize: "0.9rem", lineHeight: "1.5" }}>
-            La página a la que llega la familia al escanear el QR. Incluye formulario de captación de email, reproductor interactivo, descargas MP3 offline y guía de juego para cada instrumento.
+            La página a la que llega la familia al escanear el QR. Incluye bienvenida pedagógica, reproductor interactivo con las 3 pistas exclusivas más el repertorio gratuito de la Comunidad, y sugerencias de juego para cada instrumento.
           </p>
         </div>
         <Link
@@ -115,17 +115,17 @@ export default function PackagingAdminPage() {
               <strong style={{ color: "#0f172a", fontSize: "0.95rem" }}>Escaneo del QR en la tarjeta</strong>
             </div>
             <p style={{ fontSize: "0.88rem", color: "#64748b", margin: 0, lineHeight: "1.5" }}>
-              El código QR de la tarjeta lleva directamente a <code style={{ color: "#0369a1" }}>musicabalu.com/paquete-regalo</code>. Sin contraseñas complejas: solo escriben su <strong>Nombre y Email</strong> para registrarse y activar las canciones al instante.
+              El código QR de la tarjeta lleva directamente a <code style={{ color: "#0369a1" }}>musicabalu.com/paquete-regalo</code>. Sin contraseñas complejas: introducen su <strong>Nombre y Email</strong> para acceder directamente al reproductor personalizado.
             </p>
           </div>
 
           <div style={{ backgroundColor: "#f8fafc", padding: "18px", borderRadius: "14px", border: "1px solid #e2e8f0" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
               <span style={{ backgroundColor: "#00B2E3", color: "white", width: "24px", height: "24px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.85rem", fontWeight: "800" }}>2</span>
-              <strong style={{ color: "#0f172a", fontSize: "0.95rem" }}>Reproductor Web Integrado (Sin MP3 sueltos)</strong>
+              <strong style={{ color: "#0f172a", fontSize: "0.95rem" }}>Reproductor Web Integrado</strong>
             </div>
             <p style={{ fontSize: "0.88rem", color: "#64748b", margin: 0, lineHeight: "1.5" }}>
-              <strong>No permitimos la descarga de archivos MP3 sueltos</strong>. Para escuchar la música abren la plataforma web de Musicabalú (que pueden anclar a la pantalla de inicio del móvil). Así regresan a nuestra web cada vez que juegan en casa.
+              Para escuchar la música abren la plataforma web de Musicabalú (que pueden anclar con un toque a la pantalla de inicio del móvil). Así regresan a nuestra web cada vez que juegan en casa en lugar de almacenar archivos sueltos.
             </p>
           </div>
 
@@ -135,14 +135,14 @@ export default function PackagingAdminPage() {
               <strong style={{ color: "#0f172a", fontSize: "0.95rem" }}>Efecto Escaparate: Comunidad + Tienda</strong>
             </div>
             <p style={{ fontSize: "0.88rem", color: "#64748b", margin: 0, lineHeight: "1.5" }}>
-              Sigue el modelo de nuestra página de embudo: ven sus 3 pistas abiertas, pero tienen a la vista las canciones bloqueadas con candado 🔒 de la Comunidad y un escaparate directo con <strong>campanas y percusión de la tienda</strong> para ampliar su set de instrumentos.
+              Disfrutan de sus piezas exclusivas y de las canciones gratuitas de cortesía, conociendo de primera mano la metodología Gordon y viendo el acceso para unirse a la Comunidad completa y a la tienda de instrumentos.
             </p>
           </div>
         </div>
 
-        {/* Las 3 Piezas Musicales */}
+        {/* Las 3 Piezas Musicales Reales */}
         <h3 style={{ fontSize: "1.15rem", fontWeight: "900", color: "#0f172a", marginBottom: "14px" }}>
-          🎵 Contenido Musical del Paquete (2 Canciones + 1 Recitado)
+          🎵 Contenido Musical Real del Paquete (2 Canciones + 1 Recitado)
         </h3>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "16px", marginBottom: "26px" }}>
           <div style={{ borderLeft: "4px solid #fbbf24", backgroundColor: "#fffbeb", padding: "16px", borderRadius: "0 12px 12px 0" }}>
@@ -151,7 +151,7 @@ export default function PackagingAdminPage() {
               <strong style={{ color: "#92400e", fontSize: "0.95rem" }}>Canción 1: Mi saquito</strong>
             </div>
             <p style={{ margin: "4px 0 0 0", fontSize: "0.85rem", color: "#78350f", lineHeight: "1.5" }}>
-              Canción eólica con letra para <strong>2 Saquitos de psicomotricidad</strong>. Juegos de conejito dando saltitos o cochecito rodando por el cuerpo.
+              Canción eólica con letra para <strong>2 Saquitos de psicomotricidad</strong>. Juegos de movimiento: el saquito salta como conejito por el cuerpo o rueda como un cochecito por el suelo haciendo <em>&ldquo;Piii&rdquo;</em> al chocar.
             </p>
           </div>
 
@@ -161,7 +161,7 @@ export default function PackagingAdminPage() {
               <strong style={{ color: "#9f1239", fontSize: "0.95rem" }}>Canción 2: Pañuelo sonoro</strong>
             </div>
             <p style={{ margin: "4px 0 0 0", fontSize: "0.85rem", color: "#881337", lineHeight: "1.5" }}>
-              Canción frigia sin letra para <strong>2 Pañuelos</strong>. Mezcla movimiento ondulante continuo con partes rítmicas verticales y secas.
+              Canción frigia sin letra para <strong>2 Pañuelos</strong>. Dos partes muy contrastadas: primera parte fluida con ondas suaves en el aire y parte intermedia rítmica con movimientos más verticales y secos.
             </p>
           </div>
 
@@ -171,37 +171,17 @@ export default function PackagingAdminPage() {
               <strong style={{ color: "#1e40af", fontSize: "0.95rem" }}>Recitado: Con gracia y con salero</strong>
             </div>
             <p style={{ margin: "4px 0 0 0", fontSize: "0.85rem", color: "#1e3a8a", lineHeight: "1.5" }}>
-              Recitado de métrica doble con letra para <strong>2 Huevos sonoros</strong>. Pulsación, contrastes sonoros en el aire o suelo, y movimiento corporal.
+              Recitado de métrica doble con letra para <strong>2 Huevos sonoros</strong>. Exploración sonora: hacer sonar al pulso, golpes entre sí, deslizar o masajear en el suelo, y movimiento silencioso lento.
             </p>
           </div>
         </div>
 
-        {/* Guía de Diseño de la Tarjeta Física */}
+        {/* Guía de Diseño e Impresión de la Tarjeta Física */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px", flexWrap: "wrap", gap: "10px" }}>
           <h3 style={{ fontSize: "1.15rem", fontWeight: "900", color: "#0f172a", margin: 0 }}>
-            📐 Tarjeta Física Octavilla (A7: 7,4 × 10,5 cm)
+            📐 Tarjeta Física: Formato Octavilla (4 en 1 A4 a doble cara)
           </h3>
           <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
-            <a
-              href="/tarjeta-paquete-regalo.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                fontSize: "0.82rem",
-                fontWeight: "700",
-                color: "#0284c7",
-                backgroundColor: "#e0f2fe",
-                padding: "6px 12px",
-                borderRadius: "10px",
-                textDecoration: "none",
-                border: "1px solid #bae6fd",
-              }}
-            >
-              👁️ Ver / Imprimir Tarjeta A7
-            </a>
             <a
               href="/tarjeta_octavilla_paquete_regalo.pdf"
               target="_blank"
@@ -220,7 +200,7 @@ export default function PackagingAdminPage() {
                 border: "1px solid #fecdd3",
               }}
             >
-              📄 Descargar PDF
+              📄 Descargar PDF Octavilla
             </a>
           </div>
         </div>
@@ -228,12 +208,13 @@ export default function PackagingAdminPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "18px" }}>
             <div>
               <strong style={{ color: "#0f172a", display: "block", marginBottom: "6px", fontSize: "0.92rem" }}>
-                📄 Formato y Papel Recomendado
+                📄 Formato y Papel Utilizado
               </strong>
               <ul style={{ margin: 0, paddingLeft: "18px", fontSize: "0.87rem", color: "#475569", lineHeight: "1.6" }}>
-                <li>Tamaño: <strong>Octavilla A6 / A7</strong>. Formato ideal que respira sobre el papel de seda.</li>
-                <li>Gramaje: <strong>Cartulina de 180 g (Librería Soledad)</strong>. Excelente cuerpo para este formato y tacto suave para escribir a mano.</li>
-                <li>Acabado: Mate antihuellas para escribir a mano con bolígrafo o pluma sin que resbale.</li>
+                <li>Formato final: <strong>Octavilla (105 × 148 mm aprox.)</strong>. Se montan 4 octavillas por cada hoja A4 impresa a doble cara y luego se guillotina en cruz.</li>
+                <li>Gramaje: <strong>Cartulina de 180 gramos</strong> (Librería Soledad). Suficiente cuerpo y rigidez para una tarjeta interior sin abultar en la caja.</li>
+                <li>Acabado: Mate antihuellas para que los familiares puedan escribir a mano con cualquier bolígrafo sin que resbale ni manche.</li>
+                <li>Coste real de imprenta: <strong>14,70 € en total para las 50 cajas</strong> (apenas 0,29 € por tarjeta).</li>
               </ul>
             </div>
 
@@ -242,9 +223,9 @@ export default function PackagingAdminPage() {
                 🎨 Cara A (Anverso: Emoción y Dedicatoria)
               </strong>
               <ul style={{ margin: 0, paddingLeft: "18px", fontSize: "0.87rem", color: "#475569", lineHeight: "1.6" }}>
-                <li>Logo de Musicabalú con frase: <em>&ldquo;Música para compartir y crecer juntos&rdquo;</em>.</li>
-                <li>Líneas para rellenar a mano: <strong>Para:</strong> _______ / <strong>De:</strong> _______</li>
-                <li>Espacio libre para una dedicatoria cariñosa de quien regala la caja.</li>
+                <li>Logo de Musicabalú con lema: <em>&ldquo;Música para compartir y crecer juntos&rdquo;</em>.</li>
+                <li>Campos para rellenar a mano con bolígrafo: <strong>Para:</strong> _______ / <strong>De:</strong> _______</li>
+                <li>Espacio despejado para que quien regala escriba su mensaje personal con cariño.</li>
               </ul>
             </div>
 
@@ -253,17 +234,39 @@ export default function PackagingAdminPage() {
                 📲 Cara B (Reverso: Desbloqueo y Seguridad)
               </strong>
               <ul style={{ margin: 0, paddingLeft: "18px", fontSize: "0.87rem", color: "#475569", lineHeight: "1.6" }}>
-                <li><strong>Código QR grande y contrastado</strong> en el centro.</li>
-                <li>URL visible debajo: <code style={{ color: "#00B2E3", fontWeight: "700" }}>musicabalu.com/paquete-regalo</code></li>
-                <li>Texto: <em>&ldquo;Escanea este código con la cámara de tu móvil para activar y escuchar las 2 canciones y el recitado creados para los instrumentos de esta caja.&rdquo;</em></li>
-                <li>Aviso legal en letra pequeña: Marcado CE, instrumentos para uso bajo supervisión de un adulto.</li>
+                <li><strong>Código QR central grande y nítido</strong> generado para contraste óptimo.</li>
+                <li>Dirección web directa: <code style={{ color: "#00B2E3", fontWeight: "700" }}>musicabalu.com/paquete-regalo</code></li>
+                <li>Instrucción clara: enfocar con la cámara del móvil para entrar a los audios y recursos.</li>
+                <li>Pie legal informativo: marcado CE y advertencia de uso bajo supervisión adulta.</li>
               </ul>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Comparativa Visual: Caja Real vs Resultado Unboxing */}
+      {/* Seguridad, Marcado CE y Facturas de Compra */}
+      <div style={{
+        backgroundColor: "#f0fdf4",
+        border: "1.5px solid #bbf7d0",
+        borderRadius: "20px",
+        padding: "24px 28px",
+        marginBottom: "36px"
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px" }}>
+          <span style={{ fontSize: "1.5rem" }}>🛡️</span>
+          <h3 style={{ fontSize: "1.2rem", fontWeight: "900", color: "#166534", margin: 0 }}>
+            Seguridad Legal y Materiales: ¿Qué documentación conservar?
+          </h3>
+        </div>
+        <p style={{ fontSize: "0.95rem", color: "#14532d", lineHeight: "1.6", margin: "0 0 12px 0" }}>
+          <strong>Solo necesitas conservar las facturas de compra de los proveedores de los materiales</strong> (huevos, saquitos y pañuelos), ya que acreditan legalmente que eres distribuidor y no el fabricante industrial. <strong>NO es necesario guardar las bolsas de plástico ni el empaquetado vacío original</strong>, puedes tirarlas o reciclarlas tranquilamente para ahorrar espacio.
+        </p>
+        <div style={{ backgroundColor: "white", padding: "14px 18px", borderRadius: "12px", border: "1px solid #86efac", fontSize: "0.88rem", color: "#15803d", lineHeight: "1.5" }}>
+          💡 <em>Recomendación práctica:</em> Guarda las facturas en tu carpeta de contabilidad y, si la bolsa traía una pegatina con el marcado CE o número de lote del fabricante, hazle una foto rápida con el móvil antes de reciclarla para tenerla digitalizada por si algún día necesitas consultar la referencia exacta.
+        </div>
+      </div>
+
+      {/* Comparativa Visual: Caja Real */}
       <div style={{
         display: "grid",
         gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
@@ -295,7 +298,7 @@ export default function PackagingAdminPage() {
           </p>
         </div>
 
-        {/* Resultado Unboxing */}
+        {/* Presentación Interior */}
         <div style={{
           backgroundColor: "white",
           borderRadius: "20px",
@@ -304,8 +307,8 @@ export default function PackagingAdminPage() {
           boxShadow: "0 8px 24px rgba(0, 178, 227, 0.12)"
         }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
-            <span style={{ fontWeight: "800", color: "#0f172a", fontSize: "1rem" }}>✨ Experiencia Unboxing (Abierta)</span>
-            <span style={{ backgroundColor: "#e0f2fe", color: "#0369a1", fontSize: "0.75rem", fontWeight: "800", padding: "3px 8px", borderRadius: "999px" }}>Objetivo Final</span>
+            <span style={{ fontWeight: "800", color: "#0f172a", fontSize: "1rem" }}>✨ Experiencia Unboxing</span>
+            <span style={{ backgroundColor: "#e0f2fe", color: "#0369a1", fontSize: "0.75rem", fontWeight: "800", padding: "3px 8px", borderRadius: "999px" }}>Presentación</span>
           </div>
           <div style={{ position: "relative", width: "100%", height: "260px", borderRadius: "14px", overflow: "hidden", backgroundColor: "#f8fafc" }}>
             <Image
@@ -316,147 +319,12 @@ export default function PackagingAdminPage() {
             />
           </div>
           <p style={{ fontSize: "0.88rem", color: "#64748b", marginTop: "12px", marginBottom: 0, lineHeight: "1.5" }}>
-            Al levantar la solapa, los padres ven el papel de seda en tono pastel cerrado con la pegatina y, reposando encima, la tarjeta de bienvenida con el código QR.
+            Al levantar la solapa de la caja, el papel de seda envuelve los materiales musicales y, reposando encima, la tarjeta octavilla con la dedicatoria y el código QR de desbloqueo.
           </p>
         </div>
       </div>
 
-      {/* Aclaración: ¿1 papel o 2 papeles? */}
-      <div style={{
-        backgroundColor: "#fffbeb",
-        border: "1.5px solid #fde68a",
-        borderRadius: "20px",
-        padding: "24px",
-        marginBottom: "36px"
-      }}>
-        <h3 style={{ fontSize: "1.15rem", fontWeight: "800", color: "#92400e", margin: "0 0 10px 0", display: "flex", alignItems: "center", gap: "8px" }}>
-          <span>💡</span> Aclaración sobre el papel de seda de la foto
-        </h3>
-        <p style={{ fontSize: "0.95rem", color: "#78350f", lineHeight: "1.6", margin: "0 0 12px 0" }}>
-          En la foto generada parece que hay una banda o faja decorativa más estrecha en el centro. Esto se puede hacer de dos formas:
-        </p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "16px" }}>
-          <div style={{ backgroundColor: "white", padding: "16px", borderRadius: "12px", border: "1px solid #fef3c7" }}>
-            <strong style={{ color: "#92400e", display: "block", marginBottom: "6px" }}>Opción 1: Un solo pliego (Recomendada por sencillez)</strong>
-            <p style={{ fontSize: "0.88rem", color: "#78350f", margin: 0, lineHeight: "1.5" }}>
-              Usas un único pliego de papel de seda (blanco o pastel de unos 50 cm de ancho). Cubres el fondo y doblas las dos alas al centro solapándose 4-5 cm. Queda impecable, minimalista y es el método más rápido para montar las 50 cajas.
-            </p>
-          </div>
-          <div style={{ backgroundColor: "white", padding: "16px", borderRadius: "12px", border: "1px solid #fef3c7" }}>
-            <strong style={{ color: "#92400e", display: "block", marginBottom: "6px" }}>Opción 2: Pliego base + Tira central (Efecto fajín)</strong>
-            <p style={{ fontSize: "0.88rem", color: "#78350f", margin: 0, lineHeight: "1.5" }}>
-              Cierras el pliego base normalmente y, antes de pegar el sticker, le colocas una tira estrecha de papel kraft o de papel seda de contraste (de unos 8 cm de ancho) que cruza el paquete como un cinturón. Es muy vistoso, aunque añade 1 minuto más de trabajo por caja.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Guía Paso a Paso */}
-      <div style={{
-        backgroundColor: "white",
-        borderRadius: "20px",
-        padding: "28px",
-        border: "1.5px solid #e2e8f0",
-        boxShadow: "0 4px 20px rgba(0,0,0,0.04)",
-        marginBottom: "36px"
-      }}>
-        <h2 style={{ fontSize: "1.4rem", fontWeight: "900", color: "#0f172a", marginBottom: "20px" }}>
-          📐 Paso a Paso de Montaje
-        </h2>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "20px" }}>
-          <div style={{ backgroundColor: "#f8fafc", padding: "20px", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
-              <span style={{ backgroundColor: "#00B2E3", color: "white", width: "24px", height: "24px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.85rem", fontWeight: "800" }}>1</span>
-              <strong style={{ color: "#0f172a", fontSize: "0.95rem" }}>Colocar el pliego</strong>
-            </div>
-            <p style={{ fontSize: "0.88rem", color: "#64748b", margin: 0, lineHeight: "1.5" }}>
-              Coloca el papel centrado en el fondo, dejando que sobresalgan alas amplias a izquierda y derecha de la caja.
-            </p>
-          </div>
-
-          <div style={{ backgroundColor: "#f8fafc", padding: "20px", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
-              <span style={{ backgroundColor: "#00B2E3", color: "white", width: "24px", height: "24px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.85rem", fontWeight: "800" }}>2</span>
-              <strong style={{ color: "#0f172a", fontSize: "0.95rem" }}>Base de pañuelos</strong>
-            </div>
-            <p style={{ fontSize: "0.88rem", color: "#64748b", margin: 0, lineHeight: "1.5" }}>
-              Dobla los <strong>2 pañuelos de gasa planos</strong> en el fondo como alfombra textil. Encima acomoda los <strong>2 huevos y los 2 saquitos</strong> en paralelo.
-            </p>
-          </div>
-
-          <div style={{ backgroundColor: "#f8fafc", padding: "20px", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
-              <span style={{ backgroundColor: "#00B2E3", color: "white", width: "24px", height: "24px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.85rem", fontWeight: "800" }}>3</span>
-              <strong style={{ color: "#0f172a", fontSize: "0.95rem" }}>Pliegue y sello</strong>
-            </div>
-            <p style={{ fontSize: "0.88rem", color: "#64748b", margin: 0, lineHeight: "1.5" }}>
-              Pliega ala izquierda y luego ala derecha solapándose suavemente en el centro. Coloca la <strong>pegatina redonda</strong> en la unión central.
-            </p>
-          </div>
-
-          <div style={{ backgroundColor: "#f8fafc", padding: "20px", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
-              <span style={{ backgroundColor: "#00B2E3", color: "white", width: "24px", height: "24px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.85rem", fontWeight: "800" }}>4</span>
-              <strong style={{ color: "#0f172a", fontSize: "0.95rem" }}>Tarjeta con QR</strong>
-            </div>
-            <p style={{ fontSize: "0.88rem", color: "#64748b", margin: 0, lineHeight: "1.5" }}>
-              Deja la tarjeta reposando justo encima del papel cerrado (o con una esquinita bajo la pegatina). Al abrir la tapa, es lo primero que leen.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Sección Pegatinas: Precios y Proveedores */}
-      <div style={{
-        backgroundColor: "white",
-        borderRadius: "20px",
-        padding: "28px",
-        border: "1.5px solid #e2e8f0",
-        boxShadow: "0 4px 20px rgba(0,0,0,0.04)",
-        marginBottom: "36px"
-      }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
-          <span style={{ fontSize: "1.6rem" }}>🏷️</span>
-          <h2 style={{ fontSize: "1.35rem", fontWeight: "900", color: "#0f172a", margin: 0 }}>
-            ¿Encarece comprar pegatinas? (Precios y Dónde pedirlas)
-          </h2>
-        </div>
-        <p style={{ color: "#475569", fontSize: "0.95rem", lineHeight: "1.6", marginBottom: "20px" }}>
-          <strong>No, en absoluto.</strong> Las pegatinas personalizadas son uno de los elementos más baratos de imprenta y el que más multiplica la sensación de producto profesional. Para un lote de 50 o 100 cajas, el coste unitario es de apenas <strong>0,08 € a 0,15 € por caja</strong>.
-        </p>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "16px", marginBottom: "20px" }}>
-          <div style={{ border: "1px solid #e2e8f0", borderRadius: "14px", padding: "16px" }}>
-            <h4 style={{ margin: "0 0 6px 0", color: "#0f172a", fontWeight: "800" }}>Opción 1: Imprenta Local / Copistería en Murcia</h4>
-            <p style={{ margin: 0, fontSize: "0.88rem", color: "#64748b", lineHeight: "1.5" }}>
-              Vas a una imprenta digital (ej. Gráficas San Antonio, Copistería técnica cerca de la universidad, etc.). Les pides <strong>2 o 3 pliegos A3 en papel adhesivo con medio corte circular</strong>.
-              <br /><strong style={{ color: "#0f172a" }}>Coste:</strong> ~6 € a 10 € en total. Te las dan en el mismo día.
-            </p>
-          </div>
-
-          <div style={{ border: "1px solid #e2e8f0", borderRadius: "14px", padding: "16px" }}>
-            <h4 style={{ margin: "0 0 6px 0", color: "#0f172a", fontWeight: "800" }}>Opción 2: Imprentas Online (Camaloon, Sticker Mule, VistaPrint)</h4>
-            <p style={{ margin: 0, fontSize: "0.88rem", color: "#64748b", lineHeight: "1.5" }}>
-              Pides un lote de <strong>50 o 100 pegatinas redondas de 3,5 cm o 4 cm</strong>. Vienen troqueladas individualmente o en rollos.
-              <br /><strong style={{ color: "#0f172a" }}>Coste:</strong> ~12 € a 16 € con envío incluido (~0,12 € / ud).
-            </p>
-          </div>
-        </div>
-
-        <div style={{ backgroundColor: "#f0fdf4", border: "1px solid #bbf7d0", padding: "14px 18px", borderRadius: "12px" }}>
-          <strong style={{ color: "#166534", fontSize: "0.92rem", display: "block", marginBottom: "4px" }}>
-            ✅ Especificaciones recomendadas para el archivo de la pegatina:
-          </strong>
-          <span style={{ fontSize: "0.86rem", color: "#15803d", lineHeight: "1.5" }}>
-            • Formato: <strong>Redonda de 3,5 cm o 4 cm de diámetro</strong>.<br />
-            • Diseño: Fondo blanco (o transparente) con el isotipo de Musicabalú (el corazón con destellos o el logo completo).<br />
-            • Acabado: <strong>Mate o satinado suave</strong> (queda mucho más elegante que el brillo plástico para un producto infantil).
-          </span>
-        </div>
-      </div>
-
-      {/* Escandallo Financiero de las 50 cajas */}
+      {/* Escandallo Financiero Real de las 50 cajas */}
       <div style={{
         backgroundColor: "white",
         borderRadius: "20px",
@@ -464,55 +332,78 @@ export default function PackagingAdminPage() {
         border: "1.5px solid #e2e8f0",
         boxShadow: "0 4px 20px rgba(0,0,0,0.04)"
       }}>
-        <h2 style={{ fontSize: "1.35rem", fontWeight: "900", color: "#0f172a", marginBottom: "16px" }}>
-          💰 Escandallo de Coste y Margen (Lote 50 Cajas de Navidad)
-        </h2>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px", marginBottom: "16px" }}>
+          <div>
+            <h2 style={{ fontSize: "1.35rem", fontWeight: "900", color: "#0f172a", margin: 0 }}>
+              💰 Escandallo de Coste Real (Lote 50 Cajas de Navidad)
+            </h2>
+            <p style={{ margin: "4px 0 0 0", color: "#64748b", fontSize: "0.88rem" }}>
+              Cifras reales definitivas basadas en las facturas y pedidos de compra cerrados.
+            </p>
+          </div>
+          <span style={{ backgroundColor: "#dcfce7", color: "#166534", fontSize: "0.8rem", fontWeight: "800", padding: "4px 12px", borderRadius: "999px" }}>
+            Costes 100% Reales
+          </span>
+        </div>
 
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
             <thead>
               <tr style={{ borderBottom: "2px solid #e2e8f0", textAlign: "left", color: "#64748b" }}>
                 <th style={{ padding: "12px 14px" }}>Concepto</th>
-                <th style={{ padding: "12px 14px" }}>Coste Unitario</th>
+                <th style={{ padding: "12px 14px" }}>Coste Unitario (por caja)</th>
                 <th style={{ padding: "12px 14px" }}>Total (50 cajas)</th>
               </tr>
             </thead>
             <tbody>
               <tr style={{ borderBottom: "1px solid #f1f5f9" }}>
                 <td style={{ padding: "12px 14px", color: "#1e293b" }}>
-                  <strong>Materiales musicales</strong> (2 pañuelos de gasa + 2 huevos sonoros + 2 saquitos de peso)
+                  <strong>Cajas postales automontables</strong> (blancas con impresión frontal)
                 </td>
-                <td style={{ padding: "12px 14px" }}>~6,50 €</td>
-                <td style={{ padding: "12px 14px" }}>325,00 €</td>
+                <td style={{ padding: "12px 14px" }}>1,91 €</td>
+                <td style={{ padding: "12px 14px", fontWeight: "600" }}>95,50 €</td>
               </tr>
               <tr style={{ borderBottom: "1px solid #f1f5f9" }}>
                 <td style={{ padding: "12px 14px", color: "#1e293b" }}>
-                  Caja postal blanca + papel de seda
+                  <strong>Pañuelos de gasa</strong> (2 unidades por caja · 100 pañuelos)
                 </td>
-                <td style={{ padding: "12px 14px" }}>~2,50 €</td>
-                <td style={{ padding: "12px 14px" }}>125,00 €</td>
+                <td style={{ padding: "12px 14px" }}>1,12 €</td>
+                <td style={{ padding: "12px 14px", fontWeight: "600" }}>55,96 €</td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid #f1f5f9" }}>
+                <td style={{ padding: "12px 14px", color: "#1e293b" }}>
+                  <strong>Huevos sonoros</strong> (2 unidades por caja · 100 huevos de calidad)
+                </td>
+                <td style={{ padding: "12px 14px" }}>4,18 €</td>
+                <td style={{ padding: "12px 14px", fontWeight: "600" }}>209,04 €</td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid #f1f5f9" }}>
+                <td style={{ padding: "12px 14px", color: "#1e293b" }}>
+                  <strong>Saquitos de psicomotricidad</strong> (2 unidades por caja · 100 saquitos)
+                </td>
+                <td style={{ padding: "12px 14px" }}>2,45 €</td>
+                <td style={{ padding: "12px 14px", fontWeight: "600" }}>122,39 €</td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid #f1f5f9" }}>
+                <td style={{ padding: "12px 14px", color: "#1e293b" }}>
+                  <strong>Papel de seda</strong> (envoltorio interior)
+                </td>
+                <td style={{ padding: "12px 14px" }}>0,18 €</td>
+                <td style={{ padding: "12px 14px", fontWeight: "600" }}>8,99 €</td>
               </tr>
               <tr style={{ borderBottom: "1px solid #f1f5f9", backgroundColor: "#f0fdf4" }}>
                 <td style={{ padding: "12px 14px", color: "#166534" }}>
-                  <strong>Tarjetas con QR y dedicatoria (Librería Soledad)</strong><br />
-                  <span style={{ fontSize: "0.8rem", color: "#15803d" }}>Octavillas a 2 caras en cartulina 180g (precio real cerrado)</span>
+                  <strong>Tarjetas con QR y dedicatoria</strong> (Librería Soledad · 180 g)
                 </td>
-                <td style={{ padding: "12px 14px", fontWeight: "700", color: "#166534" }}>0,30 €</td>
-                <td style={{ padding: "12px 14px", fontWeight: "700", color: "#166534" }}>15,00 €</td>
+                <td style={{ padding: "12px 14px", fontWeight: "700", color: "#166534" }}>0,29 €</td>
+                <td style={{ padding: "12px 14px", fontWeight: "700", color: "#166534" }}>14,70 €</td>
               </tr>
-              <tr style={{ borderBottom: "1px solid #f1f5f9" }}>
-                <td style={{ padding: "12px 14px", color: "#1e293b" }}>
-                  Pegatinas redondas cierre (logo / corazón)
-                </td>
-                <td style={{ padding: "12px 14px" }}>~0,15 €</td>
-                <td style={{ padding: "12px 14px" }}>7,50 €</td>
+              <tr style={{ backgroundColor: "#f0f9ff", fontWeight: "800", color: "#0369a1", fontSize: "1rem" }}>
+                <td style={{ padding: "14px" }}>COSTE TOTAL REAL</td>
+                <td style={{ padding: "14px" }}>10,13 €</td>
+                <td style={{ padding: "14px" }}>506,58 €</td>
               </tr>
-              <tr style={{ backgroundColor: "#f0f9ff", fontWeight: "800", color: "#0369a1" }}>
-                <td style={{ padding: "14px" }}>COSTE TOTAL POR CAJA</td>
-                <td style={{ padding: "14px" }}>9,45 €</td>
-                <td style={{ padding: "14px" }}>472,50 €</td>
-              </tr>
-              <tr style={{ backgroundColor: "#ecfdf5", fontWeight: "800", color: "#065f46" }}>
+              <tr style={{ backgroundColor: "#ecfdf5", fontWeight: "800", color: "#065f46", fontSize: "1rem" }}>
                 <td style={{ padding: "14px" }}>PVP VENTA RECOMENDADO</td>
                 <td style={{ padding: "14px" }}>29,90 €</td>
                 <td style={{ padding: "14px" }}>1.495,00 €</td>
@@ -521,8 +412,11 @@ export default function PackagingAdminPage() {
           </table>
         </div>
 
-        <div style={{ marginTop: "18px", padding: "14px 18px", backgroundColor: "#faf5ff", border: "1px solid #e9d5ff", borderRadius: "12px", color: "#6b21a8", fontSize: "0.92rem", fontWeight: "700" }}>
-          🎉 Beneficio neto estimado: ~1.022,50 € de margen limpio en las 50 cajas (68,4 % de margen bruto).
+        <div style={{ marginTop: "18px", padding: "16px 20px", backgroundColor: "#faf5ff", border: "1px solid #e9d5ff", borderRadius: "14px", color: "#6b21a8", fontSize: "0.95rem", fontWeight: "700", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
+          <span>🎉 Beneficio neto real estimado: <strong>988,42 € de margen limpio</strong> en las 50 cajas</span>
+          <span style={{ backgroundColor: "#8b5cf6", color: "white", padding: "4px 12px", borderRadius: "999px", fontSize: "0.85rem" }}>
+            66,1% Margen Bruto
+          </span>
         </div>
       </div>
     </div>
