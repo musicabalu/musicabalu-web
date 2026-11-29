@@ -16,8 +16,9 @@ export default function ProductCard({ producto }) {
   const isMensual = producto.id === 'sub_mensual';
   const isAnual = producto.id === 'sub_anual';
   const isGift = producto.id === 'regala_musicabalu';
+  const isPackage = producto.id === 'paquete_regalo';
   const isSub = producto.isSubscription;
-  const alreadySubscribed = producto.hasFullAccess && isSub && !isGift;
+  const alreadySubscribed = producto.hasFullAccess && isSub && !isGift && !isPackage;
 
   const targetUrl = alreadySubscribed ? "/comunidad/canciones" : `/tienda/${producto.id}`;
 
@@ -35,11 +36,13 @@ export default function ProductCard({ producto }) {
           transform: hovered ? "translateY(-6px)" : "translateY(0)",
           border: alreadySubscribed 
             ? "2px solid #86efac" 
-            : isGift
-              ? "2px solid var(--color-pink, #F4436C)"
-              : isMensual 
-                ? "2px solid var(--color-cyan, #00B2E3)" 
-                : "1.5px solid var(--color-border, #e2e8f0)",
+            : isPackage
+              ? "2px solid #fb7185"
+              : isGift
+                ? "2px solid var(--color-pink, #F4436C)"
+                : isMensual 
+                  ? "2px solid var(--color-cyan, #00B2E3)" 
+                  : "1.5px solid var(--color-border, #e2e8f0)",
           boxShadow: hovered
             ? "0 16px 40px rgba(0,0,0,0.1)"
             : "0 8px 24px rgba(0,0,0,0.04)",
@@ -49,7 +52,7 @@ export default function ProductCard({ producto }) {
         onMouseLeave={() => setHovered(false)}
       >
         {/* Etiqueta de tipo / estado */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: isPackage && hasImages ? "14px" : "20px" }}>
           {alreadySubscribed ? (
             <span style={{
               padding: "6px 14px",
@@ -60,6 +63,17 @@ export default function ProductCard({ producto }) {
               fontWeight: "bold",
             }}>
               ✅ Incluido en tu cuenta
+            </span>
+          ) : isPackage ? (
+            <span style={{
+              padding: "6px 14px",
+              borderRadius: "20px",
+              backgroundColor: "#ffe4e6",
+              color: "#be123c",
+              fontSize: "0.85rem",
+              fontWeight: "bold",
+            }}>
+              🎁 Caja Física · Edición Limitada
             </span>
           ) : isMensual ? (
             <span style={{
@@ -107,22 +121,46 @@ export default function ProductCard({ producto }) {
             </span>
           )}
 
-          {hasImages ? (
+          {!isPackage && hasImages ? (
             <div style={{ position: "relative", width: "42px", height: "42px", flexShrink: 0 }}>
               <Image src={mainImage} alt={producto.name} fill style={{ objectFit: "contain" }} sizes="42px" />
             </div>
-          ) : (
+          ) : !isPackage ? (
             <span style={{ fontSize: "1.8rem" }}>
               {producto.emoji}
             </span>
-          )}
+          ) : null}
         </div>
 
-        <h2 style={{ fontSize: "1.5rem", color: "var(--color-dark)", marginBottom: "8px", fontFamily: "var(--font-heading)", fontWeight: "800" }}>
+        {isPackage && hasImages && (
+          <div style={{ position: "relative", width: "100%", height: "200px", borderRadius: "16px", overflow: "hidden", marginBottom: "16px", backgroundColor: "#f8fafc" }}>
+            <Image src={mainImage} alt={producto.name} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 360px" />
+          </div>
+        )}
+
+        <h2 style={{ fontSize: "1.45rem", color: "var(--color-dark)", marginBottom: "8px", fontFamily: "var(--font-heading)", fontWeight: "800", lineHeight: "1.25" }}>
           {producto.name}
         </h2>
 
-        {(isSub || isGift) && (
+        {isPackage ? (
+          <div style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "6px",
+            backgroundColor: "#fff1f2",
+            border: "1.5px solid #fecdd3",
+            padding: "6px 12px",
+            borderRadius: "10px",
+            fontSize: "0.83rem",
+            color: "#9f1239",
+            fontWeight: "700",
+            marginBottom: "16px",
+            alignSelf: "flex-start"
+          }}>
+            <span>📦</span>
+            <span>6 Instrumentos + 3 Pistas Exclusivas + Tarjeta QR</span>
+          </div>
+        ) : (isSub || isGift) ? (
           <div style={{
             display: "inline-flex",
             alignItems: "center",
@@ -140,8 +178,8 @@ export default function ProductCard({ producto }) {
             <span>🏡</span>
             <span>Licencia individual para uso familiar</span>
           </div>
-        )}
-        
+        ) : null}
+
         <p style={{
           color: "var(--color-text-light)",
           fontSize: "0.95rem",
@@ -172,6 +210,16 @@ export default function ProductCard({ producto }) {
               </div>
               <span style={{ display: "block", fontSize: "0.85rem", color: "var(--color-cyan, #00B2E3)", fontWeight: "bold", marginTop: "4px" }}>
                 Precio congelado de por vida
+              </span>
+            </div>
+          ) : isPackage ? (
+            <div>
+              <div style={{ display: "flex", alignItems: "baseline", gap: "8px" }}>
+                <span style={{ fontSize: "2.3rem", fontWeight: "bold", color: "var(--color-dark)" }}>29,90 €</span>
+                <span style={{ fontSize: "1rem", color: "var(--color-text-light)" }}>/ caja física</span>
+              </div>
+              <span style={{ display: "block", fontSize: "0.85rem", color: "#e11d48", fontWeight: "bold", marginTop: "4px" }}>
+                Sin cuotas · Acceso de por vida
               </span>
             </div>
           ) : isGift ? (
@@ -205,7 +253,7 @@ export default function ProductCard({ producto }) {
             <span
               className={`btn ${
                 alreadySubscribed ? "btn-outline" :
-                isGift ? "btn-primary" :
+                (isGift || isPackage) ? "btn-primary" :
                 isMensual ? "btn-cyan" : "btn-dark"
               }`}
               style={{
@@ -216,12 +264,16 @@ export default function ProductCard({ producto }) {
                 fontWeight: "bold",
                 borderRadius: "30px",
                 fontSize: "1rem",
-                background: isGift ? "linear-gradient(135deg, #ec4899 0%, #db2777 100%)" : undefined,
-                color: isGift ? "#fff" : undefined,
-                border: isGift ? "none" : undefined,
+                background: isPackage 
+                  ? "linear-gradient(135deg, #e11d48 0%, #be123c 100%)" 
+                  : isGift 
+                    ? "linear-gradient(135deg, #ec4899 0%, #db2777 100%)" 
+                    : undefined,
+                color: (isGift || isPackage) ? "#fff" : undefined,
+                border: (isGift || isPackage) ? "none" : undefined,
               }}
             >
-              {alreadySubscribed ? "Ir a la Biblioteca 🎵" : isGift ? "Regalar Suscripción 🎁 →" : "Ver detalles y suscribirme →"}
+              {alreadySubscribed ? "Ir a la Biblioteca 🎵" : isPackage ? "Ver la Caja de Regalo 🎁 →" : isGift ? "Regalar Suscripción 🎁 →" : "Ver detalles y suscribirme →"}
             </span>
           </div>
         </div>

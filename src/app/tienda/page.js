@@ -22,9 +22,20 @@ export default async function Tienda() {
   }
 
   const dbProducts = await prisma.product.findMany({
-    where: { isActive: true },
-    orderBy: { price: "asc" },
+    where: { 
+      isActive: true,
+      NOT: { id: "sub_anual_empi" }
+    },
   });
+
+  const orderRank = {
+    paquete_regalo: 1,
+    sub_mensual: 2,
+    sub_anual: 3,
+    regala_musicabalu: 4,
+  };
+
+  dbProducts.sort((a, b) => (orderRank[a.id] || 99) - (orderRank[b.id] || 99));
 
   const formatPrice = (cents) =>
     new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(cents / 100);
@@ -32,13 +43,15 @@ export default async function Tienda() {
   const getColor = (type) => {
     if (type === "subscription") return "var(--color-cyan)";
     if (type === "gift") return "var(--color-pink)";
+    if (type === "gift_box" || type === "physical") return "#e11d48";
     return "var(--color-text-light)";
   };
 
   const getLabel = (type) => {
     if (type === "subscription") return "Suscripción Digital";
     if (type === "gift") return "Tarjeta Regalo";
-    return "Digital";
+    if (type === "gift_box" || type === "physical") return "Caja Regalo Física";
+    return "Material";
   };
 
   const productos = dbProducts.map((p) => ({

@@ -9,21 +9,23 @@ export default function ProductDetailClient({ product }) {
   const { addToCart } = useCart();
   const images = product.imageUrl ? product.imageUrl.split(",").map(s => s.trim()) : [];
   const hasImages = images.length > 0 && images[0].includes("/");
+  const [activeImage, setActiveImage] = useState(0);
 
   const isMensual = product.id === 'sub_mensual';
   const isAnual = product.id === 'sub_anual';
   const isGift = product.id === 'regala_musicabalu' || product.type === 'gift';
+  const isPackage = product.id === 'paquete_regalo' || product.type === 'gift_box';
   const isSub = product.type === "subscription";
-  const alreadySubscribed = product.hasFullAccess && isSub && !isGift;
+  const alreadySubscribed = product.hasFullAccess && isSub && !isGift && !isPackage;
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "50px", alignItems: "start" }}>
-      {/* Columna Izquierda: Imagen / Emoji */}
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "50px", alignItems: "start" }}>
+      {/* Columna Izquierda: Galería de Imágenes */}
       <div>
         <div style={{ 
           width: "100%", 
-          height: "360px", 
-          backgroundColor: isGift ? "#fdf2f8" : isMensual ? "rgba(0, 178, 227, 0.08)" : "#fef3c7", 
+          height: isPackage ? "420px" : "360px", 
+          backgroundColor: isPackage ? "#fff1f2" : isGift ? "#fdf2f8" : isMensual ? "rgba(0, 178, 227, 0.08)" : "#fef3c7", 
           borderRadius: "24px",
           position: "relative",
           overflow: "hidden",
@@ -31,21 +33,76 @@ export default function ProductDetailClient({ product }) {
           alignItems: "center",
           justifyContent: "center",
           fontSize: "8rem",
-          boxShadow: "0 8px 30px rgba(0,0,0,0.05)",
-          border: isGift ? "2px solid rgba(236, 72, 153, 0.25)" : isMensual ? "2px solid rgba(0, 178, 227, 0.2)" : "2px solid rgba(245, 158, 11, 0.2)"
+          boxShadow: "0 8px 30px rgba(0,0,0,0.06)",
+          border: isPackage 
+            ? "2px solid rgba(225, 29, 72, 0.25)" 
+            : isGift 
+              ? "2px solid rgba(236, 72, 153, 0.25)" 
+              : isMensual 
+                ? "2px solid rgba(0, 178, 227, 0.2)" 
+                : "2px solid rgba(245, 158, 11, 0.2)"
         }}>
           {hasImages ? (
             <Image 
-              src={images[0]} 
+              src={images[activeImage] || images[0]} 
               alt={product.name} 
               fill 
-              style={{ objectFit: "contain", padding: "40px" }} 
-              sizes="(max-width: 768px) 100vw, 500px"
+              style={{ objectFit: isPackage ? "cover" : "contain", padding: isPackage ? "0" : "40px" }} 
+              sizes="(max-width: 768px) 100vw, 550px"
+              priority
             />
           ) : (
-            product.imageUrl || (isGift ? "🎁" : "✨")
+            product.imageUrl || (isGift || isPackage ? "🎁" : "✨")
           )}
         </div>
+
+        {/* Miniaturas si hay múltiples fotos */}
+        {hasImages && images.length > 1 && (
+          <div style={{ display: "flex", gap: "12px", marginTop: "14px", justifyContent: "center" }}>
+            {images.map((img, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setActiveImage(idx)}
+                style={{
+                  position: "relative",
+                  width: "82px",
+                  height: "82px",
+                  borderRadius: "16px",
+                  overflow: "hidden",
+                  border: activeImage === idx ? "3px solid #e11d48" : "2px solid #e2e8f0",
+                  cursor: "pointer",
+                  padding: 0,
+                  backgroundColor: "#fff",
+                  boxShadow: activeImage === idx ? "0 4px 14px rgba(225, 29, 72, 0.25)" : "none",
+                  transform: activeImage === idx ? "scale(1.04)" : "scale(1)",
+                  transition: "all 0.15s ease",
+                }}
+                aria-label={`Ver imagen ${idx + 1}`}
+              >
+                <Image src={img} alt={`Miniatura ${idx + 1}`} fill style={{ objectFit: "cover" }} />
+              </button>
+            ))}
+          </div>
+        )}
+
+        {isPackage && (
+          <div style={{
+            marginTop: "20px",
+            padding: "16px 18px",
+            backgroundColor: "#f8fafc",
+            border: "1.5px solid #e2e8f0",
+            borderRadius: "16px",
+            fontSize: "0.88rem",
+            color: "#475569",
+            lineHeight: "1.55"
+          }}>
+            <strong style={{ color: "#0f172a", display: "block", marginBottom: "4px" }}>
+              📦 Presentación artesanal de regalo
+            </strong>
+            Caja automontable rígida en cartón blanco con logotipo frontal, materiales envueltos en papel de seda y tarjeta dedicatoria con código QR reposando en el interior.
+          </div>
+        )}
       </div>
 
       {/* Columna Derecha: Información y Compra */}
@@ -62,6 +119,17 @@ export default function ProductDetailClient({ product }) {
               fontWeight: "bold",
             }}>
               ✅ Ya tienes acceso activo
+            </span>
+          ) : isPackage ? (
+            <span style={{
+              padding: "6px 14px",
+              borderRadius: "20px",
+              backgroundColor: "#ffe4e6",
+              color: "#be123c",
+              fontSize: "0.85rem",
+              fontWeight: "bold",
+            }}>
+              🎁 Caja Regalo Física · Edición Limitada (50 unidades)
             </span>
           ) : isGift ? (
             <span style={{
@@ -105,12 +173,12 @@ export default function ProductDetailClient({ product }) {
               fontSize: "0.85rem",
               fontWeight: "bold",
             }}>
-              Suscripción Digital
+              Producto Musicabalú
             </span>
           )}
         </div>
 
-        <h1 style={{ fontSize: "2.2rem", color: "var(--color-dark)", marginBottom: "8px", fontFamily: "var(--font-heading)", fontWeight: "800" }}>
+        <h1 style={{ fontSize: "2.2rem", color: "var(--color-dark)", marginBottom: "8px", fontFamily: "var(--font-heading)", fontWeight: "800", lineHeight: "1.25" }}>
           {product.name}
         </h1>
 
@@ -118,22 +186,37 @@ export default function ProductDetailClient({ product }) {
           display: "inline-flex",
           alignItems: "center",
           gap: "6px",
-          backgroundColor: "#f8fafc",
-          border: "1.5px solid #cbd5e1",
+          backgroundColor: isPackage ? "#fff1f2" : "#f8fafc",
+          border: isPackage ? "1.5px solid #fecdd3" : "1.5px solid #cbd5e1",
           padding: "6px 14px",
           borderRadius: "10px",
           fontSize: "0.88rem",
-          color: "#1e293b",
+          color: isPackage ? "#9f1239" : "#1e293b",
           fontWeight: "700",
-          marginBottom: "20px"
+          marginBottom: "20px",
+          alignSelf: "flex-start"
         }}>
-          <span>🏡</span>
-          <span>Licencia individual para uso familiar</span>
+          <span>{isPackage ? "📦" : "🏡"}</span>
+          <span>{isPackage ? "6 Instrumentos + 3 Pistas Exclusivas + Tarjeta QR" : "Licencia individual para uso familiar"}</span>
         </div>
 
         {/* Sección de Precio */}
         <div style={{ marginBottom: "25px" }}>
-          {isGift ? (
+          {isPackage ? (
+            <div>
+              <div style={{ display: "flex", alignItems: "baseline", gap: "10px" }}>
+                <span style={{ fontSize: "2.8rem", fontWeight: "bold", color: "var(--color-dark)" }}>29,90 €</span>
+                <span style={{ fontSize: "1.2rem", color: "var(--color-text-light)" }}>/ caja física</span>
+              </div>
+              <p style={{ margin: "6px 0 0", color: "#e11d48", fontWeight: "bold", fontSize: "0.95rem" }}>
+                🎁 Pago único. Sin suscripciones obligatorias ni renovaciones.
+              </p>
+              <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginTop: "10px", fontSize: "0.88rem", color: "#64748b" }}>
+                <span>📍 <strong>Recogida gratuita en Murcia:</strong> En clases presenciales o punto acordado.</span>
+                <span>🚚 <strong>Envío a domicilio:</strong> Toda España peninsular (+4,90 €).</span>
+              </div>
+            </div>
+          ) : isGift ? (
             <div>
               <div style={{ display: "flex", alignItems: "baseline", gap: "10px" }}>
                 <span style={{ fontSize: "2.8rem", fontWeight: "bold", color: "var(--color-dark)" }}>39,00 €</span>
@@ -195,6 +278,65 @@ export default function ProductDetailClient({ product }) {
               Ir a mis canciones 🎵
             </Link>
           </div>
+        ) : isPackage ? (
+          /* Bloque especial de prelanzamiento para el Paquete Regalo */
+          <div style={{ marginBottom: "25px" }}>
+            <div style={{
+              backgroundColor: "#fff1f2",
+              border: "2px solid #fecdd3",
+              borderRadius: "20px",
+              padding: "22px 24px",
+              textAlign: "center",
+              boxShadow: "0 4px 20px rgba(225, 29, 72, 0.08)"
+            }}>
+              <div style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                backgroundColor: "#e11d48",
+                color: "white",
+                padding: "6px 16px",
+                borderRadius: "999px",
+                fontSize: "0.85rem",
+                fontWeight: "800",
+                marginBottom: "12px",
+                textTransform: "uppercase"
+              }}>
+                <span>🚀 Lanzamiento Inminente · Diciembre 2026</span>
+              </div>
+              <h4 style={{ margin: "0 0 8px 0", color: "#9f1239", fontSize: "1.2rem", fontWeight: "900" }}>
+                Venta online activa en los próximos días
+              </h4>
+              <p style={{ margin: "0 0 16px 0", color: "#881337", fontSize: "0.93rem", lineHeight: "1.55" }}>
+                Estamos dando los últimos retoques al empaquetado de las <strong>50 cajas exclusivas</strong>. Si deseas asegurar la tuya antes de que abramos la campaña general, ¡puedes reservarla ya mismo en primicia por WhatsApp!
+              </p>
+              <a
+                href="https://wa.me/34633715302?text=Hola%20Musicabalú,%20me%20gustaría%20reservar%20una%20de%20las%2050%20cajas%20del%20Paquete%20Regalo%20(29,90€)"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "10px",
+                  width: "100%",
+                  padding: "16px",
+                  backgroundColor: "#25D366",
+                  color: "white",
+                  fontWeight: "800",
+                  fontSize: "1.1rem",
+                  borderRadius: "30px",
+                  textDecoration: "none",
+                  boxShadow: "0 4px 18px rgba(37, 211, 102, 0.35)",
+                }}
+              >
+                <span>💬 Reservar mi caja por WhatsApp →</span>
+              </a>
+              <span style={{ display: "block", fontSize: "0.82rem", color: "#9f1239", marginTop: "10px" }}>
+                Sin compromiso · Te guardamos una de las 50 unidades artesanales
+              </span>
+            </div>
+          </div>
         ) : (
           <div style={{ marginBottom: "25px" }}>
             <button 
@@ -227,14 +369,61 @@ export default function ProductDetailClient({ product }) {
         <div style={{ 
           backgroundColor: "white", 
           borderRadius: "18px", 
-          padding: "24px", 
+          padding: "26px", 
           border: "1.5px solid var(--color-border, #e2e8f0)",
-          marginBottom: "25px" 
+          marginBottom: "25px",
+          boxShadow: "0 4px 16px rgba(0,0,0,0.03)"
         }}>
-          <h3 style={{ fontSize: "1.15rem", color: "var(--color-dark)", marginBottom: "12px", fontFamily: "var(--font-heading)", fontWeight: "700" }}>
-            {isGift ? "🎁 ¿Cómo funciona el regalo?" : "¿Qué incluye la suscripción?"}
+          <h3 style={{ fontSize: "1.2rem", color: "var(--color-dark)", marginBottom: "14px", fontFamily: "var(--font-heading)", fontWeight: "800" }}>
+            {isPackage 
+              ? "🎁 ¿Qué incluye la Caja Regalo de Musicabalú?" 
+              : isGift 
+                ? "🎁 ¿Cómo funciona el regalo?" 
+                : "¿Qué incluye la suscripción?"}
           </h3>
-          {isGift ? (
+
+          {isPackage ? (
+            <div>
+              <p style={{ color: "#334155", fontSize: "0.98rem", lineHeight: "1.65", marginBottom: "18px" }}>
+                Una experiencia musical y sensorial completa pensada para familias con peques de <strong>0 a 3 años</strong>. Aúna el placer del objeto físico con música de calidad creada específicamente para interactuar con cada instrumento:
+              </p>
+
+              <h4 style={{ fontSize: "1rem", color: "#be123c", fontWeight: "800", marginBottom: "10px" }}>
+                📦 6 Instrumentos seleccionados para manos pequeñas:
+              </h4>
+              <ul style={{ margin: "0 0 20px", paddingLeft: "20px", color: "var(--color-text)", fontSize: "0.95rem", lineHeight: "1.7" }}>
+                <li><strong>2 Pañuelos de gasa sensoriales:</strong> Ligeros, translúcidos y de tacto suave para juegos de movimiento continuo, seguimiento visual y sorpresa.</li>
+                <li><strong>2 Huevos sonoros profesionales:</strong> Sonido dulce, tamaño ergonómico ideal para manos de bebé y marcaje de seguridad CE.</li>
+                <li><strong>2 Saquitos de psicomotricidad:</strong> Con peso equilibrado para estimulación táctil, propiocepción y juegos de equilibrio corporal.</li>
+                <li><strong>Tarjeta interior con código QR y dedicatoria:</strong> Formato octavilla en cartulina de 180 g con espacio manuscrito para <em>Para: ___</em> y <em>De: ___</em> y código QR para acceder al reproductor al instante.</li>
+              </ul>
+
+              <h4 style={{ fontSize: "1rem", color: "#0284c7", fontWeight: "800", marginBottom: "10px" }}>
+                🎵 3 Pistas musicales exclusivas compuestas para estos materiales:
+              </h4>
+              <ul style={{ margin: "0 0 20px", paddingLeft: "20px", color: "var(--color-text)", fontSize: "0.95rem", lineHeight: "1.7" }}>
+                <li><strong>Canción 1: «Mi saquito»</strong> (canción eólica con letra): El saquito cobra vida dando saltitos de conejito por el cuerpo o rodando como un cochecito haciendo <em>«Piii»</em>.</li>
+                <li><strong>Canción 2: «Pañuelo sonoro»</strong> (canción frigia sin letra): Invita a fluir con ondas suaves en el aire y contrastar con golpes verticales marcados.</li>
+                <li><strong>Recitado: «Con gracia y con salero»</strong> (métrica doble con letra): Propiocepción, balanceo corporal y exploración del pulso sonoro y silencioso.</li>
+                <li><strong>Bonus Comunidad:</strong> Acceso a canciones y píldoras en vídeo gratuitas de cortesía dentro de tu reproductor.</li>
+              </ul>
+
+              <div style={{
+                backgroundColor: "#fffbeb",
+                border: "1px solid #fde68a",
+                borderRadius: "14px",
+                padding: "16px",
+                marginBottom: "16px"
+              }}>
+                <strong style={{ color: "#92400e", display: "block", marginBottom: "4px", fontSize: "0.92rem" }}>
+                  💡 ¿Por qué basamos la música en la pedagogía Edwin Gordon (MLT)?
+                </strong>
+                <p style={{ margin: 0, color: "#78350f", fontSize: "0.88rem", lineHeight: "1.6" }}>
+                  Al liberar el cerebro infantil de la sobrecarga de historias habladas, el peque absorbe la melodía y el ritmo con total pureza, exactamente igual que aprende su lengua materna.
+                </p>
+              </div>
+            </div>
+          ) : isGift ? (
             <ul style={{ margin: "0 0 16px", paddingLeft: "20px", color: "var(--color-text)", fontSize: "0.98rem", lineHeight: "1.7" }}>
               <li><strong>Efecto sorpresa 100% garantizado:</strong> La persona a la que le regales NO recibirá ningún correo electrónico ni notificación de nuestra parte hasta que tú decidas entregarle el vale.</li>
               <li><strong>Vale regalo listo para entregar:</strong> Tras completar el pago, recibirás de inmediato por email tu tarjeta/vale regalo en alta resolución (para imprimir en papel o reenviar por WhatsApp).</li>
@@ -252,9 +441,12 @@ export default function ProductDetailClient({ product }) {
               <li><strong>Acceso multidispositivo:</strong> Desde el móvil, tablet o cualquier ordenador en cualquier momento.</li>
             </ul>
           )}
-          <p style={{ color: "var(--color-text-light)", fontSize: "0.95rem", lineHeight: "1.6", margin: 0, whiteSpace: "pre-wrap" }}>
-            {product.description}
-          </p>
+
+          {!isPackage && (
+            <p style={{ color: "var(--color-text-light)", fontSize: "0.95rem", lineHeight: "1.6", margin: 0, whiteSpace: "pre-wrap" }}>
+              {product.description}
+            </p>
+          )}
 
           <div style={{
             marginTop: "20px",
@@ -267,7 +459,7 @@ export default function ProductDetailClient({ product }) {
             lineHeight: "1.55"
           }}>
             🏫 <strong>¿Perteneces a una Escuela Infantil, Colegio o Centro Educativo?</strong><br />
-            Las opciones anteriores disponen de <strong>licencia individual para uso familiar</strong>. Si te interesa incorporar la música y recursos de Musicabalú en las aulas de tu centro, el uso colectivo requiere una licencia especial. Escríbenos para solicitar una propuesta adaptada a tu equipo docente a <a href="mailto:hola@musicabalu.com?subject=Consulta%20Licencia%20para%20Centros%20Educativos" style={{ color: "var(--color-cyan, #00B2E3)", fontWeight: "bold" }}>hola@musicabalu.com</a>.
+            Los materiales y música de Musicabalú disponen de <strong>licencia para uso familiar</strong>. Si te interesa incorporar nuestros recursos en las aulas de tu centro, el uso colectivo requiere una propuesta institucional. Escríbenos a <a href="mailto:hola@musicabalu.com?subject=Consulta%20Licencia%20para%20Centros%20Educativos" style={{ color: "var(--color-cyan, #00B2E3)", fontWeight: "bold" }}>hola@musicabalu.com</a>.
           </div>
         </div>
 
@@ -279,7 +471,7 @@ export default function ProductDetailClient({ product }) {
           color: "var(--color-text-light)",
           textAlign: "center"
         }}>
-          ¿Tienes alguna duda sobre la suscripción? Escríbenos con total confianza a <a href="mailto:hola@musicabalu.com" style={{ textDecoration: "underline", color: "var(--color-dark)", fontWeight: "bold" }}>hola@musicabalu.com</a>
+          ¿Tienes alguna duda sobre la caja o el envío? Escríbenos con total confianza a <a href="mailto:hola@musicabalu.com" style={{ textDecoration: "underline", color: "var(--color-dark)", fontWeight: "bold" }}>hola@musicabalu.com</a>
         </div>
       </div>
     </div>
