@@ -226,3 +226,25 @@ a {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg) !important;
 }
+
+/* ─── GRID DE TIENDA (4 COLUMNAS EN ESCRITORIO) ────────────────────── */
+.tienda-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+@media (max-width: 1180px) {
+  .tienda-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 680px) {
+  .tienda-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

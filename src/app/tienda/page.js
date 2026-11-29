@@ -71,7 +71,7 @@ export default async function Tienda() {
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <Header />
 
-      <main style={{ flex: 1, padding: "50px 20px", maxWidth: "1100px", margin: "0 auto", width: "100%" }}>
+      <main style={{ flex: 1, padding: "40px 20px", maxWidth: "1320px", margin: "0 auto", width: "100%" }}>
         {/* Banner si el usuario ya tiene acceso completo */}
         {hasFullAccess && (
           <div style={{
@@ -81,7 +81,7 @@ export default async function Tienda() {
             padding: "24px 30px",
             textAlign: "center",
             maxWidth: "750px",
-            margin: "0 auto 40px",
+            margin: "0 auto 35px",
             boxShadow: "0 4px 20px rgba(34, 197, 94, 0.12)"
           }}>
             <span style={{ fontSize: "2.4rem", display: "block", marginBottom: "8px" }}>🎉</span>
@@ -101,50 +101,16 @@ export default async function Tienda() {
           </div>
         )}
 
-        <div style={{ textAlign: "center", marginBottom: "50px" }}>
-          <span style={{ 
-            display: "inline-block", 
-            padding: "6px 16px", 
-            backgroundColor: "rgba(0, 178, 227, 0.12)", 
-            color: "var(--color-cyan, #00B2E3)", 
-            borderRadius: "20px", 
-            fontSize: "0.85rem", 
-            fontWeight: "700", 
-            marginBottom: "15px",
-            textTransform: "uppercase",
-            letterSpacing: "0.5px"
-          }}>
-            Plataforma Online Musicabalú
-          </span>
-          <h1 style={{ fontSize: "2.5rem", color: "var(--color-dark)", marginBottom: "15px", fontFamily: "var(--font-heading)", fontWeight: "800" }}>
-            Únete a la Comunidad Familiar
+        <div style={{ textAlign: "center", marginBottom: "35px" }}>
+          <h1 style={{ fontSize: "2.3rem", color: "var(--color-dark)", marginBottom: "8px", fontFamily: "var(--font-heading)", fontWeight: "800" }}>
+            Tienda Musicabalú
           </h1>
-          <p style={{ color: "var(--color-text-light)", maxWidth: "620px", margin: "0 auto 25px", fontSize: "1.1rem", lineHeight: "1.6" }}>
-            Todas nuestras canciones originales, recitados pedagógicos y píldoras en vídeo para acompañar el desarrollo musical de tu peque (0 a 6 años) desde casa.
+          <p style={{ color: "var(--color-text-light)", fontSize: "1.05rem", maxWidth: "600px", margin: "0 auto" }}>
+            Recursos musicales e instrumentos para crecer jugando en familia
           </p>
-
-          <div style={{ 
-            backgroundColor: "#fffbeb", 
-            color: "#92400e", 
-            padding: "12px 24px", 
-            borderRadius: "30px", 
-            display: "inline-block", 
-            fontSize: "0.92rem", 
-            border: "1.5px solid #fde68a",
-            fontWeight: "600",
-            boxShadow: "0 2px 8px rgba(245, 158, 11, 0.1)"
-          }}>
-            ✨ <strong>Precio Especial Fundadores:</strong> Se congela tu cuota para siempre mientras mantengas tu suscripción.
-          </div>
         </div>
 
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-          gap: "24px",
-          maxWidth: "1100px",
-          margin: "0 auto"
-        }}>
+        <div className="tienda-grid">
           {productos.map((producto) => (
             <ProductCard key={producto.id} producto={producto} />
           ))}
@@ -158,7 +124,7 @@ export default async function Tienda() {
           borderRadius: "20px",
           padding: "26px 30px",
           textAlign: "center",
-          maxWidth: "1100px",
+          maxWidth: "1320px",
           margin: "50px auto 0"
         }}>
           <h3 style={{ fontSize: "1.15rem", color: "var(--color-dark)", fontWeight: "700", marginBottom: "8px", fontFamily: "var(--font-heading)" }}>
