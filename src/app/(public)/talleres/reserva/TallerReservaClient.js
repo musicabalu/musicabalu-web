@@ -24,10 +24,18 @@ export default function TallerReservaClient({ workshops }) {
   const minBirthDateObj = new Date(today.getFullYear() - 3, today.getMonth(), today.getDate());
   const minBirthDate = minBirthDateObj.toISOString().split("T")[0];
 
+  const selectedWorkshop = workshops.find((w) => w.id === workshopId) || workshops[0];
+  const isDirectPayment = selectedWorkshop?.stripeLink === "direct" || selectedWorkshop?.stripeLink === "reserva-directa";
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!acceptedTerms) {
       setErrorMessage("Debes aceptar el funcionamiento del aula, las normas y la política de privacidad");
+      return;
+    }
+
+    if (!selectedWorkshop) {
+      setErrorMessage("Por favor, selecciona una sesión de taller disponible.");
       return;
     }
 
@@ -75,34 +83,55 @@ export default function TallerReservaClient({ workshops }) {
     setErrorMessage("");
 
     try {
-      const res = await fetch("/api/talleres/reserva-directa", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          workshopId,
-          adultName,
-          email,
-          phone,
-          childName,
-          childBirthDate,
-          acceptedTerms,
-        }),
-      });
+      if (isDirectPayment) {
+        const res = await fetch("/api/talleres/reserva-directa", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            workshopId: selectedWorkshop.id,
+            adultName,
+            email,
+            phone,
+            childName,
+            childBirthDate,
+            acceptedTerms,
+          }),
+        });
 
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setStatus("success");
+        const data = await res.json();
+        if (res.ok && data.success) {
+          setStatus("success");
+        } else {
+          setStatus("error");
+          setErrorMessage(data.error || "Hubo un error al procesar tu inscripción. Inténtalo de nuevo.");
+        }
       } else {
-        setStatus("error");
-        setErrorMessage(data.error || "Hubo un error al procesar tu inscripción. Inténtalo de nuevo.");
+        const res = await fetch("/api/workshop-checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            workshopId: selectedWorkshop.id,
+            adultName,
+            email,
+            phone,
+            childName,
+            childBirthDate,
+            acceptedTerms,
+          }),
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.checkoutUrl) {
+          throw new Error(data.error || "Error al conectar con la pasarela de pago.");
+        }
+
+        window.location.href = data.checkoutUrl;
       }
     } catch (err) {
       setStatus("error");
-      setErrorMessage("Error de conexión. Por favor, comprueba tu conexión e inténtalo de nuevo.");
+      setErrorMessage(err.message || "Error de conexión. Por favor, inténtalo de nuevo.");
     }
   };
-
-  const selectedWorkshop = workshops.find((w) => w.id === workshopId);
 
   if (status === "success") {
     return (
@@ -170,8 +199,63 @@ export default function TallerReservaClient({ workshops }) {
     );
   }
 
+  if (workshops.length === 0) {
+    return (
+      <div style={{ maxWidth: "680px", margin: "40px auto 80px auto", padding: "0 16px", textAlign: "center" }}>
+        <div style={{
+          backgroundColor: "white",
+          borderRadius: "24px",
+          padding: "48px 28px",
+          boxShadow: "0 10px 25px rgba(0,0,0,0.06)",
+          border: "1px solid #e2e8f0"
+        }}>
+          <span style={{ fontSize: "3.2rem", display: "block", marginBottom: "14px" }}>🗓️</span>
+          <h1 style={{ color: "var(--color-dark)", fontSize: "1.8rem", margin: "0 0 12px 0", fontFamily: "var(--font-heading)" }}>
+            No hay talleres disponibles para reservar en este momento
+          </h1>
+          <p style={{ color: "#475569", fontSize: "1.05rem", lineHeight: "1.6", maxWidth: "520px", margin: "0 auto 26px auto" }}>
+            Actualmente no hay convocatorias de talleres con fechas abiertas. Abrimos sesiones en fechas puntuales durante el curso escolar.
+          </p>
+          <Link
+            href="/talleres"
+            style={{
+              display: "inline-block",
+              backgroundColor: "var(--color-cyan)",
+              color: "white",
+              fontWeight: "800",
+              padding: "13px 30px",
+              borderRadius: "999px",
+              textDecoration: "none",
+              fontSize: "1rem",
+              boxShadow: "0 4px 14px rgba(0, 178, 227, 0.3)"
+            }}
+          >
+            ← Volver a información de talleres
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div style={{ maxWidth: "820px", margin: "30px auto 80px auto", padding: "0 16px" }}>
+      <div style={{ marginBottom: "16px" }}>
+        <Link
+          href="/talleres"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "6px",
+            color: "#64748b",
+            textDecoration: "none",
+            fontSize: "0.92rem",
+            fontWeight: "600"
+          }}
+        >
+          ← Volver a la información de talleres
+        </Link>
+      </div>
+
       <div style={{
         backgroundColor: "white",
         borderRadius: "24px",
@@ -359,23 +443,42 @@ export default function TallerReservaClient({ workshops }) {
         {/* Separador */}
         <hr style={{ border: "none", borderTop: "2px solid #f1f5f9", margin: "0" }} />
 
-        {/* Aviso de pago en sede */}
-        <div style={{
-          backgroundColor: "#eff6ff",
-          borderBottom: "1px solid #bfdbfe",
-          padding: "18px 28px",
-          display: "flex",
-          alignItems: "flex-start",
-          gap: "14px",
-          fontSize: "0.94rem",
-          color: "#1e40af",
-          lineHeight: "1.55"
-        }}>
-          <span style={{ fontSize: "1.4rem" }}>ℹ️</span>
-          <div>
-            <strong>Pago gestionado con el centro colaborador:</strong> Esta inscripción es directa y no requiere pago con tarjeta en esta web, ya que el importe se abona a través de la escuela infantil asociada.
+        {/* Aviso de pago según modalidad */}
+        {isDirectPayment ? (
+          <div style={{
+            backgroundColor: "#eff6ff",
+            borderBottom: "1px solid #bfdbfe",
+            padding: "18px 28px",
+            display: "flex",
+            alignItems: "flex-start",
+            gap: "14px",
+            fontSize: "0.94rem",
+            color: "#1e40af",
+            lineHeight: "1.55"
+          }}>
+            <span style={{ fontSize: "1.4rem" }}>ℹ️</span>
+            <div>
+              <strong>Pago gestionado con el centro colaborador:</strong> Esta inscripción es directa y no requiere pago con tarjeta en esta web, ya que el importe se abona a través de la escuela infantil asociada.
+            </div>
           </div>
-        </div>
+        ) : (
+          <div style={{
+            backgroundColor: "#f0fdf4",
+            borderBottom: "1px solid #bbf7d0",
+            padding: "18px 28px",
+            display: "flex",
+            alignItems: "flex-start",
+            gap: "14px",
+            fontSize: "0.94rem",
+            color: "#166534",
+            lineHeight: "1.55"
+          }}>
+            <span style={{ fontSize: "1.4rem" }}>💳</span>
+            <div>
+              <strong>Pago seguro con tarjeta (20,00 €):</strong> Al enviar tus datos accederás a la pasarela bancaria segura y cifrada de Stripe para completar el pago de la plaza para un peque y su acompañante adulto.
+            </div>
+          </div>
+        )}
 
         {/* Formulario */}
         <form onSubmit={handleSubmit} style={{ padding: "36px 32px" }}>
@@ -605,7 +708,13 @@ export default function TallerReservaClient({ workshops }) {
               opacity: status === "loading" ? 0.75 : 1
             }}
           >
-            {status === "loading" ? "Confirmando tu plaza..." : "Confirmar mi plaza en el taller →"}
+            {status === "loading"
+              ? isDirectPayment
+                ? "Confirmando tu plaza..."
+                : "Conectando con la pasarela segura..."
+              : isDirectPayment
+              ? "Confirmar mi plaza en el taller →"
+              : "Proceder al pago seguro con tarjeta (20,00 €) →"}
           </button>
         </form>
       </div>

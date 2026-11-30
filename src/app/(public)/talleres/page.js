@@ -1,225 +1,328 @@
-import React from 'react';
-import Link from 'next/link';
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
 import { PrismaClient } from "@prisma/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import TalleresBookingList from './TalleresBookingList';
+import Carousel from "@/components/Carousel";
+import GoogleReviews from "@/components/GoogleReviews";
+import { REVIEWS } from "@/data/reviews";
+import { getWorkshopCapacity } from "@/lib/workshopCapacity";
+import styles from "./talleres.module.css";
 
 const prisma = new PrismaClient();
 
 export const metadata = {
-  title: 'Talleres de Música en Familia en Murcia | Musicabalú',
-  description: 'Inscripción para los talleres musicales en familia (0 a 36 meses) en Murcia.',
+  title: "Talleres de Música para Bebés 0-3 años en Murcia | Musicabalú",
+  description: "Sesiones puntuales de educación musical temprana en familia en Murcia. Basadas en la Teoría del Aprendizaje Musical (MLT) de Edwin Gordon. Grupos muy reducidos.",
+  openGraph: {
+    title: "Talleres de Música en Familia en Murcia | Musicabalú",
+    description: "Una experiencia musical única para conectar y disfrutar con tu bebé (0 a 3 años). Grupos muy reducidos en Murcia.",
+    url: "https://musicabalu.com/talleres",
+    images: [
+      {
+        url: "https://musicabalu.com/imagenes/clases/foto%20clases%202.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Taller de música en familia Musicabalú en Murcia",
+      },
+    ],
+    type: "website",
+  },
 };
 
-export const revalidate = 0; // Ensure fresh data on every load
+export const revalidate = 0; // Fresh data on each visit
 
 export default async function TalleresPage() {
-  const activeWorkshops = await prisma.workshop.findMany({
-    where: { isActive: true },
-    orderBy: { createdAt: 'desc' }
-  });
+  let activeWorkshops = [];
+  let countByWorkshopId = {};
 
-  const workshopOrders = await prisma.order.findMany({
-    where: {
-      productType: 'workshop',
-      status: 'completed'
-    },
-    select: { productId: true }
-  });
+  try {
+    activeWorkshops = await prisma.workshop.findMany({
+      where: { isActive: true },
+      orderBy: { createdAt: "desc" },
+    });
 
-  const countByWorkshopId = {};
-  for (const o of workshopOrders) {
-    countByWorkshopId[o.productId] = (countByWorkshopId[o.productId] || 0) + 1;
+    const workshopOrders = await prisma.order.findMany({
+      where: {
+        productType: "workshop",
+        status: "completed",
+      },
+      select: { productId: true },
+    });
+
+    for (const o of workshopOrders) {
+      countByWorkshopId[o.productId] = (countByWorkshopId[o.productId] || 0) + 1;
+    }
+  } catch (err) {
+    console.error("Error cargando talleres en /talleres:", err);
   }
 
   return (
-    <div style={{ backgroundColor: '#f8fafc', minHeight: '100vh', display: 'flex', flexDirection: 'column', fontFamily: 'var(--font-body)' }}>
+    <div className={styles.container}>
       <Header />
 
-      <main style={{ flex: 1, padding: '40px 20px 80px' }}>
-        <div style={{ maxWidth: '820px', margin: '0 auto', backgroundColor: 'white', borderRadius: '24px', overflow: 'hidden', boxShadow: '0 10px 25px rgba(0,0,0,0.05)' }}>
-          
-          {/* Cabecera visual con foto real de las sesiones */}
-          <div style={{ backgroundColor: 'var(--color-yellow)', padding: '48px 32px 44px', textAlign: 'center' }}>
-            <h1 style={{ color: 'var(--color-dark)', margin: 0, fontSize: 'clamp(1.9rem, 4vw, 2.5rem)', fontFamily: 'var(--font-heading)', lineHeight: '1.2', fontWeight: '900' }}>
-              Taller de Música en Familia
-            </h1>
-            <p style={{ color: '#92400e', fontSize: '1.15rem', marginTop: '12px', marginBottom: '26px', fontWeight: '600', maxWidth: '600px', marginLeft: 'auto', marginRight: 'auto' }}>
-              Una experiencia musical de unos 45 minutos para conectar, disfrutar y aprender jugando.
-            </p>
+      <main className={styles.main}>
+        {/* HERO MOTIVADOR */}
+        <section className={styles.hero}>
+          <span className={styles.badge}>
+            👶 Para peques de 0 a 3 años · Acompañados de un adulto
+          </span>
+          <h1 className={styles.title}>
+            Talleres de Música en Familia en Murcia
+          </h1>
+          <p className={styles.subtitle}>
+            Una experiencia musical única de unos 40-45 minutos para conectar, disfrutar y aprender jugando en familia a través del lenguaje de la música.
+          </p>
 
-          <div style={{
-            maxWidth: '660px',
-            margin: '0 auto',
-            borderRadius: '20px',
-            overflow: 'hidden',
-            boxShadow: '0 12px 30px rgba(0,0,0,0.15)',
-            border: '4px solid rgba(255, 255, 255, 0.85)'
-          }}>
+          <div className={styles.heroImageContainer}>
             <img
               src="/imagenes/clases/foto clases 2.jpg"
-              alt="Sesión de música en familia en Musicabalú"
-              style={{
-                width: '100%',
-                height: '340px',
-                objectFit: 'cover',
-                objectPosition: 'center 30%',
-                display: 'block'
-              }}
+              alt="Taller de música en familia Musicabalú en Murcia"
+              className={styles.heroImage}
             />
           </div>
+        </section>
 
-          <p style={{
-            margin: '18px auto 0 auto',
-            maxWidth: '660px',
-            backgroundColor: 'rgba(255, 255, 255, 0.95)',
-            color: '#991b1b',
-            fontWeight: 'bold',
-            fontSize: '1rem',
-            padding: '12px 18px',
-            borderRadius: '12px',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
-            border: '1px solid #fecaca'
-          }}>
-            Este taller está diseñado exclusivamente para peques de 0 a 36 meses acompañados por un adulto.
-          </p>
-        </div>
-
-        {/* Contenido y normas */}
-        <div style={{ padding: '40px' }}>
-          <p style={{ color: '#c53030', fontWeight: 'bold', marginBottom: '24px', backgroundColor: '#fff5f5', padding: '12px 16px', borderRadius: '8px', borderLeft: '4px solid #f56565' }}>
-            Este taller está diseñado exclusivamente para peques de 0 a 36 meses acompañados por un adulto.
-          </p>
-
-          <h2 style={{ color: 'var(--color-dark)', fontSize: '1.5rem', marginBottom: '24px', fontFamily: 'var(--font-heading)' }}>
-            Queridas familias:
-          </h2>
-          <p style={{ margin: '0 0 24px 0', color: '#475569', lineHeight: '1.6' }}>
-            Gracias, gracias, gracias por venir a disfrutar con nosotros a este espacio de conexión musical. 
-            Os he preparado alguna información importante para que la sesión se desarrolle de la mejor manera posible y con el mayor beneficio y disfrute para los niños.
-          </p>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '40px' }}>
-            
-            <div style={{ display: 'flex', gap: '16px' }}>
-              <div style={{ backgroundColor: '#f1f5f9', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', flexShrink: 0 }}>✨</div>
-              <p style={{ margin: 0, color: '#475569', lineHeight: '1.5', paddingTop: '8px' }}>
-                La energía con la que vengáis a las clases marca la diferencia. ¡Disfrutad de ese momento y espacio familiar especial y dejaos llevar!
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', gap: '16px' }}>
-              <div style={{ backgroundColor: '#f1f5f9', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', flexShrink: 0 }}>👕</div>
-              <p style={{ margin: 0, color: '#475569', lineHeight: '1.5', paddingTop: '8px' }}>
-                Os recomiendo venir con ropa cómoda. Las sesiones se realizan sin calzado.
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', gap: '16px' }}>
-              <div style={{ backgroundColor: '#f1f5f9', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', flexShrink: 0 }}>🤫</div>
-              <p style={{ margin: 0, color: '#475569', lineHeight: '1.5', paddingTop: '8px' }}>
-                En nuestras sesiones creamos un espacio no verbal. Aunque el disfrute es una máxima en nuestras clases, trabajamos contenidos musicales fundamentados en la escucha. Es muy importante que, salvo que sea totalmente necesario, tratéis de no hablar ni con vuestro peque ni con otros padres y mantener la atención. El habla distrae de la música. Entre todos buscaremos un clima mágico y especial en el que sólo nos comunicaremos musicalmente.
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', gap: '16px' }}>
-              <div style={{ backgroundColor: '#f1f5f9', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', flexShrink: 0 }}>🤝</div>
-              <p style={{ margin: 0, color: '#475569', lineHeight: '1.5', paddingTop: '8px' }}>
-                Los padres sois responsables del bienestar de los niños en la clase y de que mantengan un comportamiento respetuoso hacia los objetos y los compañeros.
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', gap: '16px' }}>
-              <div style={{ backgroundColor: '#f1f5f9', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', flexShrink: 0 }}>🕊️</div>
-              <p style={{ margin: 0, color: '#475569', lineHeight: '1.5', paddingTop: '8px' }}>
-                Es importante dejar al niño a su aire. No intentar presionarle para que haga algo en concreto ni corregirle. No moverle piernas o brazos para hacer ritmos ni hacer las cosas por él.
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', gap: '16px' }}>
-              <div style={{ backgroundColor: '#f1f5f9', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', flexShrink: 0 }}>🏃</div>
-              <p style={{ margin: 0, color: '#475569', lineHeight: '1.5', paddingTop: '8px' }}>
-                No llamarle si se aleja de vosotros ni ir detrás de él. Mientras su comportamiento no sea molesto para los demás, es bueno dejarle que se mueva libremente. Él regresará al lugar de referencia cuando quiera.
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', gap: '16px' }}>
-              <div style={{ backgroundColor: '#f1f5f9', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', flexShrink: 0 }}>🤍</div>
-              <p style={{ margin: 0, color: '#475569', lineHeight: '1.5', paddingTop: '8px' }}>
-                Si un niño comienza a gritar, llorar, correr descontroladamente, lanzar materiales a otros o impide de alguna manera el buen funcionamiento de la clase: no está haciendo nada malo :) Está siendo puro (como son los peques) y tal vez explorando los límites de una actividad tan &ldquo;lúdica&rdquo; en la que no siempre es fácil encontrar el límite. En absoluto es motivo para enfadarse con ellos ni significa que no estén disfrutando de la actividad o no puedan hacerlo. Pero sí es importante que en ese momento lo alejéis del tatami o salgáis del aula y después volváis a entrar lo antes posible. 
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', gap: '16px' }}>
-              <div style={{ backgroundColor: '#f1f5f9', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', flexShrink: 0 }}>🤱</div>
-              <p style={{ margin: 0, color: '#475569', lineHeight: '1.5', paddingTop: '8px' }}>
-                Las madres pueden sentirse libres de amamantar a sus hijos cuando quieran.
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', gap: '16px' }}>
-              <div style={{ backgroundColor: '#f1f5f9', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', flexShrink: 0 }}>👨‍👩‍👧</div>
-              <p style={{ margin: 0, color: '#475569', lineHeight: '1.5', paddingTop: '8px' }}>
-                Los niños pueden venir acompañados sólo de un adulto (padre, madre o alguien con quien tenga un vínculo afectivo importante); en cualquier caso, quien asista a clase debe conocer nuestras normas básicas de funcionamiento y participar activamente en la sesión.
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', gap: '16px' }}>
-              <div style={{ backgroundColor: '#f1f5f9', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', flexShrink: 0 }}>🎵</div>
-              <p style={{ margin: 0, color: '#475569', lineHeight: '1.5', paddingTop: '8px' }}>
-                Participad en todas las actividades hasta el punto en que os sintáis cómodos.
-              </p>
-            </div>
-            
-            <div style={{ backgroundColor: '#fff5f5', borderLeft: '4px solid #f56565', padding: '16px', borderRadius: '0 8px 8px 0', marginTop: '16px' }}>
-              <strong style={{ color: '#c53030', display: 'block', marginBottom: '12px' }}>⚠️ EN EL AULA NO ESTÁ PERMITIDO:</strong>
-              <ul style={{ margin: 0, paddingLeft: '20px', color: '#c53030', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <li>🧸 Que los niños traigan juguetes u objetos personales.</li>
-                <li>📸 Hacer grabaciones o fotos.</li>
-                <li>📱 Utilizar el teléfono (debe estar guardado y en silencio).</li>
-                <li>🥪 Comer dentro del aula (los peques sí pueden beber agua dentro del aula, pero no sobre el tatami sino en el lugar que habilitemos para ello).</li>
-              </ul>
-            </div>
-            
-            <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', padding: '16px', borderRadius: '12px', marginTop: '16px' }}>
-              <p style={{ margin: 0, color: '#166534', fontWeight: '500' }}>
-                🎁 <strong style={{ textDecoration: 'underline' }}>La inscripción a este taller te da acceso a nuestra plataforma web</strong> en la que podrás escuchar algunas de nuestras canciones de estudio, recitados y píldoras formativas desde casa.
-              </p>
-            </div>
-
-          </div>
-
-          <div style={{ backgroundColor: '#f8fafc', padding: '28px 24px', borderRadius: '16px', border: '1px solid #e2e8f0', textAlign: 'center' }}>
-            <div style={{ backgroundColor: '#fffbeb', border: '1px solid #fde68a', padding: '16px', borderRadius: '12px', marginBottom: '24px', textAlign: 'left' }}>
-              <p style={{ margin: 0, color: '#b45309', fontSize: '0.95rem', lineHeight: '1.5' }}>
-                <strong style={{ display: 'block', marginBottom: '4px' }}>⚠️ Política de Cancelación:</strong>
-                En caso de no asistir finalmente, el dinero no se devuelve bajo ninguna circunstancia salvo que haya un justificante médico y se haya avisado con al menos 24 horas de antelación al inicio de la sesión para poder ofrecer la plaza a otra familia.
-              </p>
-            </div>
-            
-            <p style={{ margin: '0 0 24px 0', color: '#64748b', fontSize: '0.92rem', lineHeight: '1.55' }}>
-              <strong>La inscripción en esta sesión supone la aceptación del funcionamiento, las normas descritas y nuestra <Link href="/legal/privacidad" target="_blank" style={{ color: 'var(--color-cyan)', textDecoration: 'underline' }}>Política de Privacidad</Link>.</strong> Te enviaremos por correo electrónico tu acceso a la plataforma web y las novedades o próximos talleres de Musicabalú (podrás darte de baja de estas comunicaciones en cualquier momento con un solo clic).
+        {/* CONTENIDO PRINCIPAL */}
+        <div className={styles.content}>
+          {/* EXPLICACIÓN DE LA ACTIVIDAD */}
+          <section className={styles.textContent}>
+            <h2>¿Cómo es un taller de Musicabalú?</h2>
+            <p className={styles.paragraph}>
+              Nuestros talleres son sesiones vivenciales y puntuales de educación musical temprana inspiradas en la <strong>Teoría del Aprendizaje Musical (MLT) de Edwin Gordon</strong>. Es exactamente la misma esencia pedagógica y afectiva de nuestras clases presenciales regulares en Murcia, pero en un formato puntual perfecto para compartir un momento inolvidable en familia.
             </p>
-            <h2 style={{ color: 'var(--color-dark)', fontSize: '1.5rem', margin: '0 0 24px 0', fontFamily: 'var(--font-heading)' }}>
-              Elige tu sesión y reserva tu plaza
-            </h2>
-            
-            <TalleresBookingList workshops={activeWorkshops} countByWorkshopId={countByWorkshopId} />
-            
-            <Link 
-              href="/" 
-              style={{ display: 'inline-block', color: 'var(--color-cyan)', textDecoration: 'underline', fontWeight: '500' }}
-            >
-              Volver al inicio
-            </Link>
-          </div>
+            <p className={styles.paragraph}>
+              Durante unos 40-45 minutos, los peques vivencian el lenguaje de la música de forma totalmente natural y espontánea, tal y como aprenden su lengua materna: a través de la escucha activa, melodías en diversos modos y recitados cantados en riguroso directo, el movimiento libre guiado y el juego compartido.
+            </p>
+            <p className={styles.paragraph}>
+              Sin música grabada, sin pantallas y sin presiones: un ambiente relajado, seguro y respetuoso donde cada niño explora a su propio ritmo rodeado de estímulos musicales de la más alta calidad.
+            </p>
 
+            <div style={{ marginTop: "2.5rem" }}>
+              <Carousel
+                images={[
+                  "/imagenes/clases/foto clases 1.jpg",
+                  "/imagenes/clases/foto clases 2.jpg",
+                  "/imagenes/clases/foto clases 3.jpg",
+                  "/imagenes/clases/foto clases 4.jpg",
+                ]}
+                altPrefix="Sesiones de música en familia en Musicabalú"
+              />
+            </div>
+          </section>
+
+          {/* VÍDEO REAL Y REDES */}
+          <section className={styles.videoSection}>
+            <h2>Así vivimos la música en clase</h2>
+            <p style={{ color: "#64748b", fontSize: "1.05rem", marginTop: "-0.5rem", marginBottom: "1.8rem" }}>
+              Echa un vistazo a un fragmento real de cómo interactuamos a través de la voz, el movimiento y el juego:
+            </p>
+            <div className={styles.videoWrapper}>
+              <iframe
+                src="https://www.youtube.com/embed/LLZF-6BB14U"
+                title="Clase y Taller de música en familia Musicabalú"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+            <div className={styles.socialLinks}>
+              <p>O mira más momentos y vídeos reales de nuestras sesiones en:</p>
+              <div className={styles.socialButtons}>
+                <a
+                  href="https://www.instagram.com/tv/B5HxPENHIf7/?igsh=bXB6b2hvN3U0eGRi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.socialBtnInsta}
+                >
+                  Ver en Instagram
+                </a>
+                <a
+                  href="https://www.facebook.com/watch/?v=544114412981060&ref=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.socialBtnFb}
+                >
+                  Ver en Facebook
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* INFORMACIÓN PRÁCTICA: DINÁMICA Y DÓNDE ESTAMOS */}
+          <section className={styles.infoGrid}>
+            <div className={styles.infoCard}>
+              <h2>Dinámica y Grupos</h2>
+              <ul className={styles.detailsList}>
+                <li><strong>Grupos muy reducidos:</strong> Aforo estrictamente limitado para cuidar cada detalle y ofrecer un entorno sereno.</li>
+                <li><strong>Bebés y peques de 0 a 3 años (0-36 meses):</strong> Actividades y materiales adaptados a su momento madurativo.</li>
+                <li><strong>Acompañados de un adulto:</strong> Cada peque asiste con un adulto (mamá, papá o figura de referencia) que participa activamente.</li>
+                <li><strong>Una sesión puntual (40-45 min):</strong> La duración idónea para respetar su ventana de atención natural sin fatiga.</li>
+                <li><strong>Materiales sensoriales:</strong> Pañuelos de movimiento, saquitos sensoriales y huevos sonoros.</li>
+              </ul>
+              <div className={styles.highlightNotice}>
+                🎁 <strong>Acceso web de regalo:</strong> La inscripción a cualquier taller incluye acceso a nuestra plataforma online para seguir escuchando las canciones y recitados en casa.
+              </div>
+            </div>
+
+            <div className={styles.infoCard}>
+              <h2>¿Dónde se realizan?</h2>
+              <p style={{ color: "#334155", lineHeight: "1.6", margin: "0 0 1rem 0" }}>
+                Celebramos nuestros talleres en <strong>Murcia capital</strong>, en instalaciones acondicionadas especialmente para la primera infancia (tatami, suelo cálido y espacio sin calzado), habitualmente en las aulas de <strong>EMPI</strong> (Escuela Murciana de Primera Infancia).
+              </p>
+              <div className={styles.mapWrapper}>
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3145.260793455163!2d-1.1305068248636576!3d37.97104270083118!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6379058e19716b%3A0x3acb35d1b3cc30c1!2sMusicabal%C3%BA!5e0!3m2!1ses!2suk!4v1787331250308!5m2!1ses!2suk"
+                  width="100%"
+                  height="220"
+                  style={{ border: 0, display: "block" }}
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* RESEÑAS REALES DE FAMILIAS */}
+          <section className={styles.reviewsSection}>
+            <GoogleReviews reviews={REVIEWS} variant="slider" />
+          </section>
+
+          {/* LISTADO DE TALLERES DISPONIBLES O AVISO DE PRÓXIMAS FECHAS */}
+          <section id="proximos-talleres" className={styles.workshopsSection}>
+            <div className={styles.workshopsHeader}>
+              <h2>Próximos Talleres y Reservas</h2>
+              <p>
+                {activeWorkshops.length > 0
+                  ? "Selecciona tu sesión para consultar las normas del aula y formalizar tu plaza."
+                  : "Convocamos fechas puntuales a lo largo del curso con plazas limitadas."}
+              </p>
+            </div>
+
+            {activeWorkshops.length === 0 ? (
+              <div className={styles.emptyWorkshopsCard}>
+                <div className={styles.emptyIcon}>🗓️</div>
+                <h3 className={styles.emptyTitle}>
+                  Actualmente no hay talleres abiertos con fechas activas
+                </h3>
+                <p className={styles.emptyText}>
+                  Nuestros talleres de música en familia se programan en fechas puntuales durante el curso escolar. Al contar con aforos muy reducidos, las plazas suelen agotarse con rapidez una vez anunciadas.
+                </p>
+                <div className={styles.emptyActions}>
+                  <a
+                    href="https://wa.me/34633715302?text=Hola%20Musicabalú,%20me%20gustaría%20que%20me%20avisarais%20cuando%20programéis%20un%20nuevo%20taller%20de%20música%20en%20familia"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.whatsappBtn}
+                  >
+                    <span>💬</span> Avisadme del próximo taller por WhatsApp
+                  </a>
+
+                  <p style={{ margin: "8px 0 0 0", color: "#64748b", fontSize: "0.95rem" }}>
+                    ¿Buscas una actividad continua para venir cada semana?{" "}
+                    <Link href="/presencial" className={styles.presencialLink}>
+                      Conoce nuestras Clases Presenciales semanales en Murcia →
+                    </Link>
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div className={styles.workshopsGrid}>
+                {activeWorkshops.map((w) => {
+                  const parts = (w.dateText || "").split("|").map((s) => s.trim());
+                  const schedulePart = parts[0] || w.dateText;
+                  const addressPart = parts[1] || null;
+                  const capacity = getWorkshopCapacity(w);
+                  const soldCount = countByWorkshopId[w.id] || 0;
+                  const isFull = w.isSoldOut || soldCount >= capacity;
+                  const remainingSpots = Math.max(0, capacity - soldCount);
+
+                  return (
+                    <div key={w.id} className={styles.workshopCard}>
+                      <div>
+                        <h3 className={styles.workshopTitle}>{w.title}</h3>
+                        <div className={styles.workshopDate}>
+                          <span>🗓️</span> {schedulePart}
+                        </div>
+                        {addressPart && (
+                          <div className={styles.workshopLocation}>
+                            <span>📍</span> {addressPart}
+                          </div>
+                        )}
+
+                        {isFull ? (
+                          <span className={`${styles.spotsBadge} ${styles.spotsUrgent}`}>
+                            🔒 Completo
+                          </span>
+                        ) : remainingSpots <= 3 ? (
+                          <span className={`${styles.spotsBadge} ${styles.spotsUrgent}`}>
+                            🔴 {remainingSpots === 1 ? "Última plaza disponible" : `Quedan solo ${remainingSpots} plazas`}
+                          </span>
+                        ) : remainingSpots <= 5 ? (
+                          <span className={`${styles.spotsBadge} ${styles.spotsNormal}`}>
+                            🟡 Quedan {remainingSpots} plazas
+                          </span>
+                        ) : (
+                          <span className={`${styles.spotsBadge} ${styles.spotsAvailable}`}>
+                            🟢 Plazas disponibles
+                          </span>
+                        )}
+                      </div>
+
+                      <div style={{ marginTop: "1.5rem" }}>
+                        {isFull ? (
+                          <a
+                            href={`https://wa.me/34633715302?text=Hola%20Musicabalú,%20quería%20apuntarme%20a%20la%20lista%20de%20espera%20del%20taller%20${encodeURIComponent(w.title)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.soldOutBtn}
+                          >
+                            Taller Completo · Lista de espera
+                          </a>
+                        ) : (
+                          <Link
+                            href={`/talleres/reserva?taller=${w.id}`}
+                            className={styles.bookBtn}
+                          >
+                            Reservar plaza →
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
         </div>
-      </div>
-    </main>
+      </main>
 
-    <Footer />
-  </div>
-);
+      <Footer />
+
+      {/* Structured data SEO */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "EducationalOrganization",
+            "name": "Musicabalú",
+            "alternateName": "Musicabalu",
+            "description": "Talleres y clases de educación musical temprana de 0 a 3 años en Murcia siguiendo la Teoría del Aprendizaje Musical (MLT) de Edwin Gordon.",
+            "url": "https://musicabalu.com/talleres",
+            "telephone": "+34633715302",
+            "email": "hola@musicabalu.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "EMPI, Escuela Murciana de Primera Infancia",
+              "addressLocality": "Murcia",
+              "addressRegion": "Región de Murcia",
+              "addressCountry": "ES"
+            }
+          })
+        }}
+      />
+    </div>
+  );
 }
