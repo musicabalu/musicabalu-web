@@ -154,11 +154,10 @@ export default async function TalleresPage() {
             <div className={styles.infoCard}>
               <h2>Dinámica y Grupos</h2>
               <ul className={styles.detailsList}>
-                <li><strong>Grupos muy reducidos:</strong> Aforo estrictamente limitado para cuidar cada detalle y ofrecer un entorno sereno.</li>
+                <li><strong>Grupos muy reducidos:</strong> Aforo estrictamente limitado para cuidar cada detalle y ofrecer un entorno que favorezca la sesión.</li>
                 <li><strong>Bebés y peques de 0 a 3 años (0-36 meses):</strong> Actividades y materiales adaptados a su momento madurativo.</li>
                 <li><strong>Acompañados de un adulto:</strong> Cada peque asiste con un adulto (mamá, papá o figura de referencia) que participa activamente.</li>
                 <li><strong>Una sesión puntual (40-45 min):</strong> La duración idónea para respetar su ventana de atención natural sin fatiga.</li>
-                <li><strong>Materiales sensoriales:</strong> Pañuelos de movimiento, saquitos sensoriales y huevos sonoros.</li>
               </ul>
               <div className={styles.highlightNotice}>
                 🎁 <strong>Acceso web de regalo:</strong> La inscripción a cualquier taller incluye acceso a nuestra plataforma online para seguir escuchando las canciones y recitados en casa.
@@ -168,7 +167,7 @@ export default async function TalleresPage() {
             <div className={styles.infoCard}>
               <h2>¿Dónde se realizan?</h2>
               <p style={{ color: "#334155", lineHeight: "1.6", margin: "0 0 1rem 0" }}>
-                Celebramos nuestros talleres en <strong>Murcia capital</strong>, en instalaciones acondicionadas especialmente para la primera infancia (tatami, suelo cálido y espacio sin calzado), habitualmente en las aulas de <strong>EMPI</strong> (Escuela Murciana de Primera Infancia).
+                Celebramos nuestros talleres en diferentes puntos de Murcia, siempre en instalaciones acondicionadas especialmente para la primera infancia (tatami, suelo cálido y espacio sin calzado).
               </p>
               <div className={styles.mapWrapper}>
                 <iframe
@@ -192,11 +191,11 @@ export default async function TalleresPage() {
           {/* LISTADO DE TALLERES DISPONIBLES O AVISO DE PRÓXIMAS FECHAS */}
           <section id="proximos-talleres" className={styles.workshopsSection}>
             <div className={styles.workshopsHeader}>
-              <h2>Próximos Talleres y Reservas</h2>
+              <h2>Inscripciones</h2>
               <p>
                 {activeWorkshops.length > 0
                   ? "Selecciona tu sesión para consultar las normas del aula y formalizar tu plaza."
-                  : "Convocamos fechas puntuales a lo largo del curso con plazas limitadas."}
+                  : "Ahora mismo no hay ningún taller disponible."}
               </p>
             </div>
 
@@ -204,7 +203,7 @@ export default async function TalleresPage() {
               <div className={styles.emptyWorkshopsCard}>
                 <div className={styles.emptyIcon}>🗓️</div>
                 <h3 className={styles.emptyTitle}>
-                  Actualmente no hay talleres abiertos con fechas activas
+                  Ahora mismo no hay ningún taller disponible
                 </h3>
                 <p className={styles.emptyText}>
                   Nuestros talleres de música en familia se programan en fechas puntuales durante el curso escolar. Al contar con aforos muy reducidos, las plazas suelen agotarse con rapidez una vez anunciadas.
@@ -294,6 +293,45 @@ export default async function TalleresPage() {
                 })}
               </div>
             )}
+
+            {/* PROPUESTA PARA CENTROS Y ESCUELAS */}
+            <div style={{
+              marginTop: "2.5rem",
+              backgroundColor: "#f0fdf4",
+              border: "1.5px solid #bbf7d0",
+              borderRadius: "18px",
+              padding: "24px 28px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: "18px"
+            }}>
+              <div style={{ maxWidth: "620px" }}>
+                <strong style={{ color: "#166534", fontSize: "1.08rem", display: "block", marginBottom: "6px" }}>
+                  🏫 ¿Eres un centro y te gustaría ofrecer uno de nuestros talleres?
+                </strong>
+                <p style={{ margin: 0, color: "#334155", fontSize: "0.95rem", lineHeight: "1.55" }}>
+                  Colaboramos con escuelas infantiles, colegios y centros educativos de Murcia llevando talleres vivenciales de educación musical temprana en familia.
+                </p>
+              </div>
+              <a
+                href="mailto:hola@musicabalu.com?subject=Propuesta%20de%20taller%20Musicabalú%20para%20centro"
+                style={{
+                  backgroundColor: "#16a34a",
+                  color: "white",
+                  fontWeight: "800",
+                  padding: "11px 24px",
+                  borderRadius: "999px",
+                  textDecoration: "none",
+                  fontSize: "0.95rem",
+                  whiteSpace: "nowrap",
+                  boxShadow: "0 2px 10px rgba(22, 163, 74, 0.25)"
+                }}
+              >
+                Escríbenos →
+              </a>
+            </div>
           </section>
         </div>
       </main>
