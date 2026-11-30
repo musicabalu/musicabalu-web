@@ -12,6 +12,12 @@ export default function ProductDetailClient({ product }) {
   const [activeImage, setActiveImage] = useState(0);
   const [zoomedImage, setZoomedImage] = useState(null);
 
+  const getYouTubeId = (url) => {
+    if (!url || typeof url !== 'string') return null;
+    const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
+    return match ? match[1] : null;
+  };
+
   const isMensual = product.id === 'sub_mensual';
   const isAnual = product.id === 'sub_anual';
   const isGift = product.id === 'regala_musicabalu' || product.type === 'gift';
@@ -19,99 +25,167 @@ export default function ProductDetailClient({ product }) {
   const isSub = product.type === "subscription";
   const alreadySubscribed = product.hasFullAccess && isSub && !isGift && !isPackage;
 
+  const currentMedia = images[activeImage] || images[0];
+  const currentVideoId = getYouTubeId(currentMedia);
+  const isCurrentVideo = !!currentVideoId;
+
   return (
     <>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "50px", alignItems: "start" }}>
-        {/* Columna Izquierda: Galería de Imágenes */}
+        {/* Columna Izquierda: Galería de Imágenes y Vídeo */}
         <div>
-          <div 
-            onClick={() => {
-              if (hasImages) {
-                setZoomedImage(images[activeImage] || images[0]);
-              }
-            }}
-            style={{ 
+          {isCurrentVideo ? (
+            <div style={{ 
               width: "100%", 
               height: isPackage ? "420px" : "360px", 
-              backgroundColor: isPackage ? "#fff1f2" : isGift ? "#fdf2f8" : isMensual ? "rgba(0, 178, 227, 0.08)" : "#fef3c7", 
+              backgroundColor: "#000",
               borderRadius: "24px",
               position: "relative",
               overflow: "hidden",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "8rem",
-              boxShadow: "0 8px 30px rgba(0,0,0,0.06)",
-              border: isPackage 
-                ? "2px solid rgba(225, 29, 72, 0.25)" 
-                : isGift 
-                  ? "2px solid rgba(236, 72, 153, 0.25)" 
-                  : isMensual 
-                    ? "2px solid rgba(0, 178, 227, 0.2)" 
-                    : "2px solid rgba(245, 158, 11, 0.2)",
-              cursor: hasImages ? "zoom-in" : "default"
-            }}
-            title={hasImages ? "Haz clic para ampliar la foto" : ""}
-          >
-            {hasImages ? (
-              <>
-                <Image 
-                  src={images[activeImage] || images[0]} 
-                  alt={product.name} 
-                  fill 
-                  style={{ objectFit: isPackage ? "cover" : "contain", padding: isPackage ? "0" : "40px" }} 
-                  sizes="(max-width: 768px) 100vw, 550px"
-                  priority
-                />
-                <span style={{
-                  position: "absolute",
-                  bottom: "12px",
-                  right: "12px",
-                  backgroundColor: "rgba(0,0,0,0.55)",
-                  color: "white",
-                  fontSize: "0.75rem",
-                  padding: "4px 10px",
-                  borderRadius: "20px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "4px",
-                  backdropFilter: "blur(4px)"
-                }}>
-                  🔍 Toca para ampliar
-                </span>
-              </>
-            ) : (
-              product.imageUrl || (isGift || isPackage ? "🎁" : "✨")
-            )}
-          </div>
+              boxShadow: "0 8px 30px rgba(0,0,0,0.12)",
+              border: "2px solid rgba(225, 29, 72, 0.35)"
+            }}>
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${currentVideoId}?autoplay=1&rel=0`}
+                title="Vídeo presentación de la Caja Regalo Musicabalú"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  border: "none",
+                }}
+              />
+            </div>
+          ) : (
+            <div 
+              onClick={() => {
+                if (hasImages && !isCurrentVideo) {
+                  setZoomedImage(currentMedia);
+                }
+              }}
+              style={{ 
+                width: "100%", 
+                height: isPackage ? "420px" : "360px", 
+                backgroundColor: isPackage ? "#fff1f2" : isGift ? "#fdf2f8" : isMensual ? "rgba(0, 178, 227, 0.08)" : "#fef3c7", 
+                borderRadius: "24px",
+                position: "relative",
+                overflow: "hidden",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: "8rem",
+                boxShadow: "0 8px 30px rgba(0,0,0,0.06)",
+                border: isPackage 
+                  ? "2px solid rgba(225, 29, 72, 0.25)" 
+                  : isGift 
+                    ? "2px solid rgba(236, 72, 153, 0.25)" 
+                    : isMensual 
+                      ? "2px solid rgba(0, 178, 227, 0.2)" 
+                      : "2px solid rgba(245, 158, 11, 0.2)",
+                cursor: hasImages ? "zoom-in" : "default"
+              }}
+              title={hasImages ? "Haz clic para ampliar la foto" : ""}
+            >
+              {hasImages ? (
+                <>
+                  <Image 
+                    src={currentMedia} 
+                    alt={product.name} 
+                    fill 
+                    style={{ objectFit: isPackage ? "cover" : "contain", padding: isPackage ? "0" : "40px" }} 
+                    sizes="(max-width: 768px) 100vw, 550px"
+                    priority
+                  />
+                  <span style={{
+                    position: "absolute",
+                    bottom: "12px",
+                    right: "12px",
+                    backgroundColor: "rgba(0,0,0,0.55)",
+                    color: "white",
+                    fontSize: "0.75rem",
+                    padding: "4px 10px",
+                    borderRadius: "20px",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "4px",
+                    backdropFilter: "blur(4px)"
+                  }}>
+                    🔍 Toca para ampliar
+                  </span>
+                </>
+              ) : (
+                product.imageUrl || (isGift || isPackage ? "🎁" : "✨")
+              )}
+            </div>
+          )}
 
-          {/* Miniaturas si hay múltiples fotos */}
+          {/* Miniaturas si hay múltiples fotos o vídeos */}
           {hasImages && images.length > 1 && (
             <div style={{ display: "flex", gap: "12px", marginTop: "14px", justifyContent: "center" }}>
-              {images.map((img, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setActiveImage(idx)}
-                  style={{
-                    position: "relative",
-                    width: "82px",
-                    height: "82px",
-                    borderRadius: "16px",
-                    overflow: "hidden",
-                    border: activeImage === idx ? "3px solid #e11d48" : "2px solid #e2e8f0",
-                    cursor: "pointer",
-                    padding: 0,
-                    backgroundColor: "#fff",
-                    boxShadow: activeImage === idx ? "0 4px 14px rgba(225, 29, 72, 0.25)" : "none",
-                    transform: activeImage === idx ? "scale(1.04)" : "scale(1)",
-                    transition: "all 0.15s ease",
-                  }}
-                  aria-label={`Ver imagen ${idx + 1}`}
-                >
-                  <Image src={img} alt={`Miniatura ${idx + 1}`} fill style={{ objectFit: "cover" }} />
-                </button>
-              ))}
+              {images.map((img, idx) => {
+                const imgVideoId = getYouTubeId(img);
+                const isImgVideo = !!imgVideoId;
+                const thumbSrc = isImgVideo 
+                  ? "/imagenes/tienda/paquete_regalo_video_thumb.jpg" 
+                  : img;
+
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActiveImage(idx)}
+                    style={{
+                      position: "relative",
+                      width: "82px",
+                      height: "82px",
+                      borderRadius: "16px",
+                      overflow: "hidden",
+                      border: activeImage === idx ? "3px solid #e11d48" : "2px solid #e2e8f0",
+                      cursor: "pointer",
+                      padding: 0,
+                      backgroundColor: "#000",
+                      boxShadow: activeImage === idx ? "0 4px 14px rgba(225, 29, 72, 0.25)" : "none",
+                      transform: activeImage === idx ? "scale(1.04)" : "scale(1)",
+                      transition: "all 0.15s ease",
+                    }}
+                    aria-label={isImgVideo ? "Ver vídeo demostración" : `Ver imagen ${idx + 1}`}
+                  >
+                    <Image src={thumbSrc} alt={isImgVideo ? "Vídeo demostración" : `Miniatura ${idx + 1}`} fill style={{ objectFit: "cover" }} />
+                    {isImgVideo && (
+                      <div style={{
+                        position: "absolute",
+                        inset: 0,
+                        backgroundColor: "rgba(0,0,0,0.35)",
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: "2px"
+                      }}>
+                        <div style={{
+                          width: "26px",
+                          height: "26px",
+                          borderRadius: "50%",
+                          backgroundColor: "#e11d48",
+                          color: "white",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          fontSize: "0.75rem",
+                          paddingLeft: "2px",
+                          boxShadow: "0 2px 6px rgba(0,0,0,0.4)"
+                        }}>
+                          ▶
+                        </div>
+                        <span style={{ color: "white", fontSize: "0.62rem", fontWeight: "800", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                          Vídeo
+                        </span>
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>
@@ -222,8 +296,8 @@ export default function ProductDetailClient({ product }) {
                 <p style={{ margin: "6px 0 0", color: "#e11d48", fontWeight: "bold", fontSize: "0.95rem" }}>
                   🎁 Pago único sin suscripciones obligatorias ni renovaciones.
                 </p>
-                <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginTop: "10px", fontSize: "0.88rem", color: "#64748b" }}>
-                  <span>📍 <strong>Recogida gratuita en Murcia:</strong> En clases presenciales o punto acordado.</span>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px", marginTop: "10px", fontSize: "0.88rem", color: "#64748b" }}>
+                  <span>📍 <strong>¿Vives en Murcia?</strong> Escríbenos para acordar un punto de recogida.</span>
                   <span>🚚 <strong>Envío a domicilio:</strong> Toda España peninsular (+4,90 €).</span>
                 </div>
               </div>
@@ -402,12 +476,31 @@ export default function ProductDetailClient({ product }) {
                 <h4 style={{ fontSize: "1rem", color: "#be123c", fontWeight: "800", marginBottom: "10px" }}>
                   📦 6 instrumentos seleccionados para manos pequeñas:
                 </h4>
-                <ul style={{ margin: "0 0 20px", paddingLeft: "20px", color: "var(--color-text)", fontSize: "0.95rem", lineHeight: "1.7" }}>
+                <ul style={{ margin: "0 0 16px", paddingLeft: "20px", color: "var(--color-text)", fontSize: "0.95rem", lineHeight: "1.7" }}>
                   <li><strong>2 Pañuelos:</strong> Ligeros, translúcidos y de tacto suave para juegos de movimiento continuo, seguimiento visual y sorpresa.</li>
                   <li><strong>2 Huevos sonoros:</strong> Sonido dulce, tamaño ergonómico ideal para manos de bebé y marcaje de seguridad CE.</li>
                   <li><strong>2 Saquitos de psicomotricidad:</strong> Con peso equilibrado para estimulación táctil, propiocepción y juegos de equilibrio corporal.</li>
                   <li><strong>Tarjeta interior con código QR y dedicatoria:</strong> Con espacio manuscrito para escribir una dedicatoria y código QR para acceder al reproductor al instante.</li>
                 </ul>
+
+                <div style={{
+                  backgroundColor: "#f8fafc",
+                  border: "1px dashed #cbd5e1",
+                  borderRadius: "12px",
+                  padding: "12px 14px",
+                  marginBottom: "20px",
+                  fontSize: "0.86rem",
+                  color: "#475569",
+                  display: "flex",
+                  alignItems: "flex-start",
+                  gap: "10px",
+                  lineHeight: "1.5"
+                }}>
+                  <span style={{ fontSize: "1.2rem", flexShrink: 0, marginTop: "-2px" }}>🎨</span>
+                  <span>
+                    <strong>Nota sobre los colores:</strong> Los pañuelos, huevos sonoros y saquitos vienen en colores alegres y variados. Cada caja se prepara de forma artesanal con combinaciones sorpresa (los colores no son seleccionables).
+                  </span>
+                </div>
 
                 <h4 style={{ fontSize: "1rem", color: "#0284c7", fontWeight: "800", marginBottom: "10px" }}>
                   🎵 3 pistas musicales exclusivas compuestas para estos materiales:
