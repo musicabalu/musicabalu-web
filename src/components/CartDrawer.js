@@ -20,7 +20,7 @@ function CartAutoOpener() {
 }
 
 export default function CartDrawer() {
-  const { cart, isCartOpen, setIsCartOpen, removeFromCart, updateQuantity, cartTotal, cartCount } = useCart();
+  const { cart, isCartOpen, setIsCartOpen, removeFromCart, updateQuantity, cartTotal, cartCount, addToCart } = useCart();
   const [isProcessing, setIsProcessing] = useState(false);
   const [checkoutError, setCheckoutError] = useState(null);
 
@@ -58,7 +58,15 @@ export default function CartDrawer() {
     }
   };
 
-  const hasPhysicalItems = cart.some(item => item.type === 'printful_merch' || item.type === 'physical_kit');
+  const hasPhysicalItems = cart.some(item => 
+    item.type === 'printful_merch' || 
+    item.type === 'physical_kit' || 
+    item.type === 'gift_box' || 
+    item.type === 'Caja Regalo Física' || 
+    item.id === 'paquete_regalo'
+  );
+
+  const hasGiftCard = cart.some(item => item.id === 'regala_musicabalu');
 
   return (
     <>
@@ -153,6 +161,56 @@ export default function CartDrawer() {
                   </button>
                 </div>
               ))}
+
+              {/* Sugerencia Cross-sell: Regala Musicabalú */}
+              {!hasGiftCard && (
+                <div style={{
+                  padding: "12px 14px",
+                  backgroundColor: "#fdf2f8",
+                  border: "1.5px dashed #f472b6",
+                  borderRadius: "12px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "10px",
+                  marginTop: "8px"
+                }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                    <span style={{ fontSize: "1.5rem" }}>🎁</span>
+                    <div>
+                      <strong style={{ color: "#9d174d", fontSize: "0.82rem", display: "block" }}>
+                        ¿Quieres hacer otro regalo?
+                      </strong>
+                      <span style={{ color: "#64748b", fontSize: "0.74rem", display: "block", lineHeight: "1.25" }}>
+                        Tarjeta Regalo Anual (39 €)
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => addToCart({
+                      id: 'regala_musicabalu',
+                      name: 'Regala Musicabalú · Tarjeta Regalo Anual',
+                      price: 3900,
+                      type: 'gift',
+                      imageUrl: '/logos/png/rosa-corazon-01.png'
+                    }, 1, {})}
+                    style={{
+                      padding: "6px 12px",
+                      backgroundColor: "#db2777",
+                      color: "white",
+                      border: "none",
+                      borderRadius: "16px",
+                      fontSize: "0.75rem",
+                      fontWeight: "bold",
+                      cursor: "pointer",
+                      whiteSpace: "nowrap"
+                    }}
+                  >
+                    + Añadir
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -160,18 +218,23 @@ export default function CartDrawer() {
         {/* Footer del Carrito */}
         {cart.length > 0 && (
           <div style={{ padding: "20px", borderTop: "1px solid var(--color-border)", backgroundColor: "var(--color-bg-alt)" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "15px", fontSize: "1.1rem", fontWeight: "bold" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "12px", fontSize: "1.1rem", fontWeight: "bold" }}>
               <span>Subtotal:</span>
               <span>{(cartTotal / 100).toFixed(2)} €</span>
             </div>
             
             {hasPhysicalItems && (
-              <div style={{ fontSize: "0.85rem", color: "var(--color-text-light)", marginBottom: "15px", backgroundColor: "white", padding: "10px", borderRadius: "8px", border: "1px solid var(--color-border)" }}>
-                {cartTotal >= 5500 ? (
-                  <>🎉 <strong>¡Enhorabuena!</strong> Has desbloqueado el envío <strong>GRATIS</strong> (Solo a España).</>
-                ) : (
-                  <>🚚 <strong>Envío Gratis a partir de 55€</strong><br/>Añade <strong>{((5500 - cartTotal) / 100).toFixed(2).replace('.', ',')} €</strong> más para no pagar gastos de envío (4,90€).</>
-                )}
+              <div style={{ fontSize: "0.82rem", color: "var(--color-text-light)", marginBottom: "15px", backgroundColor: "white", padding: "10px 12px", borderRadius: "8px", border: "1px solid var(--color-border)", lineHeight: "1.4" }}>
+                <div style={{ color: "#0f172a", fontWeight: "700", marginBottom: "2px" }}>
+                  📍 Recogida en clase / Murcia: <strong>GRATIS (0 €)</strong>
+                </div>
+                <div>
+                  {cartTotal >= 5500 ? (
+                    <span style={{ color: "#16a34a", fontWeight: "600" }}>🎉 Envío a domicilio GRATIS desbloqueado (+55 €).</span>
+                  ) : (
+                    <span>O envío a domicilio (+4,90 €). Podrás elegirlo en la pantalla de pago.</span>
+                  )}
+                </div>
               </div>
             )}
             

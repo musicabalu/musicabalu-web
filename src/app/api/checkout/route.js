@@ -33,7 +33,10 @@ export async function POST(request) {
 
     // 3. Configurar parámetros según el tipo de producto
     const isSubscription = product.type === 'subscription';
-    const isPhysical = product.type === 'physical_kit' || product.type === 'printful_merch';
+    const isPhysical = product.type === 'physical_kit' || 
+                       product.type === 'printful_merch' || 
+                       product.type === 'gift_box' || 
+                       product.id === 'paquete_regalo';
 
     // Añadir variantes (Talla, Color) al nombre/descripción para que salga en Stripe
     let finalDescription = product.description;
@@ -74,10 +77,24 @@ export async function POST(request) {
           shipping_rate_data: {
             type: 'fixed_amount',
             fixed_amount: {
+              amount: 0,
+              currency: 'eur',
+            },
+            display_name: 'Recogida en clase / Murcia (Punto acordado)',
+            delivery_estimate: {
+              minimum: { unit: 'business_day', value: 1 },
+              maximum: { unit: 'business_day', value: 3 },
+            },
+          },
+        },
+        {
+          shipping_rate_data: {
+            type: 'fixed_amount',
+            fixed_amount: {
               amount: 490, // 4.90€
               currency: 'eur',
             },
-            display_name: 'Envío estándar (Península)',
+            display_name: 'Envío a domicilio (Península)',
             delivery_estimate: {
               minimum: { unit: 'business_day', value: 3 },
               maximum: { unit: 'business_day', value: 7 },

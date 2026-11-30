@@ -30,7 +30,13 @@ export async function POST(request) {
     }
 
     const isSubscription = hasSubscription;
-    const hasPhysical = items.some(item => item.type === 'printful_merch' || item.type === 'physical_kit');
+    const hasPhysical = items.some(item => 
+      item.type === 'printful_merch' || 
+      item.type === 'physical_kit' || 
+      item.type === 'gift_box' || 
+      item.type === 'Caja Regalo Física' || 
+      item.id === 'paquete_regalo'
+    );
 
     // Mapear productos del carrito a line_items de Stripe
     const line_items = items.map(item => {
@@ -96,10 +102,24 @@ export async function POST(request) {
           shipping_rate_data: {
             type: 'fixed_amount',
             fixed_amount: {
+              amount: 0,
+              currency: 'eur',
+            },
+            display_name: 'Recogida en clase / Murcia (Punto acordado)',
+            delivery_estimate: {
+              minimum: { unit: 'business_day', value: 1 },
+              maximum: { unit: 'business_day', value: 3 },
+            },
+          },
+        },
+        {
+          shipping_rate_data: {
+            type: 'fixed_amount',
+            fixed_amount: {
               amount: isFreeShipping ? 0 : 490, // 4.90€ or 0€
               currency: 'eur',
             },
-            display_name: isFreeShipping ? 'Envío GRATIS' : 'Envío estándar (Península)',
+            display_name: isFreeShipping ? 'Envío a domicilio GRATIS' : 'Envío a domicilio (Península)',
             delivery_estimate: {
               minimum: { unit: 'business_day', value: 3 },
               maximum: { unit: 'business_day', value: 7 },

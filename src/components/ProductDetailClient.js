@@ -364,62 +364,90 @@ export default function ProductDetailClient({ product }) {
               </Link>
             </div>
           ) : isPackage ? (
-            /* Bloque especial de prelanzamiento para el Paquete Regalo */
             <div style={{ marginBottom: "25px" }}>
-              <div style={{
-                backgroundColor: "#fff1f2",
-                border: "2px solid #fecdd3",
-                borderRadius: "20px",
-                padding: "22px 24px",
-                textAlign: "center",
-                boxShadow: "0 4px 20px rgba(225, 29, 72, 0.08)"
-              }}>
-                <div style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  backgroundColor: "#e11d48",
-                  color: "white",
-                  padding: "6px 16px",
-                  borderRadius: "999px",
-                  fontSize: "0.85rem",
+              <button 
+                onClick={() => addToCart(product, 1, {})}
+                className="btn btn-primary"
+                style={{
+                  width: "100%",
+                  padding: "16px",
+                  fontSize: "1.2rem",
                   fontWeight: "800",
-                  marginBottom: "12px",
-                  textTransform: "uppercase"
-                }}>
-                  <span>🚀 Disponible desde diciembre de 2026</span>
+                  borderRadius: "30px",
+                  background: "linear-gradient(135deg, #e11d48 0%, #be123c 100%)",
+                  color: "#fff",
+                  border: "none",
+                  cursor: "pointer",
+                  boxShadow: "0 4px 18px rgba(225, 29, 72, 0.35)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "10px"
+                }}
+              >
+                <span>Añadir al carrito · 29,90 € 🎁</span>
+              </button>
+              <div style={{
+                marginTop: "12px",
+                padding: "10px 14px",
+                backgroundColor: "#f8fafc",
+                borderRadius: "10px",
+                border: "1px solid #e2e8f0",
+                fontSize: "0.82rem",
+                color: "#64748b",
+                textAlign: "center",
+                lineHeight: "1.4"
+              }}>
+                📍 <strong>Entrega:</strong> Podrás elegir <strong>«Recogida en clase / Murcia (0 €)»</strong> o <strong>«Envío a domicilio (+4,90 €)»</strong> en la pantalla de pago de Stripe.
+              </div>
+
+              {/* Sugerencia Cross-sell: Regala Musicabalú */}
+              <div style={{
+                marginTop: "16px",
+                backgroundColor: "#fdf2f8",
+                border: "1.5px dashed #f472b6",
+                borderRadius: "14px",
+                padding: "14px 16px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "12px"
+              }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                  <span style={{ fontSize: "1.8rem" }}>🎁</span>
+                  <div>
+                    <strong style={{ color: "#9d174d", fontSize: "0.86rem", display: "block" }}>
+                      ¿Quieres hacer otro regalo a familiares o amigos?
+                    </strong>
+                    <span style={{ color: "#64748b", fontSize: "0.78rem", display: "block", lineHeight: "1.3" }}>
+                      Añade <strong>Regala Musicabalú</strong> (39 € · 1 año sin renovaciones con vale imprimible al instante).
+                    </span>
+                  </div>
                 </div>
-                <h4 style={{ margin: "0 0 8px 0", color: "#9f1239", fontSize: "1.2rem", fontWeight: "900" }}>
-                  Venta online activa en los próximos días
-                </h4>
-                <p style={{ margin: "0 0 16px 0", color: "#881337", fontSize: "0.93rem", lineHeight: "1.55" }}>
-                  Estamos dando los últimos retoques al empaquetado. Si deseas asegurar la tuya antes de que abramos la campaña general, ¡puedes reservarla ya mismo en primicia por WhatsApp!
-                </p>
-                <a
-                  href="https://wa.me/34633715302?text=Hola%20Musicabalú,%20me%20gustaría%20reservar%20una%20caja%20del%20Paquete%20Regalo%20(29,90€)"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => addToCart({
+                    id: 'regala_musicabalu',
+                    name: 'Regala Musicabalú · Tarjeta Regalo Anual',
+                    price: 3900,
+                    type: 'gift',
+                    imageUrl: '/logos/png/rosa-corazon-01.png'
+                  }, 1, {})}
                   style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "10px",
-                    width: "100%",
-                    padding: "16px",
-                    backgroundColor: "#25D366",
+                    padding: "8px 14px",
+                    backgroundColor: "#db2777",
                     color: "white",
+                    border: "none",
+                    borderRadius: "20px",
+                    fontSize: "0.8rem",
                     fontWeight: "800",
-                    fontSize: "1.1rem",
-                    borderRadius: "30px",
-                    textDecoration: "none",
-                    boxShadow: "0 4px 18px rgba(37, 211, 102, 0.35)",
+                    cursor: "pointer",
+                    whiteSpace: "nowrap",
+                    boxShadow: "0 2px 8px rgba(219, 39, 119, 0.25)"
                   }}
                 >
-                  <span>💬 Reservar mi caja por WhatsApp →</span>
-                </a>
-                <span style={{ display: "block", fontSize: "0.82rem", color: "#9f1239", marginTop: "10px" }}>
-                  Sin compromiso · Te guardamos una de las unidades artesanales
-                </span>
+                  + Añadir (39 €)
+                </button>
               </div>
             </div>
           ) : (

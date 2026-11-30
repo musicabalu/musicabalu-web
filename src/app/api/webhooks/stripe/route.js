@@ -482,41 +482,102 @@ export async function POST(request) {
             console.error("❌ Error enviando email de vale regalo:", emailErr);
           }
 
-        } else if (metadata.productType === 'printful_merch') {
-          // 3B. Merchandising Print-on-demand
-          await prisma.order.create({
+        } else if (
+          metadata.productType === 'printful_merch' || 
+          metadata.productType === 'gift_box' || 
+          metadata.productType === 'physical_kit' || 
+          metadata.productId === 'paquete_regalo' || 
+          metadata.isCart === 'true'
+        ) {
+          // 3B. Pedidos de Tienda (Caja Regalo, Merchandising, Carrito)
+          let buyerUser = null;
+          const buyerEmail = session.customer_details?.email || session.customer_email;
+          if (metadata.userId) {
+            buyerUser = await prisma.user.findUnique({ where: { id: metadata.userId } });
+          }
+          if (!buyerUser && buyerEmail) {
+            buyerUser = await prisma.user.findUnique({ where: { email: buyerEmail } });
+          }
+
+          const shippingCost = session.shipping_cost?.amount_total 
+            ? `${(session.shipping_cost.amount_total / 100).toFixed(2)} €` 
+            : '0,00 € (Recogida)';
+          
+          const shippingName = session.shipping_details?.name || session.customer_details?.name || 'Cliente';
+          const shippingAddress = session.shipping_details?.address 
+            ? `${session.shipping_details.address.line1 || ''}, ${session.shipping_details.address.city || ''} (${session.shipping_details.address.postal_code || ''})`
+            : 'Recogida en clase / Murcia';
+
+          const createdOrder = await prisma.order.create({
             data: {
-               userId: metadata.userId,
+               userId: buyerUser ? buyerUser.id : (metadata.userId || null),
                stripeSessionId: session.id,
-               productId: metadata.productId,
-               productName: metadata.productName || "Producto Tienda",
-               productType: metadata.productType,
+               productId: metadata.productId || "tienda_order",
+               productName: metadata.productName || "Caja Regalo Musicabalú",
+               productType: metadata.productType || "gift_box",
                amountTotal: session.amount_total,
-               currency: session.currency,
-               status: 'completed'
+               currency: session.currency || "eur",
+               status: 'completed',
+               shippingData: JSON.stringify({
+                 shippingDetails: session.shipping_details,
+                 customerDetails: session.customer_details,
+                 shippingCost: session.shipping_cost
+               })
             }
           });
-          console.log(`✅ Orden creada para merch ${metadata.productName}`);
+          console.log(`✅ Orden creada para tienda: ${metadata.productName || 'Caja Regalo'}`);
+
+          // Si el pedido contenía un regalo (Regala Musicabalú), generar su código de activación
+          if (metadata.productName && metadata.productName.toLowerCase().includes('regala')) {
+            try {
+              const randomCode = `BALU-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+              await prisma.giftCode.create({
+                data: {
+                  code: randomCode,
+                  orderId: createdOrder.id,
+                  buyerEmail: buyerEmail,
+                  status: 'pending',
+                  durationMonths: 12
+                }
+              });
+              console.log(`🎁 Código de regalo en carrito creado: ${randomCode} para ${buyerEmail}`);
+            } catch (giftErr) {
+              console.error("Error generando código de regalo en carrito:", giftErr);
+            }
+          }
 
           try {
             const transport = createTransport(process.env.EMAIL_SERVER);
             // Email al cliente
-            await transport.sendMail({
-              from: process.env.EMAIL_FROM,
-              to: session.customer_details?.email,
-              subject: "Confirmación de tu compra en Musicabalú",
-              html: `<p>¡Hola!</p><p>Hemos recibido correctamente tu pedido de: <strong>${metadata.productName || "nuestra tienda"}</strong>.</p><p>¡Muchas gracias por tu compra! Muy pronto nos pondremos en contacto contigo o te enviaremos más detalles sobre el envío.</p><p>Un abrazo,<br>El equipo de Musicabalú</p>`
-            });
+            if (buyerEmail) {
+              await transport.sendMail({
+                from: process.env.EMAIL_FROM,
+                to: buyerEmail,
+                subject: "Confirmación de tu pedido en Musicabalú 🎁",
+                html: `<div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #1e293b; line-height: 1.6;">
+                  <h2 style="color: #00B2E3;">¡Muchas gracias por tu compra!</h2>
+                  <p>Hemos recibido correctamente tu pedido de: <strong>${metadata.productName || "Caja Regalo Musicabalú"}</strong>.</p>
+                  <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 20px 0;">
+                    <p style="margin: 0 0 8px 0;"><strong>📦 Detalles de entrega:</strong></p>
+                    <p style="margin: 0; color: #475569;">${shippingName}<br>${shippingAddress}<br>Gastos de entrega: ${shippingCost}</p>
+                  </div>
+                  <p>Si has seleccionado <strong>Recogida en clase</strong>, coordinaremos la entrega directamente en tu próxima sesión presencial. Si has seleccionado <strong>Envío a domicilio</strong>, prepararemos tu paquete artesanal con todo el mimo para enviártelo.</p>
+                  <p>Puedes consultar el estado de tu pedido en cualquier momento desde tu panel privado en <a href="https://musicabalu.com/dashboard/compras" style="color: #00B2E3; font-weight: bold;">musicabalu.com/dashboard/compras</a>.</p>
+                  <p>Un abrazo enorme,<br>Javi y el equipo de Musicabalú</p>
+                </div>`
+              });
+            }
+
             // Email al administrador
             await transport.sendMail({
               from: process.env.EMAIL_FROM,
               to: "hola@musicabalu.com",
-              subject: "💰 Nueva Venta en la Tienda",
-              text: `Se ha vendido: ${metadata.productName || "Producto"} por ${(session.amount_total / 100).toFixed(2)}€\n\nComprador: ${session.customer_details?.email}\nStripe ID: ${session.id}`
+              subject: `💰 Nueva Venta en Tienda: ${metadata.productName || "Caja Regalo"} (${(session.amount_total / 100).toFixed(2)}€)`,
+              text: `¡Nueva compra en la tienda!\n\nProducto: ${metadata.productName || "Caja Regalo"}\nImporte total: ${(session.amount_total / 100).toFixed(2)}€\n\nEntrega: ${shippingName}\nDirección / Método: ${shippingAddress} (${shippingCost})\nComprador: ${buyerEmail}\nStripe Session: ${session.id}`
             });
-            console.log("✅ Emails de confirmación de merch enviados");
+            console.log("✅ Emails de confirmación de tienda enviados");
           } catch (emailError) {
-            console.error("❌ Error enviando emails de confirmación:", emailError);
+            console.error("❌ Error enviando emails de confirmación de tienda:", emailError);
           }
 
         } else if (metadata.type === 'workshop' || metadata.productType === 'workshop') {
