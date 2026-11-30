@@ -190,29 +190,48 @@ export default function CartDrawer() {
                       </span>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => addToCart({
-                      id: 'regala_musicabalu',
-                      name: 'Regala Musicabalú · Tarjeta Regalo Anual',
-                      price: 3900,
-                      type: 'gift',
-                      imageUrl: '/logos/png/rosa-corazon-01.png'
-                    }, 1, {})}
-                    style={{
-                      padding: "6px 12px",
-                      backgroundColor: "#db2777",
-                      color: "white",
-                      border: "none",
-                      borderRadius: "16px",
-                      fontSize: "0.75rem",
-                      fontWeight: "bold",
-                      cursor: "pointer",
-                      whiteSpace: "nowrap"
-                    }}
-                  >
-                    + Añadir
-                  </button>
+                  <div style={{ display: "flex", alignItems: "center", gap: "6px", flexShrink: 0 }}>
+                    <Link
+                      href="/tienda/regala_musicabalu"
+                      onClick={() => setIsCartOpen(false)}
+                      style={{
+                        padding: "5px 10px",
+                        backgroundColor: "white",
+                        color: "#db2777",
+                        border: "1px solid #f472b6",
+                        borderRadius: "14px",
+                        fontSize: "0.72rem",
+                        fontWeight: "700",
+                        textDecoration: "none",
+                        whiteSpace: "nowrap"
+                      }}
+                    >
+                      Ver producto
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => addToCart({
+                        id: 'regala_musicabalu',
+                        name: 'Regala Musicabalú · Tarjeta Regalo Anual',
+                        price: 3900,
+                        type: 'gift',
+                        imageUrl: '/logos/png/rosa-corazon-01.png'
+                      }, 1, {})}
+                      style={{
+                        padding: "5px 10px",
+                        backgroundColor: "#db2777",
+                        color: "white",
+                        border: "none",
+                        borderRadius: "14px",
+                        fontSize: "0.72rem",
+                        fontWeight: "bold",
+                        cursor: "pointer",
+                        whiteSpace: "nowrap"
+                      }}
+                    >
+                      + Añadir
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
