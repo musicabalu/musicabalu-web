@@ -52,7 +52,7 @@ export default function ProductCard({ producto }) {
         onMouseLeave={() => setHovered(false)}
       >
         {/* Etiqueta de tipo / estado */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: isPackage && hasImages ? "10px" : "14px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
           {alreadySubscribed ? (
             <span style={{
               padding: "4px 10px",
@@ -120,23 +120,49 @@ export default function ProductCard({ producto }) {
               {producto.type}
             </span>
           )}
-
-          {!isPackage && hasImages ? (
-            <div style={{ position: "relative", width: "36px", height: "36px", flexShrink: 0 }}>
-              <Image src={mainImage} alt={producto.name} fill style={{ objectFit: "contain" }} sizes="36px" />
-            </div>
-          ) : !isPackage ? (
-            <span style={{ fontSize: "1.5rem" }}>
-              {producto.emoji}
-            </span>
-          ) : null}
         </div>
 
-        {isPackage && hasImages && (
-          <div style={{ position: "relative", width: "100%", height: "135px", borderRadius: "14px", overflow: "hidden", marginBottom: "12px", backgroundColor: "#f8fafc" }}>
-            <Image src={mainImage} alt={producto.name} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 300px" />
-          </div>
-        )}
+        {/* Bloque visual / Imagen o icono destacado (135px uniforme para todos) */}
+        <div style={{ 
+          position: "relative", 
+          width: "100%", 
+          height: "135px", 
+          borderRadius: "14px", 
+          overflow: "hidden", 
+          marginBottom: "12px", 
+          backgroundColor: isPackage 
+            ? "#f8fafc" 
+            : isMensual 
+              ? "rgba(0, 178, 227, 0.08)" 
+              : isAnual 
+                ? "#f0fdf4" 
+                : isGift 
+                  ? "#fdf2f8" 
+                  : "#f8fafc",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          border: "1px solid rgba(0,0,0,0.04)"
+        }}>
+          {hasImages ? (
+            <Image 
+              src={mainImage} 
+              alt={producto.name} 
+              fill 
+              style={{ 
+                objectFit: isPackage ? "cover" : "contain", 
+                padding: isPackage ? "0" : "18px",
+                transition: "transform 0.25s ease",
+                transform: hovered && !isPackage ? "scale(1.06)" : "scale(1)"
+              }} 
+              sizes="(max-width: 768px) 100vw, 300px" 
+            />
+          ) : (
+            <span style={{ fontSize: "3.5rem" }}>
+              {producto.emoji}
+            </span>
+          )}
+        </div>
 
         <h2 style={{ fontSize: "1.15rem", color: "var(--color-dark)", marginBottom: "8px", fontFamily: "var(--font-heading)", fontWeight: "800", lineHeight: "1.3", minHeight: "2.8em" }}>
           {producto.name}
