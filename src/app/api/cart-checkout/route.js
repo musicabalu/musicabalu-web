@@ -12,10 +12,8 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
 export async function POST(request) {
   try {
     const session = await getServerSession(authOptions);
-
-    if (!session || !session.user) {
-      return NextResponse.json({ error: 'Debes iniciar sesión para comprar' }, { status: 401 });
-    }
+    const userId = session?.user?.id || null;
+    const userEmail = session?.user?.email || null;
 
     const { items, deliveryOption } = await request.json();
 
@@ -123,18 +121,21 @@ export async function POST(request) {
       shippingOptionsList = [rateDomicilio, rateClase, rateMurcia];
     }
 
+    const origin = request.headers.get('origin') || process.env.NEXT_PUBLIC_APP_URL || 'https://musicabalu.com';
+
     // Crear la sesión de Stripe
     const sessionConfig = {
       payment_method_types: ['card'],
       mode: isSubscription ? 'subscription' : 'payment',
       allow_promotion_codes: true,
-      customer_email: session.user.email,
+      customer_email: userEmail || undefined,
+      phone_number_collection: { enabled: true },
       line_items: stripeLineItems,
       shipping_address_collection: hasPhysical ? { allowed_countries: ['ES'] } : undefined,
       shipping_options: hasPhysical ? shippingOptionsList : undefined,
       
       metadata: {
-        userId: session.user.id,
+        userId: userId || "",
         isCart: "true",
         productId: "cart_" + Date.now(),
         productType: isSubscription ? 'subscription' : (hasPhysical ? 'printful_merch' : 'digital'),
@@ -146,9 +147,18 @@ export async function POST(request) {
             : 'Recoger en clase',
       },
 
-      success_url: `${request.headers.get('origin') || process.env.NEXT_PUBLIC_APP_URL}/dashboard?success=true`,
-      cancel_url: `${request.headers.get('origin') || process.env.NEXT_PUBLIC_APP_URL}/tienda?canceled=true`,
+      success_url: `${origin}/tienda/gracias?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/tienda?openCart=true`,
     };
+
+    if (isSubscription) {
+      sessionConfig.subscription_data = {
+        metadata: {
+          userId: userId || "",
+          isCart: "true"
+        }
+      };
+    }
 
     const stripeSession = await stripe.checkout.sessions.create(sessionConfig);
 

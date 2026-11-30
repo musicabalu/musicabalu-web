@@ -14,13 +14,10 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || 'sk_test_dummy_key_un
 export async function POST(request) {
   try {
     const session = await getServerSession(authOptions);
+    const userId = session?.user?.id || null;
+    const userEmail = session?.user?.email || null;
     const body = await request.json();
     const { productId, customMetadata = {} } = body;
-
-    // 1. Verificar si el usuario está logueado
-    if (!session || !session.user) {
-      return NextResponse.json({ error: 'Debes iniciar sesión para comprar.' }, { status: 401 });
-    }
 
     // 2. Buscar el producto en la base de datos (seguridad: nunca fiarse del precio que envía el cliente)
     const product = await prisma.product.findUnique({
@@ -58,12 +55,15 @@ export async function POST(request) {
       priceData.recurring = { interval: 'month' };
     }
 
+    const origin = request.headers.get('origin') || `https://${request.headers.get('host')}` || 'https://musicabalu.com';
+
     // 4. Crear la sesión de Stripe
     const sessionConfig = {
       payment_method_types: ['card'],
       mode: isSubscription ? 'subscription' : 'payment',
       allow_promotion_codes: true,
-      customer_email: session.user.email,
+      customer_email: userEmail || undefined,
+      phone_number_collection: { enabled: true },
       line_items: [
         {
           price_data: priceData,
@@ -141,15 +141,15 @@ export async function POST(request) {
 
       // Pasar datos (metadatos) para el Webhook
       metadata: {
-        userId: session.user.id,
+        userId: userId || "",
         productId: product.id,
         productType: product.type,
         productName: product.name,
         ...customMetadata
       },
 
-      success_url: `${request.headers.get('origin') || `https://${request.headers.get('host')}`}/dashboard?success=true`,
-      cancel_url: `${request.headers.get('origin') || `https://${request.headers.get('host')}`}/tienda?canceled=true`,
+      success_url: `${origin}/tienda/gracias?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/tienda?canceled=true`,
     };
 
     // Stripe no permite metadata en la raíz de una suscripción al crear la sesión, 
@@ -157,7 +157,7 @@ export async function POST(request) {
     if (isSubscription) {
       sessionConfig.subscription_data = {
         metadata: {
-          userId: session.user.id,
+          userId: userId || "",
           productId: product.id,
           productType: product.type
         }

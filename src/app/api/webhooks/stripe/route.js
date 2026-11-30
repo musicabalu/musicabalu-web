@@ -331,9 +331,34 @@ export async function POST(request) {
 
         } else if (metadata.productType === 'gift' || metadata.productId === 'regala_musicabalu') {
           // 3A. Tarjeta Regalo Suscripción Anual (Regala Musicabalú)
+          const buyerEmail = session.customer_details?.email || session.customer_email;
+          let buyerUser = null;
+          if (metadata.userId) {
+            buyerUser = await prisma.user.findUnique({ where: { id: metadata.userId } });
+          }
+          if (!buyerUser && buyerEmail) {
+            buyerUser = await prisma.user.findUnique({ where: { email: buyerEmail } });
+          }
+          if (!buyerUser && buyerEmail) {
+            try {
+              const customerName = session.customer_details?.name || 'Familia';
+              buyerUser = await prisma.user.create({
+                data: {
+                  email: buyerEmail,
+                  name: customerName,
+                  role: 'familia',
+                  stripeId: session.customer || undefined,
+                }
+              });
+              console.log(`👤 Usuario auto-creado para compra de tarjeta regalo: ${buyerEmail}`);
+            } catch (userErr) {
+              buyerUser = await prisma.user.findUnique({ where: { email: buyerEmail } });
+            }
+          }
+
           const order = await prisma.order.create({
             data: {
-              userId: metadata.userId,
+              userId: buyerUser ? buyerUser.id : metadata.userId,
               stripeSessionId: session.id,
               productId: metadata.productId || 'regala_musicabalu',
               productName: metadata.productName || 'Regala Musicabalú · Tarjeta Regalo Anual',
@@ -347,7 +372,6 @@ export async function POST(request) {
 
           // Generar código único de activación (ej. BALU-8A3F1C)
           const randomCode = `BALU-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
-          const buyerEmail = session.customer_details?.email || session.customer_email;
 
           await prisma.giftCode.create({
             data: {
@@ -497,6 +521,22 @@ export async function POST(request) {
           }
           if (!buyerUser && buyerEmail) {
             buyerUser = await prisma.user.findUnique({ where: { email: buyerEmail } });
+          }
+          if (!buyerUser && buyerEmail) {
+            try {
+              const customerName = session.shipping_details?.name || session.customer_details?.name || 'Cliente';
+              buyerUser = await prisma.user.create({
+                data: {
+                  email: buyerEmail,
+                  name: customerName,
+                  role: 'familia',
+                  stripeId: session.customer || undefined,
+                }
+              });
+              console.log(`👤 Usuario auto-creado para pedido de tienda: ${buyerEmail}`);
+            } catch (userErr) {
+              buyerUser = await prisma.user.findUnique({ where: { email: buyerEmail } });
+            }
           }
 
           const shippingCost = session.shipping_cost?.amount_total 
