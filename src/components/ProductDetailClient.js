@@ -389,16 +389,22 @@ export default function ProductDetailClient({ product }) {
               </button>
               <div style={{
                 marginTop: "12px",
-                padding: "10px 14px",
+                padding: "12px 14px",
                 backgroundColor: "#f8fafc",
-                borderRadius: "10px",
+                borderRadius: "12px",
                 border: "1px solid #e2e8f0",
                 fontSize: "0.82rem",
-                color: "#64748b",
-                textAlign: "center",
-                lineHeight: "1.4"
+                color: "#475569",
+                lineHeight: "1.45"
               }}>
-                📍 <strong>Entrega:</strong> Podrás elegir <strong>«Recogida en clase / Murcia (0 €)»</strong> o <strong>«Envío a domicilio (+4,90 €)»</strong> en la pantalla de pago de Stripe.
+                <strong style={{ color: "#0f172a", display: "block", marginBottom: "4px" }}>
+                  📦 Opciones de entrega (a elegir en el carrito o en el pago):
+                </strong>
+                <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                  <span>• <strong>Recoger en clase (0 €):</strong> Para familias presenciales. Te la entregamos directamente en mano en tu próxima sesión (no hace falta ni que nos escribas).</span>
+                  <span>• <strong>Murcia · Punto acordado (0 €):</strong> Por favor, escribe a <a href="mailto:hola@musicabalu.com" style={{ color: "#00B2E3", fontWeight: "bold" }}>hola@musicabalu.com</a> o al WhatsApp <a href="https://wa.me/34633715302" target="_blank" rel="noopener noreferrer" style={{ color: "#00B2E3", fontWeight: "bold" }}>633 715 302</a> para acordar un punto de recogida antes de realizar tu compra.</span>
+                  <span>• <strong>Envío a domicilio (+4,90 €):</strong> Toda España peninsular (gratis a partir de 55 €).</span>
+                </div>
               </div>
 
               {/* Sugerencia Cross-sell: Regala Musicabalú */}

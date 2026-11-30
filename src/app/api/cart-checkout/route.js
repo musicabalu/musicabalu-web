@@ -17,7 +17,7 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Debes iniciar sesión para comprar' }, { status: 401 });
     }
 
-    const { items } = await request.json();
+    const { items, deliveryOption } = await request.json();
 
     if (!items || items.length === 0) {
       return NextResponse.json({ error: 'El carrito está vacío' }, { status: 400 });
@@ -89,6 +89,40 @@ export async function POST(request) {
     
     const isFreeShipping = cartTotalCents >= 5500;
 
+    const rateClase = {
+      shipping_rate_data: {
+        type: 'fixed_amount',
+        fixed_amount: { amount: 0, currency: 'eur' },
+        display_name: 'Recoger en clase (Familias de clases presenciales)',
+        delivery_estimate: { minimum: { unit: 'business_day', value: 1 }, maximum: { unit: 'business_day', value: 3 } },
+      },
+    };
+
+    const rateMurcia = {
+      shipping_rate_data: {
+        type: 'fixed_amount',
+        fixed_amount: { amount: 0, currency: 'eur' },
+        display_name: 'Murcia (Punto acordado - contactar previamente)',
+        delivery_estimate: { minimum: { unit: 'business_day', value: 1 }, maximum: { unit: 'business_day', value: 5 } },
+      },
+    };
+
+    const rateDomicilio = {
+      shipping_rate_data: {
+        type: 'fixed_amount',
+        fixed_amount: { amount: isFreeShipping ? 0 : 490, currency: 'eur' },
+        display_name: isFreeShipping ? 'Envío a domicilio GRATIS' : 'Envío a domicilio (Península)',
+        delivery_estimate: { minimum: { unit: 'business_day', value: 3 }, maximum: { unit: 'business_day', value: 7 } },
+      },
+    };
+
+    let shippingOptionsList = [rateClase, rateMurcia, rateDomicilio];
+    if (deliveryOption === 'murcia') {
+      shippingOptionsList = [rateMurcia, rateClase, rateDomicilio];
+    } else if (deliveryOption === 'domicilio') {
+      shippingOptionsList = [rateDomicilio, rateClase, rateMurcia];
+    }
+
     // Crear la sesión de Stripe
     const sessionConfig = {
       payment_method_types: ['card'],
@@ -97,36 +131,7 @@ export async function POST(request) {
       customer_email: session.user.email,
       line_items: stripeLineItems,
       shipping_address_collection: hasPhysical ? { allowed_countries: ['ES'] } : undefined,
-      shipping_options: hasPhysical ? [
-        {
-          shipping_rate_data: {
-            type: 'fixed_amount',
-            fixed_amount: {
-              amount: 0,
-              currency: 'eur',
-            },
-            display_name: 'Recogida en clase / Murcia (Punto acordado)',
-            delivery_estimate: {
-              minimum: { unit: 'business_day', value: 1 },
-              maximum: { unit: 'business_day', value: 3 },
-            },
-          },
-        },
-        {
-          shipping_rate_data: {
-            type: 'fixed_amount',
-            fixed_amount: {
-              amount: isFreeShipping ? 0 : 490, // 4.90€ or 0€
-              currency: 'eur',
-            },
-            display_name: isFreeShipping ? 'Envío a domicilio GRATIS' : 'Envío a domicilio (Península)',
-            delivery_estimate: {
-              minimum: { unit: 'business_day', value: 3 },
-              maximum: { unit: 'business_day', value: 7 },
-            },
-          },
-        },
-      ] : undefined,
+      shipping_options: hasPhysical ? shippingOptionsList : undefined,
       
       metadata: {
         userId: session.user.id,
@@ -134,6 +139,11 @@ export async function POST(request) {
         productId: "cart_" + Date.now(),
         productType: isSubscription ? 'subscription' : (hasPhysical ? 'printful_merch' : 'digital'),
         productName: cartSummary.substring(0, 499), // Stripe tiene límite
+        deliveryOption: deliveryOption === 'murcia' 
+          ? 'Murcia (Punto acordado)' 
+          : deliveryOption === 'domicilio' 
+            ? 'Envío a domicilio' 
+            : 'Recoger en clase',
       },
 
       success_url: `${request.headers.get('origin') || process.env.NEXT_PUBLIC_APP_URL}/dashboard?success=true`,

@@ -80,10 +80,24 @@ export async function POST(request) {
               amount: 0,
               currency: 'eur',
             },
-            display_name: 'Recogida en clase / Murcia (Punto acordado)',
+            display_name: 'Recoger en clase (Familias de clases presenciales)',
             delivery_estimate: {
               minimum: { unit: 'business_day', value: 1 },
               maximum: { unit: 'business_day', value: 3 },
+            },
+          },
+        },
+        {
+          shipping_rate_data: {
+            type: 'fixed_amount',
+            fixed_amount: {
+              amount: 0,
+              currency: 'eur',
+            },
+            display_name: 'Murcia (Punto acordado - contactar previamente)',
+            delivery_estimate: {
+              minimum: { unit: 'business_day', value: 1 },
+              maximum: { unit: 'business_day', value: 5 },
             },
           },
         },

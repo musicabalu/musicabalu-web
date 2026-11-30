@@ -508,6 +508,18 @@ export async function POST(request) {
             ? `${session.shipping_details.address.line1 || ''}, ${session.shipping_details.address.city || ''} (${session.shipping_details.address.postal_code || ''})`
             : 'Recogida en clase / Murcia';
 
+          const rawDelivery = metadata.deliveryOption || '';
+          let deliveryDescription = 'Recoger en clase (Familias de clases presenciales)';
+          let deliveryNoteForClient = 'Te la entregaremos directamente en mano en tu próxima clase presencial (no hace falta ni que nos escribas, la llevaremos preparada).';
+          
+          if (rawDelivery.includes('murcia') || rawDelivery.includes('Murcia')) {
+            deliveryDescription = 'Murcia · Punto acordado (Punto de encuentro a convenir)';
+            deliveryNoteForClient = 'Si aún no has acordado el punto de recogida en Murcia, por favor escríbenos a <a href="mailto:hola@musicabalu.com">hola@musicabalu.com</a> o por WhatsApp al <strong>633 715 302</strong> para coordinarlo.';
+          } else if (rawDelivery.includes('domicilio') || rawDelivery.includes('Envío') || (session.shipping_cost?.amount_total > 0)) {
+            deliveryDescription = `Envío a domicilio (${shippingAddress})`;
+            deliveryNoteForClient = `Prepararemos tu paquete artesanal con todo el mimo para enviártelo a la dirección indicada (${shippingAddress}).`;
+          }
+
           const createdOrder = await prisma.order.create({
             data: {
                userId: buyerUser ? buyerUser.id : (metadata.userId || null),
@@ -519,6 +531,7 @@ export async function POST(request) {
                currency: session.currency || "eur",
                status: 'completed',
                shippingData: JSON.stringify({
+                 deliveryMethod: deliveryDescription,
                  shippingDetails: session.shipping_details,
                  customerDetails: session.customer_details,
                  shippingCost: session.shipping_cost
@@ -558,10 +571,9 @@ export async function POST(request) {
                   <h2 style="color: #00B2E3;">¡Muchas gracias por tu compra!</h2>
                   <p>Hemos recibido correctamente tu pedido de: <strong>${metadata.productName || "Caja Regalo Musicabalú"}</strong>.</p>
                   <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 20px 0;">
-                    <p style="margin: 0 0 8px 0;"><strong>📦 Detalles de entrega:</strong></p>
-                    <p style="margin: 0; color: #475569;">${shippingName}<br>${shippingAddress}<br>Gastos de entrega: ${shippingCost}</p>
+                    <p style="margin: 0 0 8px 0;"><strong>📦 Método de entrega:</strong> ${deliveryDescription}</p>
+                    <p style="margin: 0; color: #475569;">${deliveryNoteForClient}</p>
                   </div>
-                  <p>Si has seleccionado <strong>Recogida en clase</strong>, coordinaremos la entrega directamente en tu próxima sesión presencial. Si has seleccionado <strong>Envío a domicilio</strong>, prepararemos tu paquete artesanal con todo el mimo para enviártelo.</p>
                   <p>Puedes consultar el estado de tu pedido en cualquier momento desde tu panel privado en <a href="https://musicabalu.com/dashboard/compras" style="color: #00B2E3; font-weight: bold;">musicabalu.com/dashboard/compras</a>.</p>
                   <p>Un abrazo enorme,<br>Javi y el equipo de Musicabalú</p>
                 </div>`
@@ -573,7 +585,7 @@ export async function POST(request) {
               from: process.env.EMAIL_FROM,
               to: "hola@musicabalu.com",
               subject: `💰 Nueva Venta en Tienda: ${metadata.productName || "Caja Regalo"} (${(session.amount_total / 100).toFixed(2)}€)`,
-              text: `¡Nueva compra en la tienda!\n\nProducto: ${metadata.productName || "Caja Regalo"}\nImporte total: ${(session.amount_total / 100).toFixed(2)}€\n\nEntrega: ${shippingName}\nDirección / Método: ${shippingAddress} (${shippingCost})\nComprador: ${buyerEmail}\nStripe Session: ${session.id}`
+              text: `¡Nueva compra en la tienda!\n\nProducto: ${metadata.productName || "Caja Regalo"}\nImporte total: ${(session.amount_total / 100).toFixed(2)}€\n\nMétodo de entrega: ${deliveryDescription}\nCliente: ${shippingName}\nEmail comprador: ${buyerEmail}\nStripe Session: ${session.id}`
             });
             console.log("✅ Emails de confirmación de tienda enviados");
           } catch (emailError) {

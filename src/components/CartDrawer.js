@@ -23,6 +23,7 @@ export default function CartDrawer() {
   const { cart, isCartOpen, setIsCartOpen, removeFromCart, updateQuantity, cartTotal, cartCount, addToCart } = useCart();
   const [isProcessing, setIsProcessing] = useState(false);
   const [checkoutError, setCheckoutError] = useState(null);
+  const [deliveryOption, setDeliveryOption] = useState('clase'); // 'clase' | 'murcia' | 'domicilio'
 
   if (!isCartOpen) {
     return (
@@ -38,7 +39,10 @@ export default function CartDrawer() {
       const res = await fetch("/api/cart-checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: cart }),
+        body: JSON.stringify({ 
+          items: cart, 
+          deliveryOption: hasPhysicalItems ? deliveryOption : undefined 
+        }),
       });
       const data = await res.json();
       if (data.url) {
@@ -224,16 +228,111 @@ export default function CartDrawer() {
             </div>
             
             {hasPhysicalItems && (
-              <div style={{ fontSize: "0.82rem", color: "var(--color-text-light)", marginBottom: "15px", backgroundColor: "white", padding: "10px 12px", borderRadius: "8px", border: "1px solid var(--color-border)", lineHeight: "1.4" }}>
-                <div style={{ color: "#0f172a", fontWeight: "700", marginBottom: "2px" }}>
-                  📍 Recogida en clase / Murcia: <strong>GRATIS (0 €)</strong>
-                </div>
-                <div>
-                  {cartTotal >= 5500 ? (
-                    <span style={{ color: "#16a34a", fontWeight: "600" }}>🎉 Envío a domicilio GRATIS desbloqueado (+55 €).</span>
-                  ) : (
-                    <span>O envío a domicilio (+4,90 €). Podrás elegirlo en la pantalla de pago.</span>
+              <div style={{ backgroundColor: "white", padding: "12px", borderRadius: "10px", border: "1.5px solid var(--color-border)", marginBottom: "15px" }}>
+                <span style={{ fontSize: "0.84rem", fontWeight: "800", color: "#0f172a", display: "block", marginBottom: "8px" }}>
+                  📍 Elige método de entrega:
+                </span>
+                <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                  {/* Opción 1: Recoger en clase */}
+                  <label style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: "8px",
+                    padding: "8px 10px",
+                    borderRadius: "8px",
+                    backgroundColor: deliveryOption === 'clase' ? "#f0fdf4" : "transparent",
+                    border: deliveryOption === 'clase' ? "1.5px solid #86efac" : "1px solid #e2e8f0",
+                    cursor: "pointer",
+                    transition: "all 0.15s ease"
+                  }}>
+                    <input
+                      type="radio"
+                      name="deliveryOption"
+                      value="clase"
+                      checked={deliveryOption === 'clase'}
+                      onChange={() => setDeliveryOption('clase')}
+                      style={{ marginTop: "3px" }}
+                    />
+                    <div style={{ fontSize: "0.8rem", lineHeight: "1.35" }}>
+                      <strong style={{ color: "#166534" }}>Recoger en clase (0 €)</strong>
+                      <span style={{ display: "block", color: "#15803d", fontSize: "0.75rem", marginTop: "2px" }}>
+                        Para familias de clases presenciales. Te la entregamos directamente en mano en tu próxima sesión (no hace falta ni que nos escribas).
+                      </span>
+                    </div>
+                  </label>
+
+                  {/* Opción 2: Murcia (Punto acordado) */}
+                  <label style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: "8px",
+                    padding: "8px 10px",
+                    borderRadius: "8px",
+                    backgroundColor: deliveryOption === 'murcia' ? "#fffbeb" : "transparent",
+                    border: deliveryOption === 'murcia' ? "1.5px solid #fde68a" : "1px solid #e2e8f0",
+                    cursor: "pointer",
+                    transition: "all 0.15s ease"
+                  }}>
+                    <input
+                      type="radio"
+                      name="deliveryOption"
+                      value="murcia"
+                      checked={deliveryOption === 'murcia'}
+                      onChange={() => setDeliveryOption('murcia')}
+                      style={{ marginTop: "3px" }}
+                    />
+                    <div style={{ fontSize: "0.8rem", lineHeight: "1.35" }}>
+                      <strong style={{ color: "#92400e" }}>Murcia · Punto acordado (0 €)</strong>
+                      <span style={{ display: "block", color: "#78350f", fontSize: "0.75rem", marginTop: "2px" }}>
+                        Punto de encuentro a convenir en Murcia ciudad.
+                      </span>
+                    </div>
+                  </label>
+
+                  {/* Mensaje de aviso si selecciona Murcia (Punto acordado) */}
+                  {deliveryOption === 'murcia' && (
+                    <div style={{
+                      backgroundColor: "#fff7ed",
+                      border: "1px solid #fed7aa",
+                      borderRadius: "8px",
+                      padding: "8px 10px",
+                      fontSize: "0.75rem",
+                      color: "#9a3412",
+                      lineHeight: "1.4"
+                    }}>
+                      💬 <strong>Por favor:</strong> Escribe a <a href="mailto:hola@musicabalu.com" style={{ color: "#00B2E3", fontWeight: "bold" }}>hola@musicabalu.com</a> o al WhatsApp <a href="https://wa.me/34633715302" target="_blank" rel="noopener noreferrer" style={{ color: "#00B2E3", fontWeight: "bold" }}>633 715 302</a> para acordar un punto de recogida antes de realizar tu compra. Si ya lo hemos hablado, ¡puedes finalizar tu compra tranquilamente!
+                    </div>
                   )}
+
+                  {/* Opción 3: Envío a domicilio */}
+                  <label style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: "8px",
+                    padding: "8px 10px",
+                    borderRadius: "8px",
+                    backgroundColor: deliveryOption === 'domicilio' ? "#f8fafc" : "transparent",
+                    border: deliveryOption === 'domicilio' ? "1.5px solid #cbd5e1" : "1px solid #e2e8f0",
+                    cursor: "pointer",
+                    transition: "all 0.15s ease"
+                  }}>
+                    <input
+                      type="radio"
+                      name="deliveryOption"
+                      value="domicilio"
+                      checked={deliveryOption === 'domicilio'}
+                      onChange={() => setDeliveryOption('domicilio')}
+                      style={{ marginTop: "3px" }}
+                    />
+                    <div style={{ fontSize: "0.8rem", lineHeight: "1.35" }}>
+                      <strong style={{ color: "#1e293b" }}>
+                        Envío a domicilio {cartTotal >= 5500 ? <span style={{ color: "#16a34a" }}>(GRATIS)</span> : "(+4,90 €)"}
+                      </strong>
+                      <span style={{ display: "block", color: "#64748b", fontSize: "0.75rem", marginTop: "2px" }}>
+                        Toda España peninsular.
+                      </span>
+                    </div>
+                  </label>
                 </div>
               </div>
             )}
