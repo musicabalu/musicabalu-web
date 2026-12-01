@@ -32,16 +32,21 @@ export default function ClientLayout({ children, user, hasFullAccess, isPresenti
     { name: 'Formaciones (Info)', path: '/formaciones', icon: '🏫' }
   ];
 
-  // Si es presencial, mostramos Comunidad Musicabalú. Si tiene suscripción, Biblioteca Familiar.
+  const isEntornoCentro = Boolean(role?.includes('entorno_'));
+  const isEducador = role === 'educador' || Boolean(role?.startsWith('educador_'));
+
+  // Si es presencial, mostramos Comunidad Musicabalú. Si es centro colaborador, Entorno Musicabalú. Si tiene suscripción, Biblioteca Familiar.
   if (isPresential || role === 'admin') {
     // Nota: El admin ve Comunidad Musicabalú para tener acceso a Mi Clase
     navItems.push({ name: 'Comunidad Musicabalú', path: '/comunidad/mi-clase', icon: '❤️' });
+  } else if (isEntornoCentro) {
+    navItems.push({ name: 'Entorno Musicabalú', path: '/comunidad/canciones', icon: '🏫' });
   } else if (hasFullAccess) {
     navItems.push({ name: 'Biblioteca Familiar', path: '/comunidad/canciones', icon: '❤️' });
   }
 
   // Solo educadores/admin ven Formaciones
-  if (role === 'educador' || role === 'admin') {
+  if (isEducador || role === 'admin') {
     navItems.push({ name: 'Mis Formaciones', path: '/formaciones/plataforma', icon: '🎓' });
   }
 
@@ -50,8 +55,8 @@ export default function ClientLayout({ children, user, hasFullAccess, isPresenti
     navItems.push({ name: 'Administrador', path: '/admin', icon: '⚙️' });
   }
 
-  // Admin tiene acceso total a todo (quita candados)
-  const effectiveHasFullAccess = hasFullAccess || role === 'admin';
+  // Admin y centros colaboradores tienen acceso total a la biblioteca (quita candados)
+  const effectiveHasFullAccess = hasFullAccess || role === 'admin' || isEntornoCentro;
 
   return (
     <div className={styles.container}>
@@ -92,7 +97,7 @@ export default function ClientLayout({ children, user, hasFullAccess, isPresenti
         <nav className={styles.nav}>
           {navItems.map((item) => {
             const isBibliotecaItem = ['/comunidad/canciones', '/comunidad/recitados', '/comunidad/pildoras', '/comunidad/mi-clase'].includes(pathname);
-            const isCommunityActive = (item.name === 'Biblioteca Familiar' || item.name === 'Comunidad Musicabalú') && isBibliotecaItem;
+            const isCommunityActive = (item.name === 'Biblioteca Familiar' || item.name === 'Comunidad Musicabalú' || item.name === 'Entorno Musicabalú') && isBibliotecaItem;
             const isAdminActive = item.name === 'Administrador' && pathname.startsWith('/admin');
             const isActive = pathname === item.path || isCommunityActive || isAdminActive;
             

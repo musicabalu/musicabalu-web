@@ -4,7 +4,12 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 export default async function PlataformaLayout({ children }) {
   const session = await getServerSession(authOptions);
 
-  if (!session || (session.user.role !== "educador" && session.user.role !== "admin")) {
+  const hasFormacionesAccess =
+    session?.user?.role === "educador" ||
+    Boolean(session?.user?.role?.startsWith("educador_")) ||
+    session?.user?.role === "admin";
+
+  if (!session || !hasFormacionesAccess) {
     return (
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 20px" }}>
         <div style={{

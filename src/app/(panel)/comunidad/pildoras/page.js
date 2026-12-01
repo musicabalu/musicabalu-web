@@ -20,7 +20,8 @@ export default async function PildorasPage() {
 
   const isSubExpired = user?.subExpiresAt && new Date(user.subExpiresAt) < new Date();
   const hasActiveSub = Boolean(user?.hasActiveSub && !isSubExpired);
-  const hasFullAccess = hasActiveSub || user?.enrollments.some(e => e.status === 'active') || user?.role === 'admin';
+  const isEntornoCentro = Boolean(user?.role?.includes('entorno_'));
+  const hasFullAccess = hasActiveSub || user?.enrollments.some(e => e.status === 'active') || user?.role === 'admin' || isEntornoCentro;
   const isPresential = user?.enrollments.some(e => e.status === 'active' || e.status === 'pending');
   const role = user?.role;
 

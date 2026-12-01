@@ -30,7 +30,8 @@ export default async function EmpiLandingPage() {
     hasFullAccess =
       user?.hasActiveSub ||
       (user?.enrollments && user.enrollments.length > 0) ||
-      user?.role === "admin";
+      user?.role === "admin" ||
+      Boolean(user?.role?.includes("entorno_"));
   }
 
   // Buscar el producto de suscripción anual exclusivo de EMPI

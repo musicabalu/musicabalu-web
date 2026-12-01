@@ -18,7 +18,7 @@ export default async function Tienda() {
       where: { email: session.user.email },
       include: { enrollments: { where: { status: 'active' } } }
     });
-    hasFullAccess = user?.hasActiveSub || (user?.enrollments && user.enrollments.length > 0) || user?.role === 'admin';
+    hasFullAccess = user?.hasActiveSub || (user?.enrollments && user.enrollments.length > 0) || user?.role === 'admin' || Boolean(user?.role?.includes('entorno_'));
   }
 
   const dbProducts = await prisma.product.findMany({

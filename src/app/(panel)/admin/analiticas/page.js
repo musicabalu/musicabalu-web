@@ -73,8 +73,9 @@ export default async function AnaliticasPage() {
     if (!u.email) return;
     const isDigitalSubscriber = !!u.hasActiveSub;
     const isPresential = u.enrollments && u.enrollments.some(e => e.status === 'active' || e.status === 'pending');
-    const hasComunidad = isDigitalSubscriber || isPresential || u.role === 'admin';
-    const hasFormaciones = u.role === 'educador' || u.role === 'admin';
+    const isEntornoCentro = Boolean(u.role?.includes('entorno_'));
+    const hasComunidad = isDigitalSubscriber || isPresential || isEntornoCentro || u.role === 'admin';
+    const hasFormaciones = u.role === 'educador' || Boolean(u.role?.startsWith('educador_')) || u.role === 'admin';
     
     usersMap[u.email] = {
       name: u.name || u.email,
@@ -97,8 +98,9 @@ export default async function AnaliticasPage() {
       
       const isDigitalSubscriber = !!u?.hasActiveSub;
       const isPresential = u?.enrollments && u.enrollments.some(e => e.status === 'active' || e.status === 'pending');
-      const hasComunidad = isDigitalSubscriber || isPresential || u?.role === 'admin';
-      const hasFormaciones = u?.role === 'educador' || u?.role === 'admin';
+      const isEntornoCentro = Boolean(u?.role?.includes('entorno_'));
+      const hasComunidad = isDigitalSubscriber || isPresential || isEntornoCentro || u?.role === 'admin';
+      const hasFormaciones = u?.role === 'educador' || Boolean(u?.role?.startsWith('educador_')) || u?.role === 'admin';
 
       usersMap[userKey] = {
         name: u?.name || userKey,

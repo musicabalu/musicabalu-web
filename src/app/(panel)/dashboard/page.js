@@ -18,7 +18,7 @@ export default async function DashboardPage({ searchParams }) {
   const isPresential = user?.enrollments.some(e => e.status === 'active' || e.status === 'pending');
   const isSubExpired = user?.subExpiresAt && new Date(user.subExpiresAt) < new Date();
   const hasActiveSub = Boolean(user?.hasActiveSub && !isSubExpired);
-  const isB2B = user?.role === 'educador' || user?.role === 'admin';
+  const isB2B = user?.role === 'educador' || Boolean(user?.role?.startsWith('educador_')) || user?.role === 'admin';
 
   return (
     <div className="animate-fade-in" style={{ paddingBottom: '40px' }}>
@@ -31,7 +31,7 @@ export default async function DashboardPage({ searchParams }) {
           </div>
         )}
         <p style={{ color: "var(--color-text-light)", marginBottom: "6px", fontSize: "0.9rem", textTransform: "uppercase", letterSpacing: "1px" }}>
-          Panel personal
+          {user?.role?.includes('entorno_') ? '🏫 Entorno Musicabalú en el Aula' : 'Panel personal'}
         </p>
         <h1 style={{ fontSize: "2rem", color: "var(--color-dark)" }}>
           Hola, {user.name || user.email.split("@")[0]} 👋
