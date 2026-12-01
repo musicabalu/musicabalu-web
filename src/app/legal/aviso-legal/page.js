@@ -47,7 +47,18 @@ export default function AvisoLegal() {
         Musicabalú se reserva el derecho de efectuar sin previo aviso las modificaciones que considere oportunas en su portal, pudiendo cambiar, suprimir o añadir tanto los contenidos y servicios que se presten a través de la misma como la forma en la que éstos aparezcan presentados o localizados en su portal.
       </p>
 
-      <h2 style={{ marginTop: "2rem", marginBottom: "1rem", fontSize: "1.5rem" }}>6. Legislación Aplicable y Jurisdicción</h2>
+      <h2 style={{ marginTop: "2rem", marginBottom: "1rem", fontSize: "1.5rem" }}>6. Condiciones de Compra y Política de Devoluciones (Desistimiento)</h2>
+      <p style={{ marginBottom: "1rem" }}>
+        En cumplimiento del Real Decreto Legislativo 1/2007 (Ley General para la Defensa de los Consumidores y Usuarios), para los productos físicos adquiridos a través de la tienda online de Musicabalú (como la Caja Regalo Musicabalú), el comprador dispone de un plazo de <strong>14 días naturales</strong> desde la recepción del pedido para ejercer su derecho de desistimiento.
+      </p>
+      <p style={{ marginBottom: "1rem" }}>
+        Para que la devolución sea aceptada, el producto deberá encontrarse <strong>completo, sin usar y con su embalaje y precinto original intacto</strong>. Por motivos de higiene y seguridad al tratarse de materiales sensoriales destinados a uso infantil, así como por incorporar una tarjeta con código QR de acceso a contenidos digitales exclusivos, no se admitirán devoluciones de cajas que hayan sido desprecintadas, manipuladas o utilizadas.
+      </p>
+      <p style={{ marginBottom: "1.5rem" }}>
+        Para solicitar una devolución dentro del plazo legal, basta con escribir a <strong>hola@musicabalu.com</strong> indicando el número o email de compra. Los gastos de envío derivados de la devolución correrán a cargo del comprador, salvo en el caso de producto defectuoso, dañado en el transporte o error en el envío por parte de Musicabalú, en cuyo caso Musicabalú asumirá íntegramente los costes de sustitución o reembolso.
+      </p>
+
+      <h2 style={{ marginTop: "2rem", marginBottom: "1rem", fontSize: "1.5rem" }}>7. Legislación Aplicable y Jurisdicción</h2>
       <p style={{ marginBottom: "1.5rem" }}>
         La relación entre Musicabalú y el USUARIO se regirá por la normativa española vigente y cualquier controversia se someterá a los Juzgados y tribunales de la ciudad de Murcia.
       </p>

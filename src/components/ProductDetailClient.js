@@ -608,6 +608,21 @@ export default function ProductDetailClient({ product }) {
             )}
           </div>
 
+          {isPackage && (
+            <div style={{
+              marginBottom: "16px",
+              padding: "14px 16px",
+              backgroundColor: "#f8fafc",
+              borderRadius: "12px",
+              border: "1px solid #e2e8f0",
+              fontSize: "0.82rem",
+              color: "#64748b",
+              lineHeight: "1.55"
+            }}>
+              <strong style={{ color: "#334155" }}>🔄 Política de devoluciones:</strong> Dispones de <strong>14 días naturales</strong> desde la recepción para devolver tu Caja Regalo, siempre que se encuentre completa, sin usar y con su embalaje/precinto original intacto (por motivos de higiene al ser material de uso infantil y por incluir tarjeta de acceso digital). Los gastos de envío de la devolución corren a cargo del comprador, salvo en caso de producto defectuoso o error en el envío. Más información en nuestro <Link href="/legal/aviso-legal" style={{ color: "var(--color-cyan, #00B2E3)", textDecoration: "underline" }}>Aviso Legal</Link>.
+            </div>
+          )}
+
           <div style={{
             padding: "16px",
             backgroundColor: "var(--color-bg-alt)",
