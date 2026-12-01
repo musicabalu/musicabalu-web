@@ -24,7 +24,7 @@ export default async function AudiosAnaliticasPage() {
     where: {
       createdAt: { gte: thirtyDaysAgo },
       action: { in: ['REPRODUCIR_AUDIO', 'Reproducción'] },
-      user: { email: { notIn: ['musicabalu@gmail.com', 'hola@musicabalu.com'] } }
+      user: { email: { notIn: ['musicabalu@gmail.com', 'hola@musicabalu.com', 'jamusanchez@gmail.com'] } }
     },
     select: { details: true }
   });
@@ -34,7 +34,7 @@ export default async function AudiosAnaliticasPage() {
     where: {
       createdAt: { gte: thirtySevenDaysAgo, lt: sevenDaysAgo },
       action: { in: ['REPRODUCIR_AUDIO', 'Reproducción'] },
-      user: { email: { notIn: ['musicabalu@gmail.com', 'hola@musicabalu.com'] } }
+      user: { email: { notIn: ['musicabalu@gmail.com', 'hola@musicabalu.com', 'jamusanchez@gmail.com'] } }
     },
     select: { details: true }
   });

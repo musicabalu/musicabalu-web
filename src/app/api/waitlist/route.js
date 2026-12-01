@@ -7,7 +7,7 @@ const prisma = new PrismaClient();
 
 async function checkAdmin() {
   const session = await getServerSession(authOptions);
-  if (!session || !session.user || session.user.email !== 'musicabalu@gmail.com') {
+  if (!session || !session.user || session.user.role !== 'admin') {
     return false;
   }
   return true;
