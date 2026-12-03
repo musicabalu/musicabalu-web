@@ -38,9 +38,12 @@ export default function FormacionesPlataforma() {
     setCurrentIndex(null);
   }, [activeTab]);
 
+  // Sección "Actividades en Vídeo" oculta de momento (guardada como guión/borrador hasta grabar los vídeos)
+  const SHOW_ACTIVIDADES_TAB = false;
+
   const tabs = [
     { id: 'apuntes', label: 'Apuntes', color: 'var(--color-green)' },
-    { id: 'actividades', label: '🎥 Actividades en Vídeo', color: '#805ad5' },
+    ...(SHOW_ACTIVIDADES_TAB ? [{ id: 'actividades', label: '🎥 Actividades en Vídeo', color: '#805ad5' }] : []),
     { id: 'canciones', label: 'Canciones', color: 'var(--color-pink)' },
     { id: 'recitados', label: 'Recitados', color: 'var(--color-cyan)' },
     { id: 'karaokes', label: 'Karaokes', color: 'var(--color-yellow)' }
@@ -107,7 +110,7 @@ export default function FormacionesPlataforma() {
             ></iframe>
           </div>
         </div>
-      ) : activeTab === 'actividades' ? (
+      ) : SHOW_ACTIVIDADES_TAB && activeTab === 'actividades' ? (
         <div style={{ marginTop: '20px' }}>
           {/* Banner explicativo del dolor real y valor pedagógico */}
           <div style={{

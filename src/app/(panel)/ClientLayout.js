@@ -34,14 +34,18 @@ export default function ClientLayout({ children, user, hasFullAccess, isPresenti
 
   const isEntornoCentro = Boolean(role?.includes('entorno_'));
   const isEducador = role === 'educador' || Boolean(role?.startsWith('educador_'));
+  const showEntornoItem = isEntornoCentro || role === 'admin';
 
-  // Si es presencial, mostramos Comunidad Musicabalú. Si es centro colaborador, Entorno Musicabalú. Si tiene suscripción, Biblioteca Familiar.
+  // Si es presencial o admin, mostramos Comunidad Musicabalú.
   if (isPresential || role === 'admin') {
-    // Nota: El admin ve Comunidad Musicabalú para tener acceso a Mi Clase
     navItems.push({ name: 'Comunidad Musicabalú', path: '/comunidad/mi-clase', icon: '❤️' });
-  } else if (isEntornoCentro) {
+  }
+
+  // Centros colaboradores (EMPI) y admin ven Entorno Musicabalú
+  if (showEntornoItem) {
     navItems.push({ name: 'Entorno Musicabalú', path: '/comunidad/canciones', icon: '🏫' });
-  } else if (hasFullAccess) {
+  } else if (!isPresential && hasFullAccess) {
+    // Suscriptores digitales familiares ven Biblioteca Familiar
     navItems.push({ name: 'Biblioteca Familiar', path: '/comunidad/canciones', icon: '❤️' });
   }
 
@@ -96,8 +100,12 @@ export default function ClientLayout({ children, user, hasFullAccess, isPresenti
 
         <nav className={styles.nav}>
           {navItems.map((item) => {
-            const isBibliotecaItem = ['/comunidad/canciones', '/comunidad/recitados', '/comunidad/pildoras', '/comunidad/mi-clase'].includes(pathname);
-            const isCommunityActive = (item.name === 'Biblioteca Familiar' || item.name === 'Comunidad Musicabalú' || item.name === 'Entorno Musicabalú') && isBibliotecaItem;
+            const isBibliotecaMedia = ['/comunidad/canciones', '/comunidad/recitados', '/comunidad/pildoras'].includes(pathname);
+            const isPresentialRoute = ['/comunidad/mi-clase', '/comunidad/calendario', '/comunidad/recuperaciones'].includes(pathname);
+            const isCommunityActive =
+              (item.name === 'Entorno Musicabalú' && isBibliotecaMedia) ||
+              (item.name === 'Biblioteca Familiar' && isBibliotecaMedia) ||
+              (item.name === 'Comunidad Musicabalú' && (isPresentialRoute || (!showEntornoItem && isBibliotecaMedia)));
             const isAdminActive = item.name === 'Administrador' && pathname.startsWith('/admin');
             const isActive = pathname === item.path || isCommunityActive || isAdminActive;
             

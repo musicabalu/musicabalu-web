@@ -58,6 +58,18 @@ export default async function DashboardPage({ searchParams }) {
               </section>
             </Link>
 
+            {/* 1.5 Entorno Musicabalú en el Aula (Admin) */}
+            <Link href="/comunidad/canciones" style={{ textDecoration: 'none' }}>
+              <section style={{ backgroundColor: "white", padding: "28px", borderRadius: "16px", boxShadow: "var(--shadow-md)", borderLeft: "4px solid var(--color-green)", height: '100%', transition: 'transform 0.2s' }} className="hover-lift">
+                <h2 style={{ fontSize: "1.25rem", margin: 0, display: "flex", alignItems: "center", gap: "10px", color: "var(--color-dark)" }}>
+                  🏫 Entorno Musicabalú
+                </h2>
+                <p style={{ color: "var(--color-text-light)", marginTop: "12px", fontSize: "0.9rem", lineHeight: "1.5" }}>
+                  Acceso de centros colaboradores (educadoras EMPI): canciones, recitados y píldoras.
+                </p>
+              </section>
+            </Link>
+
             {/* 2. Mis Formaciones (Admin) */}
             <Link href="/formaciones/plataforma" style={{ textDecoration: 'none' }}>
               <section style={{ backgroundColor: "white", padding: "28px", borderRadius: "16px", boxShadow: "var(--shadow-md)", borderLeft: "4px solid #d97706", height: '100%', transition: 'transform 0.2s' }} className="hover-lift">
