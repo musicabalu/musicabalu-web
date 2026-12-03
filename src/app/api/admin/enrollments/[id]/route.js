@@ -10,7 +10,9 @@ const prisma = new PrismaClient();
 const stripe = process.env.STRIPE_SECRET_KEY ? new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: '2023-10-16' }) : null;
 
 function getEmailTransporter() {
-  if (process.env.SMTP_USER) {
+  if (process.env.EMAIL_SERVER) {
+    return nodemailer.createTransport(process.env.EMAIL_SERVER);
+  } else if (process.env.SMTP_USER) {
     return nodemailer.createTransport({
       host: process.env.SMTP_HOST || 'ssl0.ovh.net',
       port: parseInt(process.env.SMTP_PORT || '465'),
@@ -20,8 +22,6 @@ function getEmailTransporter() {
         pass: process.env.SMTP_PASS
       }
     });
-  } else if (process.env.EMAIL_SERVER) {
-    return nodemailer.createTransport(process.env.EMAIL_SERVER);
   } else if (process.env.GMAIL_USER) {
     return nodemailer.createTransport({
       service: 'gmail',
@@ -90,6 +90,8 @@ export async function DELETE(req, { params }) {
     }
 
     // 3. Enviar email automático de despedida con el texto de Javi
+    let emailSent = false;
+    let emailErrorMsg = '';
     if (enrollment.email) {
       try {
         const transporter = getEmailTransporter();
@@ -137,13 +139,18 @@ export async function DELETE(req, { params }) {
           await transporter.sendMail({
             from: senderEmail,
             to: enrollment.email,
+            bcc: 'hola@musicabalu.com',
             subject: `Baja de tu plaza en Musicabalú 💛`,
             html: emailHtml
           });
 
-          console.log(`✉️ Email de baja enviado con éxito a ${enrollment.email}`);
+          emailSent = true;
+          console.log(`✉️ Email de baja enviado con éxito a ${enrollment.email} (BCC a hola@musicabalu.com)`);
+        } else {
+          emailErrorMsg = 'Sin transporter SMTP configurado';
         }
       } catch (emailErr) {
+        emailErrorMsg = emailErr?.message || 'Error SMTP';
         console.error('Error enviando email de confirmación de baja:', emailErr);
       }
     }
@@ -151,11 +158,17 @@ export async function DELETE(req, { params }) {
     // 4. Registrar en ActivityLog
     try {
       if (session.user?.id) {
+        const emailLogStatus = enrollment.email
+          ? (emailSent
+              ? `Email enviado a ${enrollment.email} (copia a hola@musicabalu.com)`
+              : `⚠️ Error enviando email a ${enrollment.email}: ${emailErrorMsg}`)
+          : 'Sin email registrado';
+
         await prisma.activityLog.create({
           data: {
             userId: session.user.id,
             action: 'Baja Alumno Presencial',
-            details: `Baja de ${enrollment.childName} (Grupo: ${enrollment.group?.name || enrollment.groupId}) - Email enviado a ${enrollment.email}${stripeDetails}`
+            details: `Baja de ${enrollment.childName} (Grupo: ${enrollment.group?.name || enrollment.groupId}) - ${emailLogStatus}${stripeDetails}`
           }
         });
       }
@@ -172,7 +185,7 @@ export async function DELETE(req, { params }) {
 
     return NextResponse.json({ 
       success: true, 
-      emailSent: Boolean(enrollment.email),
+      emailSent,
       stripeCancelled 
     });
     
