@@ -115,5 +115,18 @@ export const VIDEO_PILLS = [
     isFree: false,
     ideaClave: "En este juego cocinamos unos «huevos fritos musicales» en una sartén con pelotitas blandas (o huevos sonoros y un pandero). La clave pedagógica está en el contraste: utilizamos una canción con dos secciones muy diferenciadas (en el vídeo usamos nuestra canción Cubana). La primera parte es rítmica y marcada, invitando a hacer un movimiento más vertical; la segunda parte se transforma en una melodía ondulante y suave, que nos lleva a un movimiento fluido continuo y circular. Experimentar este contraste en su propio cuerpo ayuda al niño a interiorizar el pulso, el peso y el flujo musical sin necesidad de explicaciones teóricas.",
     aplicacionPractica: "Coge en casa una sartén pequeña y un par de pelotas blandas de tela o espuma (si tienes huevos sonoros o un pequeño pandero, ¡también genial!). Pon la «Canción cubana» de Musicabalú. Si ya te la sabes, cántala! (sin preocuparte de si tu peque la canta o no). En la primera parte, haz saltar los huevos en la sartén al ritmo de la música. Cuando escuches el cambio a la segunda parte más melódica, frena los saltos y haz movimientos circulares lentos y suaves, meciendo la sartén en el aire como si enfriaras la comida. ¡A tu peque le fascinará imitarte y anticipar cuándo llega el cambio de música!"
+  },
+  {
+    id: 10,
+    numero: 10,
+    title: "Caballito",
+    categoria: "practica",
+    categoriaLabel: "Consejos Prácticos en Casa",
+    categoriaIcon: "🐎",
+    youtubeId: "Z-q3P1lBSZ8",
+    youtubeUrl: "https://youtube.com/shorts/Z-q3P1lBSZ8",
+    isFree: false,
+    ideaClave: "En este juego de regazo utilizamos nuestra canción «Caballito» para que el peque sienta la música en todo su cuerpo a través de nuestro movimiento. Al sentarle sobre nuestras piernas y hacer pequeños rebotes con las rodillas siguiendo el micropulso de la canción, le ayudamos a interiorizar el pulso y el ritmo de forma corporal, natural y llena de complicidad afectiva.",
+    aplicacionPractica: "Siéntate en el suelo con tu peque sentado sobre tus piernas. Pon la canción «Caballito» de Musicabalú —o cántala tú directamente— y haz pequeños rebotes suaves con las rodillas acompañando la música. Para hacerlo aún más divertido, al terminar la canción podéis dejaros caer suavemente hacia atrás (con la espalda hacia el suelo) o rematar con unas cosquillas. ¡Seguro que os pide repetir!"
   }
 ];
