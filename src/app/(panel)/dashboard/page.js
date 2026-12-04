@@ -19,6 +19,7 @@ export default async function DashboardPage({ searchParams }) {
   const isSubExpired = user?.subExpiresAt && new Date(user.subExpiresAt) < new Date();
   const hasActiveSub = Boolean(user?.hasActiveSub && !isSubExpired);
   const isB2B = user?.role === 'educador' || Boolean(user?.role?.startsWith('educador_')) || user?.role === 'admin';
+  const isEntornoOnly = Boolean(user?.role?.includes('entorno_')) && !isPresential;
 
   return (
     <div className="animate-fade-in" style={{ paddingBottom: '40px' }}>
@@ -169,7 +170,9 @@ export default async function DashboardPage({ searchParams }) {
                       <span>🎵 Canciones</span>
                     </h2>
                     <p style={{ color: "var(--color-text-light)", marginTop: "12px", fontSize: "0.9rem", lineHeight: "1.5" }}>
-                      Música para cantar y bailar en familia.
+                      {isEntornoOnly
+                        ? "Repertorio musical para cantar y disfrutar en el aula."
+                        : "Música para cantar y bailar en familia."}
                     </p>
                   </section>
                 </Link>

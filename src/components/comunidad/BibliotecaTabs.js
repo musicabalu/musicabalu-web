@@ -7,10 +7,17 @@ export default function BibliotecaTabs({ isPresential, role }) {
   const pathname = usePathname();
   
   const isComunidad = isPresential || role === 'admin';
-  const title = isComunidad ? 'Comunidad Musicabalú' : 'Biblioteca Familiar';
-  const subtitle = isComunidad 
+  const isEntornoCentro = Boolean(role?.includes('entorno_'));
+  const title = isComunidad
+    ? 'Comunidad Musicabalú'
+    : isEntornoCentro
+      ? 'Entorno Musicabalú'
+      : 'Biblioteca Familiar';
+  const subtitle = isComunidad
     ? 'Tu espacio exclusivo con clases presenciales y recursos familiares.'
-    : 'Recursos musicales y pedagógicos para toda la familia.';
+    : isEntornoCentro
+      ? 'Repertorio musical y recursos pedagógicos para el aula.'
+      : 'Recursos musicales y pedagógicos para toda la familia.';
 
   const tabs = [
     { id: 'canciones', label: 'Canciones', path: '/comunidad/canciones', color: 'var(--color-pink)' },
