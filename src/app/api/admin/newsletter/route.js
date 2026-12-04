@@ -114,6 +114,26 @@ async function buildRecipientLists() {
     }
   }
 
+  // 6. Últimos envíos registrados (NewsletterLog)
+  const recentLogsRaw = await prisma.adminNote.findMany({
+    where: { category: "NewsletterLog" },
+    orderBy: { createdAt: "desc" },
+    take: 5,
+  });
+  const recentLogs = recentLogsRaw.map((n) => {
+    let parsed = {};
+    try { parsed = JSON.parse(n.content || "{}"); } catch {}
+    return {
+      id: n.id,
+      subject: n.title,
+      date: n.createdAt,
+      audience: parsed.audience || "comunidad",
+      sentCount: parsed.sentCount ?? 0,
+      totalTargets: parsed.totalTargets ?? 0,
+      failedCount: parsed.failedCount ?? 0,
+    };
+  });
+
   return {
     comunidad: Array.from(comunidadMap.values()),
     talleres: Array.from(talleresMap.values()),
@@ -126,7 +146,33 @@ async function buildRecipientLists() {
       date: n.createdAt,
       content: n.content,
     })),
+    recentLogs,
   };
+}
+
+function createPooledTransport() {
+  const serverStr = process.env.EMAIL_SERVER;
+  if (serverStr && (serverStr.startsWith("smtp://") || serverStr.startsWith("smtps://"))) {
+    try {
+      const parsed = new URL(serverStr);
+      const port = parsed.port ? parseInt(parsed.port, 10) : (parsed.protocol === "smtps:" ? 465 : 587);
+      return createTransport({
+        host: parsed.hostname,
+        port,
+        secure: parsed.protocol === "smtps:" || port === 465,
+        auth: {
+          user: decodeURIComponent(parsed.username),
+          pass: decodeURIComponent(parsed.password),
+        },
+        pool: true,
+        maxConnections: 2,
+        maxMessages: 25,
+      });
+    } catch {
+      return createTransport(serverStr);
+    }
+  }
+  return createTransport(serverStr);
 }
 
 export async function GET() {
@@ -145,13 +191,34 @@ export async function GET() {
 }
 
 export async function POST(request) {
+  let transport = null;
   try {
     const session = await getServerSession(authOptions);
     if (!session || session.user.role !== "admin") {
       return NextResponse.json({ error: "No autorizado" }, { status: 401 });
     }
 
-    const { subject, bodyText, audience, testEmail } = await request.json();
+    const body = await request.json();
+    const { action, subject, bodyText, audience, testEmail, batchRecipients } = body;
+
+    // Guardar resumen final del envío por lotes en base de datos
+    if (action === "log_summary") {
+      await prisma.adminNote.create({
+        data: {
+          category: "NewsletterLog",
+          title: (subject || "Boletín Musicabalú").slice(0, 200),
+          content: JSON.stringify({
+            audience: audience || "comunidad",
+            totalTargets: body.totalTargets || 0,
+            sentCount: body.sentCount || 0,
+            failedCount: (body.failedEmails || []).length,
+            sentEmails: body.sentEmails || [],
+            failedEmails: body.failedEmails || [],
+          }),
+        },
+      });
+      return NextResponse.json({ success: true });
+    }
 
     if (!subject || !bodyText) {
       return NextResponse.json(
@@ -160,7 +227,7 @@ export async function POST(request) {
       );
     }
 
-    const transport = createTransport(process.env.EMAIL_SERVER);
+    transport = createPooledTransport();
 
     // Convertir saltos de línea en párrafos HTML limpios si el texto no viene ya con etiquetas <p>
     const formattedHtmlBody = bodyText.includes("<p>")
@@ -197,55 +264,62 @@ export async function POST(request) {
       return NextResponse.json({ success: true, sentCount: 1, mode: "test" });
     }
 
-    const lists = await buildRecipientLists();
-    let recipients = lists.comunidad;
-    if (audience === "presencial") recipients = lists.presencial;
-    else if (audience === "talleres") recipients = lists.talleres;
-    else if (audience === "todos") recipients = lists.todos;
-
     // Si es un aviso operativo exclusivo de clases presenciales, no lleva enlace de baja de boletines, solo LOPD
     const includeUnsubscribeLink = audience !== "presencial";
 
-    let sentCount = 0;
-    const errors = [];
+    let recipients = [];
+    if (Array.isArray(batchRecipients) && batchRecipients.length > 0) {
+      // Modo lote controlado desde cliente (evita 100% los timeouts de Vercel)
+      const unsubNotes = await prisma.adminNote.findMany({ where: { category: "EmailBaja" } });
+      const unsubSet = new Set(unsubNotes.map((n) => (n.title || "").trim().toLowerCase()));
+      recipients = batchRecipients.filter((r) => {
+        const em = (r?.email || "").trim().toLowerCase();
+        return em && (audience === "presencial" || !unsubSet.has(em));
+      });
+    } else {
+      const lists = await buildRecipientLists();
+      recipients = lists.comunidad;
+      if (audience === "presencial") recipients = lists.presencial;
+      else if (audience === "talleres") recipients = lists.talleres;
+      else if (audience === "todos") recipients = lists.todos;
+    }
 
-    // Enviar en lotes concurrentes de 5 para máxima velocidad y evitar timeouts
-    const BATCH_SIZE = 5;
-    for (let i = 0; i < recipients.length; i += BATCH_SIZE) {
-      const batch = recipients.slice(i, i + BATCH_SIZE);
-      await Promise.allSettled(
-        batch.map(async (recipient) => {
-          try {
-            const personalizedBody = formattedHtmlBody.replace(
-              /\[Nombre\]/gi,
-              recipient.name || "familia"
-            );
-            const html = `
-              <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-                ${personalizedBody}
-                ${getNewsletterFooterHtml(recipient.email, includeUnsubscribeLink)}
-              </div>
-            `;
-            await transport.sendMail({
-              from: process.env.EMAIL_FROM,
-              to: recipient.email,
-              subject,
-              html,
-            });
-            sentCount++;
-          } catch (err) {
-            console.error(`Error enviando a ${recipient.email}:`, err);
-            errors.push(recipient.email);
-          }
-        })
-      );
+    const sentEmails = [];
+    const failedEmails = [];
+
+    // Enviar secuencialmente con conexión SMTP reutilizada (pool) dentro del lote pequeño (máx. 2-3s por lote de 5)
+    for (const recipient of recipients) {
+      try {
+        const personalizedBody = formattedHtmlBody.replace(
+          /\[Nombre\]/gi,
+          recipient.name || "familia"
+        );
+        const html = `
+          <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+            ${personalizedBody}
+            ${getNewsletterFooterHtml(recipient.email, includeUnsubscribeLink)}
+          </div>
+        `;
+        await transport.sendMail({
+          from: process.env.EMAIL_FROM,
+          to: recipient.email,
+          subject,
+          html,
+        });
+        sentEmails.push(recipient.email);
+      } catch (err) {
+        console.error(`Error enviando a ${recipient.email}:`, err);
+        failedEmails.push(recipient.email);
+      }
     }
 
     return NextResponse.json({
       success: true,
-      sentCount,
+      sentCount: sentEmails.length,
       totalTargets: recipients.length,
-      errors,
+      sentEmails,
+      failedEmails,
+      errors: failedEmails,
     });
   } catch (error) {
     console.error("Error enviando boletín:", error);
@@ -253,5 +327,9 @@ export async function POST(request) {
       { error: "Error al enviar los correos" },
       { status: 500 }
     );
+  } finally {
+    if (transport && typeof transport.close === "function") {
+      try { transport.close(); } catch {}
+    }
   }
 }
