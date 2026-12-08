@@ -105,6 +105,7 @@ export async function POST(req) {
       rol: user.role,
       aula: String(body.aula || '').trim().slice(0, 80),
       momentos: Array.isArray(body.momentos) ? body.momentos.map((m) => String(m).slice(0, 80)) : [],
+      otrosMomentos: String(body.otrosMomentos || '').trim().slice(0, 400),
       momentoPrioritario: String(body.momentoPrioritario || '').trim().slice(0, 400),
       cancionesFavoritas: Array.isArray(body.cancionesFavoritas)
         ? body.cancionesFavoritas.map((c) => String(c).slice(0, 120))
@@ -114,6 +115,7 @@ export async function POST(req) {
       formatosUtiles: Array.isArray(body.formatosUtiles)
         ? body.formatosUtiles.map((f) => String(f).slice(0, 120))
         : [],
+      otrosFormatos: String(body.otrosFormatos || '').trim().slice(0, 400),
       comentarios: String(body.comentarios || '').trim().slice(0, 1200),
     };
 

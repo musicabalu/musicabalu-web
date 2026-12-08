@@ -65,10 +65,13 @@ export default function EmpiFeedbackPanel({ initialResponses, totalEducadoras })
       ...responses.flatMap((r) => [
         `\n• ${r.nombre || r.email} (${r.aula || 'Sin aula'})`,
         r.momentos?.length ? `  Momentos: ${r.momentos.join(', ')}` : null,
+        r.otrosMomentos ? `  Otros momentos: ${r.otrosMomentos}` : null,
         r.momentoPrioritario ? `  Prioridad ahora: ${r.momentoPrioritario}` : null,
         r.cancionesFavoritas?.length ? `  Pistas marcadas: ${r.cancionesFavoritas.join(', ')}` : null,
         r.cancionesExperiencia ? `  Experiencia con pistas: ${r.cancionesExperiencia}` : null,
         r.queFalta ? `  Qué echa en falta: ${r.queFalta}` : null,
+        r.formatosUtiles?.length ? `  Formatos: ${r.formatosUtiles.join(', ')}` : null,
+        r.otrosFormatos ? `  Otros formatos: ${r.otrosFormatos}` : null,
         r.comentarios ? `  Comentarios: ${r.comentarios}` : null,
       ].filter(Boolean)),
     ];
@@ -303,6 +306,12 @@ export default function EmpiFeedbackPanel({ initialResponses, totalEducadoras })
                   {r.momentos?.length > 0 && (
                     <div>
                       <strong>Momentos:</strong> {r.momentos.join(' · ')}
+                      {r.otrosMomentos ? ` (${r.otrosMomentos})` : ''}
+                    </div>
+                  )}
+                  {!r.momentos?.length && r.otrosMomentos && (
+                    <div>
+                      <strong>Otros momentos:</strong> {r.otrosMomentos}
                     </div>
                   )}
                   {r.momentoPrioritario && (
@@ -328,6 +337,12 @@ export default function EmpiFeedbackPanel({ initialResponses, totalEducadoras })
                   {r.formatosUtiles?.length > 0 && (
                     <div>
                       <strong>📦 Formato preferido:</strong> {r.formatosUtiles.join(' · ')}
+                      {r.otrosFormatos ? ` (${r.otrosFormatos})` : ''}
+                    </div>
+                  )}
+                  {!r.formatosUtiles?.length && r.otrosFormatos && (
+                    <div>
+                      <strong>📦 Otro formato:</strong> {r.otrosFormatos}
                     </div>
                   )}
                   {r.comentarios && (

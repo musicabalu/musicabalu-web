@@ -15,12 +15,12 @@ const MOMENTOS = [
   '⭕ Asamblea de la mañana',
   '🧣 Psicomotricidad y juego activo',
   '🧺 Recogida de juguetes',
-  '🚂 Desplazamientos / fila / patio',
   '🧼 Higiene y lavado de manos',
   '🍽️ Antes o después de comer',
   '🌿 Vuelta a la calma / relajación',
   '🌙 Siesta / descanso',
   '👋 Despedida con las familias',
+  '➕ Otros',
 ];
 
 const SUGERENCIAS_PRIORIDAD = [
@@ -31,10 +31,10 @@ const SUGERENCIAS_PRIORIDAD = [
 ];
 
 const FORMATOS = [
-  '📄 Chuletario de 1 página para pegar en el aula',
+  '📄 Chuletario de 1 página (A4) para pegar en el aula',
   '📱 Organizada por momentos del día aquí en la web',
   '🎬 Vídeos muy cortos (1–2 min) viendo cómo se hace cada juego',
-  '🎹 Pistas solo de piano (karaoke) para aprenderla y cantarla yo',
+  '➕ Otros',
 ];
 
 function toggleItem(list, item) {
@@ -51,11 +51,13 @@ export default function GuiaAulaColaborativaClient({
   const [nombre, setNombre] = useState(initialResponse?.nombre || defaultName || '');
   const [aula, setAula] = useState(initialResponse?.aula || '');
   const [momentos, setMomentos] = useState(initialResponse?.momentos || []);
+  const [otrosMomentos, setOtrosMomentos] = useState(initialResponse?.otrosMomentos || '');
   const [momentoPrioritario, setMomentoPrioritario] = useState(initialResponse?.momentoPrioritario || '');
   const [cancionesFavoritas, setCancionesFavoritas] = useState(initialResponse?.cancionesFavoritas || []);
   const [cancionesExperiencia, setCancionesExperiencia] = useState(initialResponse?.cancionesExperiencia || '');
   const [queFalta, setQueFalta] = useState(initialResponse?.queFalta || '');
   const [formatosUtiles, setFormatosUtiles] = useState(initialResponse?.formatosUtiles || []);
+  const [otrosFormatos, setOtrosFormatos] = useState(initialResponse?.otrosFormatos || '');
   const [comentarios, setComentarios] = useState(initialResponse?.comentarios || '');
   const [showCatalogo, setShowCatalogo] = useState((initialResponse?.cancionesFavoritas || []).length > 0);
 
@@ -75,11 +77,13 @@ export default function GuiaAulaColaborativaClient({
           nombre,
           aula,
           momentos,
+          otrosMomentos,
           momentoPrioritario,
           cancionesFavoritas,
           cancionesExperiencia,
           queFalta,
           formatosUtiles,
+          otrosFormatos,
           comentarios,
         }),
       });
@@ -267,6 +271,25 @@ export default function GuiaAulaColaborativaClient({
               );
             })}
           </div>
+          {momentos.includes('➕ Otros') && (
+            <div style={{ marginTop: '12px' }}>
+              <input
+                type="text"
+                value={otrosMomentos}
+                onChange={(e) => setOtrosMomentos(e.target.value)}
+                placeholder="¿Qué otros momentos del día? (ej. cambio de pañal, patio, talleres, cumpleaños...)"
+                style={{
+                  width: '100%',
+                  padding: '10px 14px',
+                  borderRadius: '10px',
+                  border: '1.5px solid #f9a8d4',
+                  fontSize: '0.92rem',
+                  fontFamily: 'inherit',
+                  boxSizing: 'border-box',
+                }}
+              />
+            </div>
+          )}
         </section>
 
         {/* Pregunta 2: Momento más prioritario */}
@@ -321,10 +344,10 @@ export default function GuiaAulaColaborativaClient({
         {/* Pregunta 3: Canciones y recitados probados / favoritos */}
         <section style={{ backgroundColor: 'white', border: '1.5px solid #e2e8f0', borderRadius: '18px', padding: '22px' }}>
           <h3 style={{ margin: '0 0 6px 0', fontSize: '1.08rem', color: '#0f172a', fontWeight: '800' }}>
-            3. ¿Qué canciones o recitados de Musicabalú habéis probado ya (o os llaman la atención)?
+            3. ¿Qué canciones o recitados de Musicabalú habéis probado ya o creéis que tienen una aplicación práctica más sencilla o útil?
           </h3>
           <p style={{ margin: '0 0 12px 0', fontSize: '0.86rem', color: '#64748b' }}>
-            Opcional: despliega la lista si quieres marcar rápidamente las pistas que ya usáis o que más os han gustado ({cancionesFavoritas.length} marcadas).
+            Opcional: despliega la lista para marcar con un toque las pistas que ya usáis o veis más prácticas ({cancionesFavoritas.length} marcadas).
           </p>
 
           <button
@@ -428,16 +451,16 @@ export default function GuiaAulaColaborativaClient({
         {/* Pregunta 4: Qué echáis en falta */}
         <section style={{ backgroundColor: 'white', border: '1.5px solid #e2e8f0', borderRadius: '18px', padding: '22px' }}>
           <h3 style={{ margin: '0 0 6px 0', fontSize: '1.08rem', color: '#0f172a', fontWeight: '800' }}>
-            4. ¿Qué tipo de música, canción o recitado echáis en falta en la plataforma?
+            4. ¿Qué tipo de canciones, recitados o cualquier otro contenido musical/explicativo echáis en falta en la plataforma?
           </h3>
           <p style={{ margin: '0 0 10px 0', fontSize: '0.86rem', color: '#64748b' }}>
-            Si hay algún momento del día o temática para la que os vendría bien una pista específica, dínoslo aquí:
+            Si hay algún momento del día, temática o explicación práctica que os vendría bien tener, dínoslo aquí:
           </p>
           <textarea
             rows={3}
             value={queFalta}
             onChange={(e) => setQueFalta(e.target.value)}
-            placeholder="Ej. Una canción cortita para lavarse las manos, alguna nana más para la siesta, algo para el cambio de pañal o para celebrar cumpleaños..."
+            placeholder="Ej. Una canción cortita para lavarse las manos, alguna nana más para la siesta, ideas prácticas para el cambio de pañal o vídeos explicando cómo hacer algún juego..."
             style={{
               width: '100%',
               padding: '10px 14px',
@@ -485,6 +508,25 @@ export default function GuiaAulaColaborativaClient({
               );
             })}
           </div>
+          {formatosUtiles.includes('➕ Otros') && (
+            <div style={{ marginTop: '12px' }}>
+              <input
+                type="text"
+                value={otrosFormatos}
+                onChange={(e) => setOtrosFormatos(e.target.value)}
+                placeholder="Cuéntanos qué otro formato os resultaría más práctico en clase..."
+                style={{
+                  width: '100%',
+                  padding: '10px 14px',
+                  borderRadius: '10px',
+                  border: '1.5px solid #bef264',
+                  fontSize: '0.92rem',
+                  fontFamily: 'inherit',
+                  boxSizing: 'border-box',
+                }}
+              />
+            </div>
+          )}
         </section>
 
         {/* Pregunta 6: Comentario libre */}
