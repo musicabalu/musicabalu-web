@@ -52,13 +52,73 @@ export default function FormacionesHubAdminPage() {
         </p>
       </header>
 
-      {/* LAS 3 SECCIONES PRINCIPALES */}
+      {/* LAS 4 SECCIONES PRINCIPALES */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
         gap: '24px',
         marginBottom: '40px'
       }}>
+
+        {/* 0. BORRADOR FORMACIÓN 8H + VÍDEOS + LICENCIAS */}
+        <div style={{
+          backgroundColor: 'white',
+          border: '2px solid #F4436C',
+          borderRadius: '18px',
+          padding: '24px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          boxShadow: '0 8px 24px rgba(244, 67, 108, 0.14)',
+          transition: 'transform 0.2s'
+        }}>
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+              <span style={{
+                backgroundColor: '#fdf2f8',
+                color: '#be123c',
+                fontSize: '0.78rem',
+                fontWeight: '800',
+                padding: '4px 12px',
+                borderRadius: '999px',
+                border: '1px solid #fbcfe8'
+              }}>
+                BORRADOR DE TRABAJO · FEB 2027
+              </span>
+              <span style={{ fontSize: '1.6rem' }}>📝</span>
+            </div>
+            <h2 style={{ fontSize: '1.4rem', color: '#0f172a', margin: '0 0 10px 0', fontWeight: '800' }}>
+              Guion 8h, Licencias y Vídeos
+            </h2>
+            <p style={{ fontSize: '0.92rem', color: '#64748b', lineHeight: '1.5', margin: '0 0 16px 0' }}>
+              Hoja de ruta operativa para las formaciones en EMPI (Caso B) y Pequeñas Sonrisas (Caso A · FUNDAE): encaje de licencias, análisis CrecienDoMiSol, guion presencial de 8 horas y 10 vídeos recordatorio.
+            </p>
+            <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.85rem', color: '#334155', lineHeight: '1.6' }}>
+              <li>Estrategia sin canibalización: Formación vs. Licencia de Centro.</li>
+              <li>Análisis competitivo de CrecienDoMiSol y ventajas Musicabalú.</li>
+              <li>Guion 8h (4×2h) anclado a tus 42 diapositivas y repertorio real.</li>
+              <li>Guion completo de los 10 vídeos cortos de apoyo (2–3 min).</li>
+            </ul>
+          </div>
+          <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid #f1f5f9' }}>
+            <Link
+              href="/admin/formaciones/borrador-8h"
+              style={{
+                display: 'block',
+                textAlign: 'center',
+                backgroundColor: 'var(--color-pink, #F4436C)',
+                color: 'white',
+                padding: '12px 18px',
+                borderRadius: '12px',
+                fontWeight: '800',
+                fontSize: '0.92rem',
+                textDecoration: 'none'
+              }}
+            >
+              Abrir Borrador de Formación 8h →
+            </Link>
+          </div>
+        </div>
 
         {/* 1. ATERRIZAJE EN EMPI */}
         <div style={{
@@ -261,12 +321,12 @@ export default function FormacionesHubAdminPage() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
           <div style={{ backgroundColor: 'white', padding: '16px 18px', borderRadius: '12px', border: '1.5px solid #cbd5e1' }}>
             <strong style={{ color: '#805ad5', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
-              <span>🎓</span> 1. Formación Educadores
+              <span>🎓</span> 1. Formación Educadores (Kit Cerrado)
             </strong>
             <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.82rem', color: '#64748b', lineHeight: '1.6' }}>
-              <li><strong>Dossier / Apuntes teóricos</strong> completos en Google Slides.</li>
-              <li><strong>Kit de Audios:</strong> Canciones, recitados y karaokes usados en el curso.</li>
-              <li><strong>⭐ Videoteca de Actividades:</strong> Cápsulas en vídeo paso a paso para no olvidar cómo dinamizar cada juego en el aula.</li>
+              <li><strong>Dossier / Apuntes teóricos</strong> de la edición cursada (descargables).</li>
+              <li><strong>Kit cerrado de Audios:</strong> Selección de canciones, recitados y karaokes trabajados en clase (no crece).</li>
+              <li><strong>⭐ 10 Vídeos recordatorio:</strong> Cápsulas breves (2–3 min) para no olvidar las dinámicas del curso.</li>
             </ul>
           </div>
           <div style={{ backgroundColor: 'white', padding: '16px 18px', borderRadius: '12px', border: '1.5px solid #cbd5e1' }}>
@@ -281,12 +341,12 @@ export default function FormacionesHubAdminPage() {
           </div>
           <div style={{ backgroundColor: 'white', padding: '16px 18px', borderRadius: '12px', border: '1.5px solid #cbd5e1' }}>
             <strong style={{ color: 'var(--color-cyan, #00B2E3)', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
-              <span>🏫</span> 3. Licencia de Centro
+              <span>🏫</span> 3. Licencia de Centro (Entorno Vivo · Anual)
             </strong>
             <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.82rem', color: '#64748b', lineHeight: '1.6' }}>
-              <li><strong>Todo el repertorio musical</strong> de aula (audios + karaokes).</li>
-              <li><strong>Guía de Centro / Programación:</strong> Secuencia didáctica anual.</li>
-              <li><strong>Palanca de formación:</strong> Para acceder a la metodología viva y vídeos de actividades, se contrata la formación de claustro.</li>
+              <li><strong>Catálogo completo y en expansión:</strong> 60+ canciones, recitados y novedades todo el curso.</li>
+              <li><strong>Altas/bajas de educadoras incluidas:</strong> Cubre bajas, sustituciones y nuevas incorporaciones.</li>
+              <li><strong>Guía de Aula + Sello + Familias:</strong> Cartel QR, tarifa especial familias y 1 sesión online anual de reciclaje.</li>
             </ul>
           </div>
         </div>
