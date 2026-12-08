@@ -1,5 +1,10 @@
 import Link from 'next/link';
 import React from 'react';
+import { PrismaClient } from '@prisma/client';
+import EmpiFeedbackPanel from './EmpiFeedbackPanel';
+
+const prisma = new PrismaClient();
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'Guía Pedagógica de Rutinas de Aula - Musicabalú Admin',
@@ -252,7 +257,40 @@ function BadgeTipo({ tipo }) {
   );
 }
 
-export default function GuiaAulaAdminPage() {
+export default async function GuiaAulaAdminPage() {
+  let initialResponses = [];
+  let totalEducadoras = 0;
+
+  try {
+    const [notes, countEducadoras] = await Promise.all([
+      prisma.adminNote.findMany({
+        where: { category: 'GuiaEmpiFeedback' },
+        orderBy: { updatedAt: 'desc' },
+      }),
+      prisma.user.count({
+        where: { role: { contains: 'entorno_' } },
+      }),
+    ]);
+
+    totalEducadoras = countEducadoras;
+    initialResponses = notes.map((n) => {
+      let parsed = {};
+      try {
+        parsed = JSON.parse(n.content);
+      } catch {
+        parsed = {};
+      }
+      return {
+        id: n.id,
+        email: n.title,
+        updatedAt: n.updatedAt.toISOString(),
+        ...parsed,
+      };
+    });
+  } catch (err) {
+    console.error('Error cargando feedback guía EMPI:', err);
+  }
+
   return (
     <div style={{ maxWidth: '1050px', margin: '0 auto', paddingBottom: '4rem' }}>
       <Link
@@ -269,6 +307,12 @@ export default function GuiaAulaAdminPage() {
       >
         <span style={{ marginRight: '8px' }}>←</span> Volver al Panel de Control
       </Link>
+
+      {/* Panel en vivo de aportaciones de educadoras EMPI */}
+      <EmpiFeedbackPanel
+        initialResponses={initialResponses}
+        totalEducadoras={totalEducadoras}
+      />
 
       {/* Aviso de borrador temporal */}
       <div style={{

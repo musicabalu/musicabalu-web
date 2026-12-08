@@ -100,7 +100,7 @@ export default function ClientLayout({ children, user, hasFullAccess, isPresenti
 
         <nav className={styles.nav}>
           {navItems.map((item) => {
-            const isBibliotecaMedia = ['/comunidad/canciones', '/comunidad/recitados', '/comunidad/pildoras'].includes(pathname);
+            const isBibliotecaMedia = ['/comunidad/canciones', '/comunidad/recitados', '/comunidad/pildoras', '/comunidad/guia-aula'].includes(pathname);
             const isPresentialRoute = ['/comunidad/mi-clase', '/comunidad/calendario', '/comunidad/recuperaciones'].includes(pathname);
             const isCommunityActive =
               (item.name === 'Entorno Musicabalú' && isBibliotecaMedia) ||

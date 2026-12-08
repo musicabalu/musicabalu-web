@@ -25,6 +25,10 @@ export default function BibliotecaTabs({ isPresential, role }) {
     { id: 'pildoras', label: 'Píldoras', path: '/comunidad/pildoras', color: 'var(--color-yellow)' }
   ];
 
+  if (isEntornoCentro || role === 'admin') {
+    tabs.push({ id: 'guia-aula', label: '📝 Guía de Aula', path: '/comunidad/guia-aula', color: '#84cc16' });
+  }
+
   if (isComunidad) {
     tabs.unshift({ id: 'mi-clase', label: 'Mi Clase', path: '/comunidad/mi-clase', color: 'var(--color-green, #AADB1E)' });
     tabs.splice(1, 0, { id: 'calendario', label: 'Calendario', path: '/comunidad/calendario', color: 'var(--color-yellow)' });
@@ -50,7 +54,7 @@ export default function BibliotecaTabs({ isPresential, role }) {
                 borderRadius: '30px',
                 textDecoration: 'none',
                 backgroundColor: isActive ? tab.color : 'var(--color-bg-alt)',
-                color: isActive ? ((tab.id === 'pildoras' || tab.id === 'mi-clase') ? 'var(--color-dark)' : 'white') : 'var(--color-text)',
+                color: isActive ? ((tab.id === 'pildoras' || tab.id === 'mi-clase' || tab.id === 'guia-aula') ? 'var(--color-dark)' : 'white') : 'var(--color-text)',
                 fontFamily: 'var(--font-heading)',
                 fontWeight: '600',
                 transition: 'var(--transition-fast)',

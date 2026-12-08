@@ -200,6 +200,20 @@ export default async function DashboardPage({ searchParams }) {
                     </p>
                   </section>
                 </Link>
+
+                {/* 4.5 Guía de Aula colaborativa (Solo centros Entorno Musicabalú) */}
+                {user?.role?.includes('entorno_') && (
+                  <Link href="/comunidad/guia-aula" style={{ textDecoration: 'none' }}>
+                    <section style={{ backgroundColor: "#f7fee7", padding: "28px", borderRadius: "16px", boxShadow: "var(--shadow-md)", border: "2px solid #aadb1e", borderLeft: "6px solid #84cc16", height: '100%', transition: 'transform 0.2s' }} className="hover-lift">
+                      <h2 style={{ fontSize: "1.22rem", margin: 0, display: "flex", alignItems: "center", justifyContent: 'space-between', color: "var(--color-dark)" }}>
+                        <span>📝 Guía de Aula (2 min)</span>
+                      </h2>
+                      <p style={{ color: "#3f6212", marginTop: "12px", fontSize: "0.9rem", lineHeight: "1.5", fontWeight: "500" }}>
+                        Cuéntanos en qué momentos del día usas música para crear juntas vuestra guía de aula.
+                      </p>
+                    </section>
+                  </Link>
+                )}
               </>
 
             {/* 5. Formaciones (B2B) */}
