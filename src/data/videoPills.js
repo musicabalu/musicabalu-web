@@ -128,5 +128,18 @@ export const VIDEO_PILLS = [
     isFree: false,
     ideaClave: "En este juego de regazo utilizamos nuestra canción «Caballito» para que el peque sienta la música en todo su cuerpo a través de nuestro movimiento. Al sentarle sobre nuestras piernas y hacer pequeños rebotes con las rodillas siguiendo el micropulso de la canción, le ayudamos a interiorizar el pulso y el ritmo de forma corporal, natural y llena de complicidad afectiva.",
     aplicacionPractica: "Siéntate en el suelo con tu peque sentado sobre tus piernas. Pon la canción «Caballito» de Musicabalú —o cántala tú directamente— y haz pequeños rebotes suaves con las rodillas acompañando la música. Para hacerlo aún más divertido, al terminar la canción podéis dejaros caer suavemente hacia atrás (con la espalda hacia el suelo) o rematar con unas cosquillas. ¡Seguro que os pide repetir!"
+  },
+  {
+    id: 11,
+    numero: 11,
+    title: "Limpio, muevo, bailo",
+    categoria: "practica",
+    categoriaLabel: "Consejos Prácticos en Casa",
+    categoriaIcon: "👶",
+    youtubeId: "nqQ7ApzUfXg",
+    youtubeUrl: "https://youtube.com/shorts/nqQ7ApzUfXg",
+    isFree: false,
+    ideaClave: "En esta propuesta de juego para bebés utilizamos nuestro recitado en métrica triple «Limpio, muevo, bailo». Al ser un recitado sin melodía —solo voz expresiva y ritmo—, el cerebro del bebé se enfoca por completo en sentir el pulso, el balanceo ternario y el movimiento corporal sin saturarse, integrando la música a través del juego, el contacto y tu mirada.",
+    aplicacionPractica: "Con tu bebé tumbado frente a ti (en la alfombra, en el cambiador o en brazos), pon el recitado «Limpio, muevo, bailo» de Musicabalú o recítalo directamente con tu voz expresiva mirándole a los ojos. Acompaña el pulso con movimientos suaves y fluidos de sus manos, pies o con caricias y balanceos. Deja siempre unos segundos de silencio al terminar para disfrutar de sus sonrisas, miradas o balbuceos."
   }
 ];
