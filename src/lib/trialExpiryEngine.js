@@ -32,7 +32,7 @@ export function buildTrialExpiryEmail({ firstName, expiresAt, isAnnualGift }) {
       <div style="background-color: #ffffff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 26px;">
         <p style="font-size: 1.05rem; margin-top: 0;">¡Hola <strong>${firstName}</strong>!</p>
 
-        <p>Te escribo solo para avisarte con cariño de que tu acceso de regalo a la <strong>Biblioteca Familiar Musicabalú</strong> (${periodDesc}) finaliza el próximo <strong>${formattedDate}</strong>.</p>
+        <p>Te escribo solo para avisarte con cariño de que tu acceso de regalo a la <strong>Comunidad Musicabalú</strong> (${periodDesc}) finaliza el próximo <strong>${formattedDate}</strong>.</p>
 
         <p>Ojalá hayáis disfrutado en casa de las canciones, los <strong>recitados</strong> y las píldoras prácticas. Si te apetece seguir teniendo Musicabalú en el salón —cada viernes seguimos añadiendo nuevo contenido musical y propuestas de juego—, puedes continuar fácilmente eligiendo el plan que mejor te venga:</p>
 
@@ -43,7 +43,7 @@ export function buildTrialExpiryEmail({ firstName, expiresAt, isAnnualGift }) {
 
         <div style="text-align: center; margin: 26px 0;">
           <a href="https://musicabalu.com/tienda" style="background-color: #F4436C; color: white; padding: 13px 28px; text-decoration: none; border-radius: 999px; font-weight: bold; display: inline-block; font-size: 1rem;">
-            Seguir en la Biblioteca Familiar →
+            Seguir en la Comunidad Musicabalú →
           </a>
         </div>
 

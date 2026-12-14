@@ -5,8 +5,8 @@ import { processTrialExpiryEmails } from "@/lib/trialExpiryEngine";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-// Cambiar a true en cuanto Javi dé el visto bueno al texto del aviso de fin de prueba
-const TRIAL_EXPIRY_AUTO_SEND = false;
+// Activo: envía automáticamente por Brevo el aviso de fin de acceso gratuito (≤3 días)
+const TRIAL_EXPIRY_AUTO_SEND = true;
 
 export async function GET(request) {
   try {
