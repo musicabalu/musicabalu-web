@@ -22,7 +22,10 @@ export default async function AdminDashboard() {
   });
 
   const orders = await prisma.order.findMany({
-    where: { status: 'completed' }
+    where: {
+      status: 'completed',
+      productType: { not: 'workshop' },
+    }
   });
 
   const enrollments = await prisma.enrollment.findMany({
@@ -32,10 +35,23 @@ export default async function AdminDashboard() {
     }
   });
 
-  const activeSubscribers = await prisma.user.count({
+  const now = new Date();
+  const excludedEmails = ['musicabalu@gmail.com', 'hola@musicabalu.com', 'jamusanchez@gmail.com'];
+  const activePaidSubscribers = await prisma.user.count({
     where: {
       hasActiveSub: true,
-      email: { notIn: ['musicabalu@gmail.com', 'hola@musicabalu.com', 'jamusanchez@gmail.com'] }
+      email: { notIn: excludedEmails },
+      orders: { some: { productType: 'subscription', status: 'completed' } },
+      OR: [{ subExpiresAt: null }, { subExpiresAt: { gte: now } }],
+    }
+  });
+
+  const activeTrialSubscribers = await prisma.user.count({
+    where: {
+      hasActiveSub: true,
+      email: { notIn: excludedEmails },
+      orders: { none: { productType: 'subscription', status: 'completed' } },
+      OR: [{ subExpiresAt: null }, { subExpiresAt: { gte: now } }],
     }
   });
 
@@ -63,7 +79,7 @@ export default async function AdminDashboard() {
           <div className={styles.statCard} style={{ cursor: 'pointer', transition: 'transform 0.2s', ':hover': { transform: 'translateY(-2px)' } }}>
             <h3 className={styles.statTitle}>Alumnos Activos</h3>
             <p className={styles.statValue}>{totalEnrolled}</p>
-            <p className={styles.statDetail}>Plazas libres globales: {availableSpots} (Click para ver listado)</p>
+            <p className={styles.statDetail}>Plazas libres: {availableSpots} · Buscador y bajas</p>
           </div>
         </Link>
 
@@ -87,15 +103,15 @@ export default async function AdminDashboard() {
           <div className={styles.statCard} style={{ cursor: 'pointer', transition: 'transform 0.2s', ':hover': { transform: 'translateY(-2px)' } }}>
             <h3 className={styles.statTitle}>Ventas Tienda</h3>
             <p className={styles.statValue}>{totalStoreRevenue.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}</p>
-            <p className={styles.statDetail}>{orders.length} pedidos completados (Click para ver detalles)</p>
+            <p className={styles.statDetail}>{orders.length} pedidos de tienda (sin talleres)</p>
           </div>
         </Link>
 
         <Link href="/admin/suscriptores" style={{ textDecoration: 'none', color: 'inherit' }}>
           <div className={styles.statCard} style={{ cursor: 'pointer', transition: 'transform 0.2s', ':hover': { transform: 'translateY(-2px)' }, borderTop: '4px solid #805AD5' }}>
             <h3 className={styles.statTitle}>⭐ Suscriptores</h3>
-            <p className={styles.statValue} style={{ color: '#805AD5' }}>{activeSubscribers}</p>
-            <p className={styles.statDetail}>Suscripciones Comunidad (Click para ver listado)</p>
+            <p className={styles.statValue} style={{ color: '#805AD5' }}>{activePaidSubscribers}</p>
+            <p className={styles.statDetail}>De pago activos (+ {activeTrialSubscribers} pruebas talleres)</p>
           </div>
         </Link>
         
@@ -178,13 +194,6 @@ export default async function AdminDashboard() {
             href: "/admin/guiones",
             icon: "🎬",
             desc: "Gestor de grabaciones de vídeo y guiones",
-            border: null,
-          },
-          {
-            title: "Inscripciones y Alumnos",
-            href: "/admin/inscripciones",
-            icon: "👥",
-            desc: "Listado general de alumnos y grupos",
             border: null,
           },
           {

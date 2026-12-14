@@ -4,8 +4,10 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import styles from './inscripciones.module.css';
 
-export default function InscripcionesClient({ initialGroups, initialSearch = '' }) {
+export default function InscripcionesClient({ initialGroups, initialCancelled = [], initialSearch = '' }) {
   const router = useRouter();
+  const [activeTab, setActiveTab] = useState('activos'); // 'activos' | 'bajas'
+  const [cancelledList, setCancelledList] = useState(initialCancelled);
   // Aplanar todos los alumnos en una sola lista
   const allEnrollments = initialGroups.flatMap(g => 
     g.enrollments.map(e => ({
@@ -20,6 +22,42 @@ export default function InscripcionesClient({ initialGroups, initialSearch = '' 
   const [selectedNote, setSelectedNote] = useState(null);
   const [editingPayment, setEditingPayment] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
+
+  const handleReactivate = async (item) => {
+    if (!window.confirm(`¿Reactivar a ${item.childName} en su grupo (${item.groupName})?`)) return;
+    try {
+      const res = await fetch(`/api/admin/enrollments/${item.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'active' }),
+      });
+      if (res.ok) {
+        setCancelledList((prev) => prev.filter((c) => c.id !== item.id));
+        router.refresh();
+      } else {
+        alert('No se pudo reactivar');
+      }
+    } catch {
+      alert('Error de conexión');
+    }
+  };
+
+  const handlePermanentDelete = async (item) => {
+    if (!window.confirm(`¿Borrar definitivamente el registro de ${item.childName}? Esta acción no se puede deshacer.`)) return;
+    try {
+      const res = await fetch(`/api/admin/enrollments/${item.id}?permanent=true`, {
+        method: 'DELETE',
+      });
+      if (res.ok) {
+        setCancelledList((prev) => prev.filter((c) => c.id !== item.id));
+        router.refresh();
+      } else {
+        alert('No se pudo eliminar');
+      }
+    } catch {
+      alert('Error de conexión');
+    }
+  };
   
   const handleSavePayment = async () => {
     if (!editingPayment) return;
@@ -86,6 +124,123 @@ export default function InscripcionesClient({ initialGroups, initialSearch = '' 
 
   return (
     <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '16px', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+      {/* Pestañas Activos / Historial de Bajas */}
+      <div style={{ display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap', borderBottom: '1px solid #edf2f7', paddingBottom: '14px' }}>
+        <button
+          type="button"
+          onClick={() => setActiveTab('activos')}
+          style={{
+            padding: '10px 18px',
+            borderRadius: '10px',
+            border: 'none',
+            cursor: 'pointer',
+            fontWeight: '800',
+            fontSize: '0.92rem',
+            backgroundColor: activeTab === 'activos' ? 'var(--color-pink, #F4436C)' : '#f1f5f9',
+            color: activeTab === 'activos' ? 'white' : '#475569',
+          }}
+        >
+          🔍 Alumnos Activos ({allEnrollments.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('bajas')}
+          style={{
+            padding: '10px 18px',
+            borderRadius: '10px',
+            border: 'none',
+            cursor: 'pointer',
+            fontWeight: '800',
+            fontSize: '0.92rem',
+            backgroundColor: activeTab === 'bajas' ? '#0f172a' : '#f1f5f9',
+            color: activeTab === 'bajas' ? 'white' : '#475569',
+          }}
+        >
+          📁 Historial de Bajas ({cancelledList.length})
+        </button>
+      </div>
+
+      {activeTab === 'bajas' ? (
+        <div style={{ overflowX: 'auto' }}>
+          {cancelledList.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '40px 20px', color: '#64748b' }}>
+              <p style={{ fontSize: '1.05rem', marginBottom: '6px' }}>Todavía no hay bajas archivadas.</p>
+              <p style={{ fontSize: '0.88rem', margin: 0 }}>
+                A partir de ahora, cada vez que des de baja a un alumno desde su grupo, quedará guardado automáticamente aquí (en lugar de borrarse) con su fecha y datos de contacto.
+              </p>
+            </div>
+          ) : (
+            <table style={{ width: '100%', minWidth: '720px', borderCollapse: 'collapse', textAlign: 'left' }}>
+              <thead>
+                <tr style={{ borderBottom: '2px solid #edf2f7', backgroundColor: '#f8fafc' }}>
+                  <th style={{ padding: '0.9rem', color: '#4a5568' }}>Alumno</th>
+                  <th style={{ padding: '0.9rem', color: '#4a5568' }}>Madre / Padre</th>
+                  <th style={{ padding: '0.9rem', color: '#4a5568' }}>Último Grupo</th>
+                  <th style={{ padding: '0.9rem', color: '#4a5568' }}>Fecha de Baja</th>
+                  <th style={{ padding: '0.9rem', color: '#4a5568', textAlign: 'center' }}>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                {cancelledList.map((c) => (
+                  <tr key={c.id} style={{ borderBottom: '1px solid #edf2f7' }}>
+                    <td style={{ padding: '0.9rem', fontWeight: '700', color: '#334155' }}>
+                      {c.childName}
+                    </td>
+                    <td style={{ padding: '0.9rem', fontSize: '0.88rem', color: '#475569' }}>
+                      <div>{c.parentName}</div>
+                      <div style={{ fontSize: '0.78rem', color: '#64748b' }}>{c.email} · {c.phone}</div>
+                    </td>
+                    <td style={{ padding: '0.9rem', fontSize: '0.86rem', color: '#475569' }}>
+                      <div>{c.groupName?.split(' (')[0]}</div>
+                      <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>{c.groupSchedule}</div>
+                    </td>
+                    <td style={{ padding: '0.9rem', fontSize: '0.86rem', color: '#64748b', whiteSpace: 'nowrap' }}>
+                      {new Date(c.updatedAt).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' })}
+                    </td>
+                    <td style={{ padding: '0.9rem', textAlign: 'center', whiteSpace: 'nowrap' }}>
+                      <button
+                        type="button"
+                        onClick={() => handleReactivate(c)}
+                        style={{
+                          padding: '6px 12px',
+                          backgroundColor: '#dcfce7',
+                          color: '#166534',
+                          border: '1px solid #86efac',
+                          borderRadius: '8px',
+                          fontWeight: '700',
+                          fontSize: '0.8rem',
+                          cursor: 'pointer',
+                          marginRight: '8px',
+                        }}
+                      >
+                        ♻️ Reactivar
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handlePermanentDelete(c)}
+                        style={{
+                          padding: '6px 10px',
+                          backgroundColor: '#fee2e2',
+                          color: '#991b1b',
+                          border: 'none',
+                          borderRadius: '8px',
+                          fontWeight: '700',
+                          fontSize: '0.78rem',
+                          cursor: 'pointer',
+                        }}
+                        title="Eliminar definitivamente"
+                      >
+                        🗑️
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      ) : (
+      <>
       <div style={{ marginBottom: '20px' }}>
         <input 
           type="text" 
@@ -213,6 +368,8 @@ export default function InscripcionesClient({ initialGroups, initialSearch = '' 
           </tbody>
         </table>
       </div>
+      </>
+      )}
 
       {/* Modal para Editar Pago */}
       {editingPayment && (

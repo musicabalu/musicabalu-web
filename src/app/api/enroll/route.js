@@ -86,31 +86,10 @@ export async function POST(request) {
     // --- FASE 6: ENVÍO DE EMAILS (SOLO SI SALTA STRIPE) ---
     // Si van a Stripe, los emails se envían en el Webhook al confirmar el pago.
     try {
-      if (skipStripeMatricula && ((process.env.SMTP_USER && process.env.SMTP_PASS) || (process.env.GMAIL_USER && process.env.GMAIL_PASS))) {
+      if (skipStripeMatricula && process.env.EMAIL_SERVER) {
         const origin = request.headers.get('origin') || process.env.NEXT_PUBLIC_SITE_URL || 'https://musicabalu.com';
-        
-        let transporter;
-        if (process.env.SMTP_USER) {
-          transporter = nodemailer.createTransport({
-            host: process.env.SMTP_HOST || 'ssl0.ovh.net',
-            port: parseInt(process.env.SMTP_PORT || '465'),
-            secure: true,
-            auth: {
-              user: process.env.SMTP_USER,
-              pass: process.env.SMTP_PASS
-            }
-          });
-        } else {
-          transporter = nodemailer.createTransport({
-            service: 'gmail',
-            auth: {
-              user: process.env.GMAIL_USER,
-              pass: process.env.GMAIL_PASS
-            }
-          });
-        }
-        
-        const senderEmail = process.env.SMTP_USER || process.env.GMAIL_USER;
+        const transporter = nodemailer.createTransport(process.env.EMAIL_SERVER);
+        const senderEmail = process.env.EMAIL_FROM || 'Musicabalú <hola@musicabalu.com>';
         
         const lopdFooter = `
           <hr style="margin-top: 40px; border: none; border-top: 1px solid #eee;" />
@@ -123,7 +102,7 @@ export async function POST(request) {
 
         // 1. Correo de Resguardo
         await transporter.sendMail({
-          from: `"Musicabalú" <${senderEmail}>`,
+          from: senderEmail,
           to: email,
           subject: 'Resguardo de Inscripción - Musicabalú',
           html: `<p>Hola ${parentName},</p>
@@ -269,33 +248,13 @@ export async function POST(request) {
     
     // --- FASE 5: ENVÍO DE EMAIL AL ADMINISTRADOR - SOLO SI SALTA STRIPE ---
     try {
-      if (skipStripeMatricula && ((process.env.SMTP_USER && process.env.SMTP_PASS) || (process.env.GMAIL_USER && process.env.GMAIL_PASS))) {
-        let transporter;
-        if (process.env.SMTP_USER) {
-          transporter = nodemailer.createTransport({
-            host: process.env.SMTP_HOST || 'ssl0.ovh.net',
-            port: parseInt(process.env.SMTP_PORT || '465'),
-            secure: true,
-            auth: {
-              user: process.env.SMTP_USER,
-              pass: process.env.SMTP_PASS
-            }
-          });
-        } else {
-          transporter = nodemailer.createTransport({
-            service: 'gmail',
-            auth: {
-              user: process.env.GMAIL_USER,
-              pass: process.env.GMAIL_PASS
-            }
-          });
-        }
-        
-        const senderEmail = process.env.SMTP_USER || process.env.GMAIL_USER;
-        const adminEmail = process.env.GMAIL_USER || 'hola@musicabalu.com';
+      if (skipStripeMatricula && process.env.EMAIL_SERVER) {
+        const transporter = nodemailer.createTransport(process.env.EMAIL_SERVER);
+        const senderEmail = process.env.EMAIL_FROM || 'Musicabalú <hola@musicabalu.com>';
+        const adminEmail = 'hola@musicabalu.com';
 
         await transporter.sendMail({
-          from: `"Musicabalú Bot" <${senderEmail}>`,
+          from: senderEmail,
           to: adminEmail,
           subject: `🟢 Nueva Inscripción: ${childName}`,
           html: `<p>Se ha registrado una nueva inscripción en la plataforma.</p>

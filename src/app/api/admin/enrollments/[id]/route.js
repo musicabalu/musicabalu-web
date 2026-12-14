@@ -12,24 +12,6 @@ const stripe = process.env.STRIPE_SECRET_KEY ? new Stripe(process.env.STRIPE_SEC
 function getEmailTransporter() {
   if (process.env.EMAIL_SERVER) {
     return nodemailer.createTransport(process.env.EMAIL_SERVER);
-  } else if (process.env.SMTP_USER) {
-    return nodemailer.createTransport({
-      host: process.env.SMTP_HOST || 'ssl0.ovh.net',
-      port: parseInt(process.env.SMTP_PORT || '465'),
-      secure: true,
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS
-      }
-    });
-  } else if (process.env.GMAIL_USER) {
-    return nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: process.env.GMAIL_USER,
-        pass: process.env.GMAIL_PASS
-      }
-    });
   }
   return null;
 }
@@ -45,6 +27,15 @@ export async function DELETE(req, { params }) {
 
     if (!id) {
       return NextResponse.json({ error: 'ID requerido' }, { status: 400 });
+    }
+
+    const { searchParams } = new URL(req.url);
+    const isPermanent = searchParams.get('permanent') === 'true';
+
+    if (isPermanent) {
+      await prisma.enrollment.delete({ where: { id } });
+      revalidatePath('/admin', 'layout');
+      return NextResponse.json({ success: true, permanent: true });
     }
 
     // 1. Obtener datos de la inscripción antes de borrarla
@@ -176,9 +167,10 @@ export async function DELETE(req, { params }) {
       console.error('Error guardando log de baja:', logErr);
     }
 
-    // 5. Borrar la inscripción
-    await prisma.enrollment.delete({
-      where: { id: id }
+    // 5. Archivar la inscripción como 'cancelled' (conserva historial de bajas y libera la plaza del grupo)
+    await prisma.enrollment.update({
+      where: { id: id },
+      data: { status: 'cancelled' }
     });
 
     revalidatePath('/admin', 'layout');
@@ -215,6 +207,7 @@ export async function PATCH(req, { params }) {
     if (data.isEmpi !== undefined) updateData.isEmpi = data.isEmpi;
     if (data.paymentMethod !== undefined) updateData.paymentMethod = data.paymentMethod;
     if (data.paymentFrequency !== undefined) updateData.paymentFrequency = data.paymentFrequency;
+    if (data.status !== undefined) updateData.status = data.status;
 
     const updatedEnrollment = await prisma.enrollment.update({
       where: { id: id },
