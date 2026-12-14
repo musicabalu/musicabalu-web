@@ -700,7 +700,7 @@ export default function EstrategiaHubClient({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
               <div>
                 <strong style={{ fontSize: '1.1rem', color: '#0f172a' }}>
-                  Progreso Global de la Hoja de Ruta: {doneRoadmapItems} de {allRoadmapItems} hitos ({roadmapPct}%)
+                  Progreso Global de la Hoja de Ruta: {doneRoadmapItems} de {allRoadmapItems.length} hitos ({roadmapPct}%)
                 </strong>
                 <p style={{ margin: '2px 0 0 0', fontSize: '0.85rem', color: '#64748b' }}>
                   Marca casillas, edita cualquier texto o añade nuevos hitos en cada trimestre. Todo se guarda automáticamente.
