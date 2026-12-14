@@ -14,7 +14,16 @@ export async function GET(req) {
 
     const notes = await prisma.adminNote.findMany({
       where: {
-        category: { notIn: ["EmailBaja", "FormacionBorrador8h", "GuiaEmpiFeedback", "EstrategiaViva"] }
+        category: {
+          notIn: [
+            "EmailBaja",
+            "NewsletterLog",
+            "workshop_comms",
+            "FormacionBorrador8h",
+            "GuiaEmpiFeedback",
+            "EstrategiaViva",
+          ],
+        },
       },
       orderBy: { createdAt: 'desc' }
     });

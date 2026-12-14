@@ -303,10 +303,10 @@ export default function EstrategiaHubClient({
           Tu cuadro de mando conectado en tiempo real con la web, tu cronograma editable y el documento maestro de <strong>Musicabalú</strong>.
         </p>
 
-        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', borderBottom: '2px solid #e2e8f0', paddingBottom: '12px' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', borderBottom: '2px solid #e2e8f0', paddingBottom: '0' }}>
           {[
             { id: 'dashboard', label: '🧭 Cómo vamos hoy (Tiempo real)' },
-            { id: 'roadmap', label: `🗓️ Hoja de Ruta Viva (${doneRoadmapItems}/${allRoadmapItems})` },
+            { id: 'roadmap', label: `🗓️ Hoja de Ruta Viva (${doneRoadmapItems}/${allRoadmapItems.length})` },
             { id: 'master', label: '📖 Documento Maestro' },
           ].map((tab) => {
             const active = activeTab === tab.id;
@@ -316,14 +316,17 @@ export default function EstrategiaHubClient({
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 style={{
-                  padding: '10px 18px',
-                  borderRadius: '12px',
+                  padding: '11px 18px',
+                  borderRadius: '12px 12px 0 0',
                   border: active ? '2px solid #0f172a' : '1.5px solid #cbd5e1',
-                  backgroundColor: active ? '#0f172a' : 'white',
+                  borderBottom: active ? '2px solid #0f172a' : 'none',
+                  marginBottom: '-2px',
+                  backgroundColor: active ? '#0f172a' : '#f8fafc',
                   color: active ? 'white' : '#334155',
                   fontWeight: '800',
                   fontSize: '0.9rem',
-                  cursor: 'pointer',
+                  cursor: active ? 'default' : 'pointer',
+                  transition: 'all 0.15s',
                 }}
               >
                 {tab.label}
@@ -527,8 +530,10 @@ export default function EstrategiaHubClient({
               </div>
               <div style={{ backgroundColor: '#f0f9ff', borderRadius: '12px', padding: '14px' }}>
                 <div style={{ fontSize: '0.76rem', fontWeight: '800', color: '#0369a1' }}>CATÁLOGO COMUNIDAD</div>
-                <div style={{ fontSize: '1.35rem', fontWeight: '900', color: '#0f172a' }}>{liveMetrics.songsCount} + {liveMetrics.recitadosCount}</div>
-                <div style={{ fontSize: '0.78rem', color: '#475569' }}>Canciones · Recitados · <strong>{liveMetrics.pillsCount}</strong> Píldoras</div>
+                <div style={{ fontSize: '1.35rem', fontWeight: '900', color: '#0f172a' }}>
+                  {liveMetrics.songsCount} + {liveMetrics.recitadosCount} + {liveMetrics.pillsCount}
+                </div>
+                <div style={{ fontSize: '0.78rem', color: '#475569' }}>Canciones · Recitados · Píldoras</div>
               </div>
               <div style={{ backgroundColor: '#f7fee7', borderRadius: '12px', padding: '14px' }}>
                 <div style={{ fontSize: '0.76rem', fontWeight: '800', color: '#3f6212' }}>ENTORNO EMPI</div>

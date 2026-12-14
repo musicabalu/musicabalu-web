@@ -282,6 +282,91 @@ export default function ProyectosAdminPage() {
           </div>
         )}
       </div>
+
+      {/* PROYECTOS YA CONSOLIDADOS CON SECCIÓN PROPIA */}
+      <section style={{ marginTop: '2.75rem', paddingTop: '2rem', borderTop: '2px dashed #e2e8f0' }}>
+        <h2 style={{ fontSize: '1.2rem', color: '#0f172a', margin: '0 0 6px 0', fontWeight: '800' }}>
+          ✅ Proyectos consolidados (ya tienen su propia sección)
+        </h2>
+        <p style={{ color: '#64748b', fontSize: '0.88rem', margin: '0 0 1.25rem 0' }}>
+          Para evitar duplicidades, estos proyectos ya salieron del laboratorio y viven actualizados en su sección dedicada:
+        </p>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '14px' }}>
+          {[
+            {
+              icon: '🎁',
+              title: 'Pack Regalo Musicabalú',
+              desc: 'Caja artesanal, tarjeta QR, audios exclusivos, packaging y logística.',
+              links: [{ label: 'Abrir Paquete Regalo →', href: '/admin/packaging', color: '#F4436C' }],
+            },
+            {
+              icon: '🏫',
+              title: 'Licencias para Centros Educativos',
+              desc: 'Entorno Musicabalú, acuerdo EMPI, cartel A4 y estrategia de renovación.',
+              links: [
+                { label: 'Formaciones y Licencias →', href: '/admin/formaciones/borrador-8h', color: '#805ad5' },
+                { label: 'Aterrizaje EMPI →', href: '/admin/aterrizaje-empi', color: '#d97706' },
+              ],
+            },
+            {
+              icon: '🐸',
+              title: 'Libro Sonoro Musicabalú',
+              desc: '«La ranita quiere cantar»: 12 canciones, ilustraciones, 8 modos y 4 métricas.',
+              links: [{ label: 'Abrir La ranita quiere cantar →', href: '/admin/la-ranita-quiere-cantar', color: '#10B981' }],
+            },
+            {
+              icon: '📣',
+              title: 'Campaña Formaciones 0–3 (FUNDAE)',
+              desc: 'Prospección de centros (Alicante, Almería, Murcia) y modelos de propuesta.',
+              links: [{ label: 'Abrir Propuestas de Formaciones →', href: '/admin/formaciones/propuestas', color: '#00B2E3' }],
+            },
+          ].map((proj) => (
+            <div
+              key={proj.title}
+              style={{
+                backgroundColor: '#f8fafc',
+                border: '1.5px solid #e2e8f0',
+                borderRadius: '14px',
+                padding: '16px 18px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '12px',
+              }}
+            >
+              <div>
+                <div style={{ fontWeight: '800', color: '#0f172a', fontSize: '0.98rem', marginBottom: '4px' }}>
+                  {proj.icon} {proj.title}
+                </div>
+                <p style={{ margin: 0, fontSize: '0.84rem', color: '#64748b', lineHeight: '1.45' }}>
+                  {proj.desc}
+                </p>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                {proj.links.map((lk) => (
+                  <Link
+                    key={lk.href}
+                    href={lk.href}
+                    style={{
+                      display: 'inline-block',
+                      backgroundColor: lk.color,
+                      color: 'white',
+                      padding: '7px 12px',
+                      borderRadius: '8px',
+                      fontSize: '0.8rem',
+                      fontWeight: '700',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    {lk.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
