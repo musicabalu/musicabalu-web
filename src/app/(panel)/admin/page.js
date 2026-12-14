@@ -148,13 +148,6 @@ export default async function AdminDashboard() {
             border: "2px solid var(--color-cyan, #00B2E3)",
           },
           {
-            title: "Cronograma",
-            href: "/admin/cronograma",
-            icon: "📅",
-            desc: "Planificación y seguimiento de tareas",
-            border: null,
-          },
-          {
             title: "Embudo de Ventas (5 Emails)",
             href: "/admin/embudo",
             icon: "⚡",
@@ -162,11 +155,11 @@ export default async function AdminDashboard() {
             border: "2px solid #F4436C",
           },
           {
-            title: "Estrategia",
+            title: "Estrategia y Hoja de Ruta",
             href: "/admin/estrategia",
-            icon: "📈",
-            desc: "Plan de negocio y visión a largo plazo",
-            border: null,
+            icon: "🧭",
+            desc: "Cuadro de mando en vivo, cronograma editable y plan maestro",
+            border: "2px solid #16a34a",
           },
           {
             title: "Fiscalidad e IVA",

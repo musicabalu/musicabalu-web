@@ -95,26 +95,14 @@ export default async function DashboardPage({ searchParams }) {
               </section>
             </Link>
 
-            {/* 4. Cronograma (Admin) */}
-            <Link href="/admin/cronograma" style={{ textDecoration: 'none' }}>
-              <section style={{ backgroundColor: "white", padding: "28px", borderRadius: "16px", boxShadow: "var(--shadow-md)", borderLeft: "4px solid var(--color-cyan)", height: '100%', transition: 'transform 0.2s' }} className="hover-lift">
-                <h2 style={{ fontSize: "1.25rem", margin: 0, display: "flex", alignItems: "center", gap: "10px", color: "var(--color-dark)" }}>
-                  📅 Cronograma
-                </h2>
-                <p style={{ color: "var(--color-text-light)", marginTop: "12px", fontSize: "0.9rem", lineHeight: "1.5" }}>
-                  Planificación de tareas y objetivos.
-                </p>
-              </section>
-            </Link>
-
-            {/* 5. Plan Estratégico (Admin) */}
+            {/* 4. Estrategia y Hoja de Ruta Viva (Admin) */}
             <Link href="/admin/estrategia" style={{ textDecoration: 'none' }}>
               <section style={{ backgroundColor: "white", padding: "28px", borderRadius: "16px", boxShadow: "var(--shadow-md)", borderLeft: "4px solid var(--color-green)", height: '100%', transition: 'transform 0.2s' }} className="hover-lift">
                 <h2 style={{ fontSize: "1.25rem", margin: 0, display: "flex", alignItems: "center", gap: "10px", color: "var(--color-dark)" }}>
-                  📈 Plan Estratégico
+                  🧭 Estrategia y Hoja de Ruta
                 </h2>
                 <p style={{ color: "var(--color-text-light)", marginTop: "12px", fontSize: "0.9rem", lineHeight: "1.5" }}>
-                  Documento maestro y hojas de ruta.
+                  Cuadro de mando en tiempo real, cronograma editable y plan maestro.
                 </p>
               </section>
             </Link>
