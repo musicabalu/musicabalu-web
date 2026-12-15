@@ -103,7 +103,58 @@ async function buildRecipientLists() {
     }
   }
 
-  // 5. Lista global con todos los contactos (Comunidad + Talleres sin duplicados)
+  // 5. Obtener leads del embudo /regalo (que no son cajas físicas, no se dieron de baja y aún no están en la Comunidad)
+  const adminTestEmails = new Set([
+    "musicabalu@gmail.com",
+    "hola@musicabalu.com",
+    "jamusanchez@gmail.com",
+  ]);
+  const funnelLogs = await prisma.activityLog.findMany({
+    where: {
+      details: { contains: "desde /regalo" },
+      NOT: [
+        { details: { contains: "caja" } },
+        { action: { contains: "Caja" } },
+        { details: { contains: "paquete" } },
+      ],
+    },
+    include: {
+      user: {
+        include: {
+          activityLogs: {
+            select: { action: true, details: true },
+          },
+        },
+      },
+    },
+  });
+
+  const embudoMap = new Map();
+  for (const log of funnelLogs) {
+    const user = log.user;
+    if (!user?.email) continue;
+    const email = user.email.trim().toLowerCase();
+    if (!email || adminTestEmails.has(email) || unsubSet.has(email)) continue;
+
+    // Excluir usuarios que activaron un paquete/caja regalo físico
+    const isCajaUser = (user.activityLogs || []).some(
+      (l) => /caja|paquete-regalo/i.test(l.details || "") || /caja|paquete-regalo/i.test(l.action || "")
+    );
+    if (isCajaUser) continue;
+
+    // Excluir quienes ya forman parte activa de la Comunidad
+    if (comunidadMap.has(email)) continue;
+
+    if (!embudoMap.has(email)) {
+      embudoMap.set(email, {
+        email,
+        name: user.name || "Familia",
+        source: "Embudo /regalo",
+      });
+    }
+  }
+
+  // 6. Lista global con todos los contactos (Comunidad + Talleres + Embudo sin duplicados)
   const todosMap = new Map();
   for (const item of comunidadMap.values()) {
     todosMap.set(item.email, item);
@@ -113,8 +164,13 @@ async function buildRecipientLists() {
       todosMap.set(item.email, item);
     }
   }
+  for (const item of embudoMap.values()) {
+    if (!todosMap.has(item.email)) {
+      todosMap.set(item.email, item);
+    }
+  }
 
-  // 6. Últimos envíos registrados (NewsletterLog)
+  // 7. Últimos envíos registrados (NewsletterLog)
   const recentLogsRaw = await prisma.adminNote.findMany({
     where: { category: "NewsletterLog" },
     orderBy: { createdAt: "desc" },
@@ -137,6 +193,7 @@ async function buildRecipientLists() {
   return {
     comunidad: Array.from(comunidadMap.values()),
     talleres: Array.from(talleresMap.values()),
+    embudo: Array.from(embudoMap.values()),
     todos: Array.from(todosMap.values()),
     presencial: Array.from(presencialMap.values()),
     unsubscribed: Array.from(unsubSet),
@@ -281,6 +338,7 @@ export async function POST(request) {
       recipients = lists.comunidad;
       if (audience === "presencial") recipients = lists.presencial;
       else if (audience === "talleres") recipients = lists.talleres;
+      else if (audience === "embudo") recipients = lists.embudo;
       else if (audience === "todos") recipients = lists.todos;
     }
 
