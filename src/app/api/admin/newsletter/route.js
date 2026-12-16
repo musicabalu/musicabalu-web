@@ -170,6 +170,14 @@ async function buildRecipientLists() {
     }
   }
 
+  // 6b. Lista de todos los contactos EXCEPTO familias de clases presenciales (Talleres + Embudo + Suscriptores online)
+  const sinPresencialMap = new Map();
+  for (const item of todosMap.values()) {
+    if (!presencialMap.has(item.email)) {
+      sinPresencialMap.set(item.email, item);
+    }
+  }
+
   // 7. Últimos envíos registrados (NewsletterLog)
   const recentLogsRaw = await prisma.adminNote.findMany({
     where: { category: "NewsletterLog" },
@@ -194,6 +202,7 @@ async function buildRecipientLists() {
     comunidad: Array.from(comunidadMap.values()),
     talleres: Array.from(talleresMap.values()),
     embudo: Array.from(embudoMap.values()),
+    sinPresencial: Array.from(sinPresencialMap.values()),
     todos: Array.from(todosMap.values()),
     presencial: Array.from(presencialMap.values()),
     unsubscribed: Array.from(unsubSet),
@@ -339,6 +348,7 @@ export async function POST(request) {
       if (audience === "presencial") recipients = lists.presencial;
       else if (audience === "talleres") recipients = lists.talleres;
       else if (audience === "embudo") recipients = lists.embudo;
+      else if (audience === "sin_presencial") recipients = lists.sinPresencial;
       else if (audience === "todos") recipients = lists.todos;
     }
 

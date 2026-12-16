@@ -29,10 +29,10 @@ Un abrazo enorme,
 Javi.`;
 
 export default function AdminComunicacionesPage() {
-  const [lists, setLists] = useState({ comunidad: [], presencial: [], talleres: [], embudo: [], todos: [], unsubscribed: [], recentLogs: [] });
+  const [lists, setLists] = useState({ comunidad: [], presencial: [], talleres: [], embudo: [], sinPresencial: [], todos: [], unsubscribed: [], recentLogs: [] });
   const [loadingLists, setLoadingLists] = useState(true);
 
-  const [audience, setAudience] = useState("comunidad"); // comunidad | presencial | talleres | embudo | todos
+  const [audience, setAudience] = useState("comunidad"); // comunidad | presencial | talleres | embudo | sin_presencial | todos
   const [subject, setSubject] = useState("🎵 Novedades de este viernes: Soy un elefante y dos recitados 💛");
   const [bodyText, setBodyText] = useState(DEFAULT_FRIDAY_TEMPLATE);
   const [testEmail, setTestEmail] = useState("hola@musicabalu.com");
@@ -65,6 +65,8 @@ export default function AdminComunicacionesPage() {
       ? lists.talleres || []
       : audience === "embudo"
       ? lists.embudo || []
+      : audience === "sin_presencial"
+      ? lists.sinPresencial || []
       : audience === "todos"
       ? lists.todos || []
       : lists.comunidad || [];
@@ -298,6 +300,25 @@ export default function AdminComunicacionesPage() {
           </div>
           <p style={{ margin: 0, fontSize: "0.85rem", color: "#475569", lineHeight: "1.4" }}>
             Familias que entraron por el regalo del reel y aún no son suscriptoras (ideal para artículos del blog o campañas).
+          </p>
+        </div>
+
+        <div
+          onClick={() => setAudience("sin_presencial")}
+          style={{
+            padding: "18px",
+            borderRadius: "16px",
+            cursor: "pointer",
+            backgroundColor: audience === "sin_presencial" ? "#fff1f2" : "white",
+            border: audience === "sin_presencial" ? "2px solid #f43f5e" : "1px solid #e2e8f0",
+            boxShadow: audience === "sin_presencial" ? "0 4px 12px rgba(244, 63, 94, 0.15)" : "none",
+          }}
+        >
+          <div style={{ fontWeight: "800", fontSize: "1rem", color: "var(--color-dark)", marginBottom: "6px" }}>
+            🌐 Resto sin Presenciales ({loadingLists ? "..." : (lists.sinPresencial || []).length} emails)
+          </div>
+          <p style={{ margin: 0, fontSize: "0.85rem", color: "#475569", lineHeight: "1.4" }}>
+            Talleres, leads del embudo y suscriptores online, excluyendo siempre a tus familias de clases presenciales.
           </p>
         </div>
 
