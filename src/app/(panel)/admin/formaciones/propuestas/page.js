@@ -126,7 +126,7 @@ export default function PropuestasFormacionesAdminPage() {
 
       {/* 3. RESOLUCIÓN DE DUDAS ESTRATÉGICAS CLAVE */}
       <h2 style={{ fontSize: '1.6rem', color: '#0f172a', marginBottom: '18px', fontWeight: '800' }}>
-        Resolución de Dudas Clave: Financiación, FUNDAE, CPR y Licencias
+        Resolución de Dudas Clave: Financiación, FUNDAE, CPR, Licencias y Distintivo
       </h2>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '40px' }}>
@@ -213,11 +213,11 @@ export default function PropuestasFormacionesAdminPage() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '14px', marginTop: '12px' }}>
               <div style={{ backgroundColor: '#f8fafc', padding: '14px 16px', borderRadius: '10px', borderLeft: '4px solid #805AD5' }}>
                 <strong style={{ color: '#0f172a', display: 'block', marginBottom: '4px' }}>Estrategia del Primer Año (Pack Impulso)</strong>
-                <span>Para facilitar el cierre inicial, se incluye el <strong>Año 1 de Licencia de Centro</strong> dentro del pack de la formación presencial. El centro percibe un valor gigantesco (formación + sello + guía de rutinas + accesos docentes).</span>
+                <span>Para facilitar el cierre inicial, se incluye el <strong>Año 1 de Licencia de Centro sin coste</strong> dentro de la formación presencial cerrada de centro (ej. 1.200 €, exenta de IVA Art. 20.Uno.9º LIVA y bonificable por FUNDAE), <strong>sin compromiso de renovación</strong>. El centro percibe un valor enorme (formación + distintivo + guía de aula + catálogo completo + accesos docentes).</span>
               </div>
               <div style={{ backgroundColor: '#f8fafc', padding: '14px 16px', borderRadius: '10px', borderLeft: '4px solid #F4436C' }}>
                 <strong style={{ color: '#0f172a', display: 'block', marginBottom: '4px' }}>Renovación Anual Recurrente (Año 2 en adelante)</strong>
-                <span>A partir del segundo curso, la escuela abona una <strong>cuota anual de mantenimiento de centro colaborador</strong> (ej. 150 € - 250 € / año) para mantener el distintivo oficial, la actualización del repertorio de aula y el descuento preferente para las nuevas familias que entran cada septiembre.</span>
+                <span>Tarifa de referencia: <strong>190 €/año</strong> (horquilla 150 € - 250 €/año, sin permanencia). Incluye reunión anual de seguimiento y dudas, catálogo completo vivo con actualizaciones semanales, altas/bajas de educadoras, guía de aula, ventaja preferente para nuevas familias y renovación del distintivo oficial.</span>
               </div>
             </div>
           </div>
@@ -246,6 +246,50 @@ export default function PropuestasFormacionesAdminPage() {
               <li><strong>Para las familias:</strong> Acceden a la plataforma anual por <strong>29 €/año en vez de 39 €</strong> (con cupón exclusivo y fecha límite, ej. hasta fin de trimestre).</li>
               <li><strong>Para Musicabalú:</strong> Captamos decenas de clientes finales con <em>coste de adquisición cero</em>, gracias a la recomendación de su tutora de confianza.</li>
             </ul>
+          </div>
+        </article>
+
+        {/* DUDA 5: DISTINTIVO OFICIAL CENTRO CON ENTORNO MUSICABALÚ */}
+        <article style={{
+          backgroundColor: 'white',
+          border: '1.5px solid #fed65e',
+          borderRadius: '16px',
+          padding: '24px',
+          boxShadow: '0 4px 12px rgba(254, 214, 94, 0.14)'
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+            <span style={{ backgroundColor: '#fef3c7', padding: '6px 10px', borderRadius: '8px', fontSize: '1.2rem' }}>🏅</span>
+            <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#1e293b', fontWeight: '800' }}>
+              5. Distintivo Oficial «Centro con Entorno Musicabalú» (Digital + Físico)
+            </h3>
+          </div>
+          <div style={{ color: '#475569', fontSize: '0.95rem', lineHeight: '1.7' }}>
+            <p style={{ margin: '0 0 10px 0' }}>
+              Es uno de los elementos con mayor valor percibido a menor coste dentro de la <strong>Licencia de Centro Colaborador</strong>:
+            </p>
+            <ul style={{ margin: '0 0 14px 0', paddingLeft: '20px', color: '#334155', fontSize: '0.92rem' }}>
+              <li><strong>Diferenciación para el centro:</strong> Las escuelas infantiles privadas buscan señales visibles de calidad pedagógica para sus jornadas de puertas abiertas, recepción, web y redes.</li>
+              <li><strong>Publicidad permanente gratuita:</strong> Mantiene la marca Musicabalú visible cada día ante todas las familias que entran a la escuela.</li>
+              <li><strong>Incentivo natural de renovación anual:</strong> Al incluir el año escolar en el diseño (ej. <strong>«Curso 2026–2027»</strong>), el sello caduca de forma natural y da un motivo tangible para renovar la licencia el curso siguiente.</li>
+            </ul>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '14px', marginTop: '12px' }}>
+              <div style={{ backgroundColor: '#f8fafc', padding: '14px 16px', borderRadius: '10px', borderLeft: '4px solid #00B2E3' }}>
+                <strong style={{ color: '#0f172a', display: 'block', marginBottom: '4px' }}>Formato 1 · Sello Digital (0 € · Imprescindible)</strong>
+                <span>Insignia redonda en <strong>PNG transparente</strong> lista para colocar en la web del centro, Instagram, circulares de matrícula y dossier de puertas abiertas (además de mención oficial en <code>musicabalu.com</code>).</span>
+              </div>
+              <div style={{ backgroundColor: '#f8fafc', padding: '14px 16px', borderRadius: '10px', borderLeft: '4px solid #F59E0B' }}>
+                <strong style={{ color: '#0f172a', display: 'block', marginBottom: '4px' }}>Formato 2 · Distintivo Físico de Entrada</strong>
+                <ul style={{ margin: '4px 0 0 0', paddingLeft: '18px', fontSize: '0.88rem', color: '#334155', lineHeight: '1.55' }}>
+                  <li><strong>Opción A (sencilla y económica):</strong> Vinilo/pegatina redonda de ~15 cm para el cristal de la puerta (~2 € - 3 € en imprenta/copistería).</li>
+                  <li><strong>Opción B (recepción / pared):</strong> Plaquita rígida A5 en PVC o metacrilato (~10 € - 15 €) o cartelito A4 en cartulina gruesa + marco sencillo (~3 €).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div style={{ backgroundColor: '#fffbeb', border: '1px solid #fde68a', borderRadius: '10px', padding: '12px 16px', marginTop: '14px', fontSize: '0.88rem', color: '#78350f' }}>
+              <strong>📌 Pendiente (Enero):</strong> Diseñar el arte final del sello «Centro con Entorno Musicabalú · Curso 2026–2027» (PNG digital + archivo listo para imprenta) antes de las formaciones de EMPI y Pequeñas Sonrisas. <em>(Nota de materiales: el chuletario A4 impreso para educadoras queda como opcional para valorar más adelante en papel o como PDF descargable).</em>
+            </div>
           </div>
         </article>
 
@@ -286,7 +330,7 @@ export default function PropuestasFormacionesAdminPage() {
               <li><strong>Formación presencial (8h):</strong> Intensivo práctico en su centro (bonificable FUNDAE o cesión de espacio).</li>
               <li><strong>Licencia de Centro:</strong> Acceso ilimitado para todo el equipo docente a la plataforma y biblioteca de audios.</li>
               <li><strong>Guía de Rutinas de Aula:</strong> Canciones para bienvenida, recogida, calma y patio.</li>
-              <li><strong>Distintivo Oficial:</strong> Cartel «Centro con Entorno Musicabalú».</li>
+              <li><strong>Distintivo Oficial:</strong> Sello digital + distintivo físico «Centro con Entorno Musicabalú» (con año escolar).</li>
               <li><strong>Campaña Familias:</strong> Circular WhatsApp + Cartel A4 con QR y cupón exclusivo (29 €/año).</li>
             </ul>
           </div>

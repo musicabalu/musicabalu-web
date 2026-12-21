@@ -341,12 +341,12 @@ export default function FormacionesHubAdminPage() {
           </div>
           <div style={{ backgroundColor: 'white', padding: '16px 18px', borderRadius: '12px', border: '1.5px solid #cbd5e1' }}>
             <strong style={{ color: 'var(--color-cyan, #00B2E3)', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
-              <span>🏫</span> 3. Licencia de Centro (Entorno Vivo · Anual)
+              <span>🏫</span> 3. Licencia de Centro (Entorno Vivo · 190 €/año)
             </strong>
             <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.82rem', color: '#64748b', lineHeight: '1.6' }}>
               <li><strong>Catálogo completo y en expansión:</strong> 60+ canciones, recitados y novedades todo el curso.</li>
               <li><strong>Altas/bajas de educadoras incluidas:</strong> Cubre bajas, sustituciones y nuevas incorporaciones.</li>
-              <li><strong>Guía de Aula + Sello + Familias:</strong> Cartel QR, tarifa especial familias y 1 sesión online anual de reciclaje.</li>
+              <li><strong>Guía de Aula + Distintivo + Familias:</strong> Sello «Centro con Entorno Musicabalú» (digital + físico), tarifa especial familias y 1 reunión anual de seguimiento.</li>
             </ul>
           </div>
         </div>
