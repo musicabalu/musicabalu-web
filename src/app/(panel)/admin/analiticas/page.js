@@ -126,6 +126,7 @@ export default async function AnaliticasPage() {
       if (page.startsWith('/comunidad/mi-clase')) page = 'Mi Clase';
       else if (page.startsWith('/comunidad/canciones')) page = 'Canciones';
       else if (page.startsWith('/comunidad/recitados')) page = 'Recitados';
+      else if (page.startsWith('/comunidad/karaokes')) page = 'Karaokes';
       else if (page.startsWith('/comunidad/pildoras')) page = 'Píldoras';
       else if (page.startsWith('/formaciones')) page = 'Formaciones';
       else if (page.startsWith('/dashboard')) page = 'Inicio';

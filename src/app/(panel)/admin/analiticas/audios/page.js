@@ -68,7 +68,12 @@ export default async function AudiosAnaliticasPage() {
       let cat = 'Otros';
       if (fileUrl.includes('/canciones/')) cat = 'Canciones';
       else if (fileUrl.includes('/recitados/')) cat = 'Recitados';
-      titleToCategory[title.trim()] = cat;
+      else if (fileUrl.includes('/karaokes/')) cat = 'Karaokes';
+      if (cat === 'Karaokes') {
+        titleToCategory[`Karaoke: ${title.trim()}`] = 'Karaokes';
+      } else {
+        titleToCategory[title.trim()] = cat;
+      }
     });
 
     const data2 = JSON.parse(fs.readFileSync(titulosPath2, 'utf8'));
@@ -94,7 +99,7 @@ export default async function AudiosAnaliticasPage() {
       return {
         name,
         reproducciones: currentPlays[name],
-        category: titleToCategory[name] || 'Otros',
+        category: titleToCategory[name] || (name.startsWith('Karaoke: ') ? 'Karaokes' : 'Otros'),
         prevRank
       };
     })

@@ -23,7 +23,7 @@ export default function PaqueteRegaloPage() {
     const keysInOrder = Array.from(fileContents.matchAll(/"([^"]+)"\s*:/g)).map(m => m[1]);
 
     keysInOrder.forEach((url) => {
-      if (data[url]) {
+      if (data[url] && (url.includes('canciones/') || url.includes('recitados/'))) {
         const isCancion = url.includes('canciones/');
         const fixedUrl = url.startsWith('/') ? url : `/${url}`;
         allTracks.push({

@@ -17,10 +17,13 @@ export default function AudioList({ tracks, hasFullAccess, freeTitles = [] }) {
     
     // Registrar actividad
     if (tracks[index]) {
+      const logDetails = tracks[index].type === 'Karaoke'
+        ? `Karaoke: ${tracks[index].title}`
+        : tracks[index].title;
       fetch('/api/activity', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'REPRODUCIR_AUDIO', details: tracks[index].title })
+        body: JSON.stringify({ action: 'REPRODUCIR_AUDIO', details: logDetails })
       }).catch(e => console.error(e));
     }
   };
@@ -122,7 +125,7 @@ export default function AudioList({ tracks, hasFullAccess, freeTitles = [] }) {
                 transition: 'var(--transition-fast)',
                 flexShrink: 0
               }}>
-                {isLocked ? '🔒' : (isActive ? '▶' : '🎵')}
+                {isLocked ? '🔒' : (isActive ? '▶' : (track.type === 'Karaoke' ? '🎤' : '🎵'))}
               </div>
               <div style={{ flex: 1 }}>
                 <h3 style={{ fontSize: '1rem', margin: 0, color: isActive ? 'var(--color-cyan)' : 'var(--color-dark)' }}>{track.title}</h3>

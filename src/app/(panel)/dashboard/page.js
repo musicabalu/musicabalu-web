@@ -177,6 +177,18 @@ export default async function DashboardPage({ searchParams }) {
                   </section>
                 </Link>
 
+                {/* 3.5 Karaokes */}
+                <Link href="/comunidad/karaokes" style={{ textDecoration: 'none' }}>
+                  <section style={{ backgroundColor: "white", padding: "28px", borderRadius: "16px", boxShadow: "var(--shadow-md)", borderLeft: "4px solid #805ad5", height: '100%', transition: 'transform 0.2s' }} className="hover-lift">
+                    <h2 style={{ fontSize: "1.25rem", margin: 0, display: "flex", alignItems: "center", justifyContent: 'space-between', color: "var(--color-dark)" }}>
+                      <span>🎤 Karaokes</span>
+                    </h2>
+                    <p style={{ color: "var(--color-text-light)", marginTop: "12px", fontSize: "0.9rem", lineHeight: "1.5" }}>
+                      Aprende las melodías para cantarlas en vivo con tu propia voz.
+                    </p>
+                  </section>
+                </Link>
+
                 {/* 4. Píldoras y FAQs */}
                 <Link href="/comunidad/pildoras" style={{ textDecoration: 'none' }}>
                   <section style={{ backgroundColor: "white", padding: "28px", borderRadius: "16px", boxShadow: "var(--shadow-md)", borderLeft: "4px solid var(--color-yellow)", height: '100%', transition: 'transform 0.2s' }} className="hover-lift">
