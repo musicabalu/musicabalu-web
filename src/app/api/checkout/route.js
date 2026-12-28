@@ -148,7 +148,7 @@ export async function POST(request) {
         ...customMetadata
       },
 
-      success_url: `${origin}/tienda/gracias?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${origin}/tienda/gracias?session_id={CHECKOUT_SESSION_ID}&type=${product.type}`,
       cancel_url: `${origin}/tienda?canceled=true`,
     };
 

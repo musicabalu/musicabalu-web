@@ -35,6 +35,19 @@ export async function POST(request) {
       item.type === 'Caja Regalo Física' || 
       item.id === 'paquete_regalo'
     );
+    const hasGiftCard = items.some(item =>
+      item.id === 'regala_musicabalu' ||
+      item.type === 'gift' ||
+      item.type === 'Tarjeta Regalo'
+    );
+    const giftQuantity = items
+      .filter(item =>
+        item.id === 'regala_musicabalu' ||
+        item.type === 'gift' ||
+        item.type === 'Tarjeta Regalo'
+      )
+      .reduce((acc, item) => acc + (Number(item.quantity) || 1), 0);
+    const isGiftOnly = hasGiftCard && !hasPhysical && !isSubscription;
 
     // Mapear productos del carrito a line_items de Stripe
     const line_items = items.map(item => {
@@ -123,6 +136,16 @@ export async function POST(request) {
 
     const origin = request.headers.get('origin') || process.env.NEXT_PUBLIC_APP_URL || 'https://musicabalu.com';
 
+    const thanksType = isSubscription
+      ? 'subscription'
+      : isGiftOnly
+        ? 'gift'
+        : (hasPhysical && hasGiftCard)
+          ? 'mixed'
+          : hasPhysical
+            ? 'gift_box'
+            : 'digital';
+
     // Crear la sesión de Stripe
     const sessionConfig = {
       payment_method_types: ['card'],
@@ -133,21 +156,52 @@ export async function POST(request) {
       line_items: stripeLineItems,
       shipping_address_collection: hasPhysical ? { allowed_countries: ['ES'] } : undefined,
       shipping_options: hasPhysical ? shippingOptionsList : undefined,
+      custom_fields: hasGiftCard ? [
+        {
+          key: "para_quien",
+          label: {
+            type: "custom",
+            custom: "¿Para quién es el regalo? (ej. Lucas, Familia Pérez)",
+          },
+          type: "text",
+          optional: true,
+        },
+        {
+          key: "de_parte_de",
+          label: {
+            type: "custom",
+            custom: "¿De parte de quién? (ej. Los abuelos Carmen y Juan)",
+          },
+          type: "text",
+          optional: true,
+        },
+      ] : undefined,
       
       metadata: {
         userId: userId || "",
         isCart: "true",
-        productId: "cart_" + Date.now(),
-        productType: isSubscription ? 'subscription' : (hasPhysical ? 'printful_merch' : 'digital'),
+        productId: isGiftOnly ? "regala_musicabalu" : ("cart_" + Date.now()),
+        productType: isSubscription
+          ? 'subscription'
+          : isGiftOnly
+            ? 'gift'
+            : hasPhysical
+              ? 'gift_box'
+              : 'digital',
         productName: cartSummary.substring(0, 499), // Stripe tiene límite
-        deliveryOption: deliveryOption === 'murcia' 
-          ? 'Murcia (Punto acordado)' 
-          : deliveryOption === 'domicilio' 
-            ? 'Envío a domicilio' 
-            : 'Recoger en clase',
+        hasPhysical: hasPhysical ? 'true' : 'false',
+        hasGiftCard: hasGiftCard ? 'true' : 'false',
+        giftQuantity: String(giftQuantity),
+        deliveryOption: hasPhysical
+          ? (deliveryOption === 'murcia' 
+              ? 'Murcia (Punto acordado)' 
+              : deliveryOption === 'domicilio' 
+                ? 'Envío a domicilio' 
+                : 'Recoger en clase')
+          : 'Entrega digital (Email)',
       },
 
-      success_url: `${origin}/tienda/gracias?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${origin}/tienda/gracias?session_id={CHECKOUT_SESSION_ID}&type=${thanksType}`,
       cancel_url: `${origin}/tienda?openCart=true`,
     };
 
