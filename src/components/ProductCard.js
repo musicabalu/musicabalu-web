@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { CAJA_REGALO_OUT_OF_STOCK } from "@/lib/storeStatus";
 
 export default function ProductCard({ producto }) {
   const [hovered, setHovered] = useState(false);
@@ -17,6 +18,7 @@ export default function ProductCard({ producto }) {
   const isAnual = producto.id === 'sub_anual';
   const isGift = producto.id === 'regala_musicabalu';
   const isPackage = producto.id === 'paquete_regalo';
+  const isPackageUnavailable = isPackage && CAJA_REGALO_OUT_OF_STOCK;
   const isSub = producto.isSubscription;
   const alreadySubscribed = producto.hasFullAccess && isSub && !isGift && !isPackage;
 
@@ -63,6 +65,17 @@ export default function ProductCard({ producto }) {
               fontWeight: "bold",
             }}>
               ✅ Incluido en tu cuenta
+            </span>
+          ) : isPackageUnavailable ? (
+            <span style={{
+              padding: "4px 10px",
+              borderRadius: "16px",
+              backgroundColor: "#fef3c7",
+              color: "#92400e",
+              fontSize: "0.78rem",
+              fontWeight: "bold",
+            }}>
+              ⏳ Temporalmente sin existencias
             </span>
           ) : isPackage ? (
             <span style={{
@@ -295,16 +308,18 @@ export default function ProductCard({ producto }) {
                 fontWeight: "bold",
                 borderRadius: "24px",
                 fontSize: "0.92rem",
-                background: isPackage 
-                  ? "linear-gradient(135deg, #e11d48 0%, #be123c 100%)" 
-                  : isGift 
-                    ? "linear-gradient(135deg, #ec4899 0%, #db2777 100%)" 
-                    : undefined,
-                color: (isGift || isPackage) ? "#fff" : undefined,
+                background: isPackageUnavailable
+                  ? "#cbd5e1"
+                  : isPackage 
+                    ? "linear-gradient(135deg, #e11d48 0%, #be123c 100%)" 
+                    : isGift 
+                      ? "linear-gradient(135deg, #ec4899 0%, #db2777 100%)" 
+                      : undefined,
+                color: isPackageUnavailable ? "#475569" : (isGift || isPackage) ? "#fff" : undefined,
                 border: (isGift || isPackage) ? "none" : undefined,
               }}
             >
-              {alreadySubscribed ? "Ir a la Biblioteca 🎵" : isPackage ? "Ver la Caja de Regalo 🎁 →" : isGift ? "Regalar Suscripción 🎁 →" : "Ver detalles →"}
+              {alreadySubscribed ? "Ir a la Biblioteca 🎵" : isPackageUnavailable ? "Temporalmente sin existencias" : isPackage ? "Ver la Caja de Regalo 🎁 →" : isGift ? "Regalar Suscripción 🎁 →" : "Ver detalles →"}
             </span>
           </div>
         </div>

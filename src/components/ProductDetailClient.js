@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
+import { CAJA_REGALO_OUT_OF_STOCK } from "@/lib/storeStatus";
 
 export default function ProductDetailClient({ product }) {
   const { addToCart } = useCart();
@@ -22,6 +23,7 @@ export default function ProductDetailClient({ product }) {
   const isAnual = product.id === 'sub_anual';
   const isGift = product.id === 'regala_musicabalu' || product.type === 'gift';
   const isPackage = product.id === 'paquete_regalo' || product.type === 'gift_box';
+  const isPackageUnavailable = isPackage && CAJA_REGALO_OUT_OF_STOCK;
   const isSub = product.type === "subscription";
   const alreadySubscribed = product.hasFullAccess && isSub && !isGift && !isPackage;
 
@@ -296,10 +298,12 @@ export default function ProductDetailClient({ product }) {
                 <p style={{ margin: "6px 0 0", color: "#e11d48", fontWeight: "bold", fontSize: "0.95rem" }}>
                   🎁 Pago único sin suscripciones obligatorias ni renovaciones.
                 </p>
-                <div style={{ display: "flex", flexDirection: "column", gap: "6px", marginTop: "10px", fontSize: "0.88rem", color: "#64748b" }}>
-                  <span>📍 <strong>¿Vives en Murcia?</strong> Escríbenos para acordar un punto de recogida.</span>
-                  <span>🚚 <strong>Envío a domicilio:</strong> Toda España peninsular (+4,90 €).</span>
-                </div>
+                {!isPackageUnavailable && (
+                  <div style={{ display: "flex", flexDirection: "column", gap: "6px", marginTop: "10px", fontSize: "0.88rem", color: "#64748b" }}>
+                    <span>📍 <strong>¿Vives en Murcia?</strong> Escríbenos para acordar un punto de recogida.</span>
+                    <span>🚚 <strong>Envío a domicilio:</strong> Toda España peninsular (+4,90 €).</span>
+                  </div>
+                )}
               </div>
             ) : isGift ? (
               <div>
@@ -365,47 +369,84 @@ export default function ProductDetailClient({ product }) {
             </div>
           ) : isPackage ? (
             <div style={{ marginBottom: "25px" }}>
-              <button 
-                onClick={() => addToCart(product, 1, {})}
-                className="btn btn-primary"
-                style={{
-                  width: "100%",
-                  padding: "16px",
-                  fontSize: "1.2rem",
-                  fontWeight: "800",
-                  borderRadius: "30px",
-                  background: "linear-gradient(135deg, #e11d48 0%, #be123c 100%)",
-                  color: "#fff",
-                  border: "none",
-                  cursor: "pointer",
-                  boxShadow: "0 4px 18px rgba(225, 29, 72, 0.35)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "10px"
-                }}
-              >
-                <span>Añadir al carrito · 29,90 € 🎁</span>
-              </button>
-              <div style={{
-                marginTop: "12px",
-                padding: "12px 14px",
-                backgroundColor: "#f8fafc",
-                borderRadius: "12px",
-                border: "1px solid #e2e8f0",
-                fontSize: "0.82rem",
-                color: "#475569",
-                lineHeight: "1.45"
-              }}>
-                <strong style={{ color: "#0f172a", display: "block", marginBottom: "4px" }}>
-                  📦 Opciones de entrega (a elegir en el carrito o en el pago):
-                </strong>
-                <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  <span>• <strong>Recoger en clase (0 €):</strong> Para familias presenciales. Te la entregamos directamente en mano en tu próxima sesión (no hace falta ni que nos escribas).</span>
-                  <span>• <strong>Murcia · Punto acordado (0 €):</strong> Por favor, escribe a <a href="mailto:hola@musicabalu.com" style={{ color: "#00B2E3", fontWeight: "bold" }}>hola@musicabalu.com</a> o al WhatsApp <a href="https://wa.me/34633715302" target="_blank" rel="noopener noreferrer" style={{ color: "#00B2E3", fontWeight: "bold" }}>633 715 302</a> para acordar un punto de recogida antes de realizar tu compra.</span>
-                  <span>• <strong>Envío a domicilio (+4,90 €):</strong> Toda España peninsular (gratis a partir de 55 €).</span>
+              {isPackageUnavailable ? (
+                <div style={{
+                  backgroundColor: "#fffbeb",
+                  border: "2px solid #fcd34d",
+                  borderRadius: "18px",
+                  padding: "20px 22px",
+                  textAlign: "center",
+                  marginBottom: "14px"
+                }}>
+                  <div style={{ fontSize: "1.15rem", fontWeight: "800", color: "#92400e", marginBottom: "6px", fontFamily: "var(--font-heading)" }}>
+                    ⏳ Temporalmente sin existencias
+                  </div>
+                  <p style={{ margin: "0 0 14px", fontSize: "0.92rem", color: "#78350f", lineHeight: "1.5" }}>
+                    La Caja Regalo física no está disponible en estos momentos y volverá a estar a la venta muy pronto.
+                  </p>
+                  <button
+                    type="button"
+                    disabled
+                    style={{
+                      width: "100%",
+                      padding: "14px",
+                      fontSize: "1.05rem",
+                      fontWeight: "800",
+                      borderRadius: "30px",
+                      backgroundColor: "#cbd5e1",
+                      color: "#475569",
+                      border: "none",
+                      cursor: "not-allowed",
+                    }}
+                  >
+                    Temporalmente sin existencias
+                  </button>
                 </div>
-              </div>
+              ) : (
+                <>
+                  <button 
+                    onClick={() => addToCart(product, 1, {})}
+                    className="btn btn-primary"
+                    style={{
+                      width: "100%",
+                      padding: "16px",
+                      fontSize: "1.2rem",
+                      fontWeight: "800",
+                      borderRadius: "30px",
+                      background: "linear-gradient(135deg, #e11d48 0%, #be123c 100%)",
+                      color: "#fff",
+                      border: "none",
+                      cursor: "pointer",
+                      boxShadow: "0 4px 18px rgba(225, 29, 72, 0.35)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "10px"
+                    }}
+                  >
+                    <span>Añadir al carrito · 29,90 € 🎁</span>
+                  </button>
+                  <div style={{
+                    marginTop: "12px",
+                    padding: "12px 14px",
+                    backgroundColor: "#f8fafc",
+                    borderRadius: "12px",
+                    border: "1px solid #e2e8f0",
+                    fontSize: "0.82rem",
+                    color: "#475569",
+                    lineHeight: "1.45"
+                  }}>
+                    <strong style={{ color: "#0f172a", display: "block", marginBottom: "4px" }}>
+                      📦 Opciones de entrega (a elegir en el carrito o en el pago):
+                    </strong>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                      <span>• <strong>Recoger en clase (0 €):</strong> Para familias presenciales. Te la entregamos directamente en mano en tu próxima sesión (no hace falta ni que nos escribas).</span>
+                      <span>• <strong>Murcia · Punto acordado (0 €):</strong> Por favor, escribe a <a href="mailto:hola@musicabalu.com" style={{ color: "#00B2E3", fontWeight: "bold" }}>hola@musicabalu.com</a> o al WhatsApp <a href="https://wa.me/34633715302" target="_blank" rel="noopener noreferrer" style={{ color: "#00B2E3", fontWeight: "bold" }}>633 715 302</a> para acordar un punto de recogida antes de realizar tu compra.</span>
+                      <span>• <strong>Envío a domicilio (+4,90 €):</strong> Toda España peninsular (gratis a partir de 55 €).</span>
+                    </div>
+                  </div>
+                </>
+              )}
 
               {/* Sugerencia Cross-sell: Regala Musicabalú */}
               <div style={{

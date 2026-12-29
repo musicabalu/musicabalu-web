@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth/next';
 import { authOptions } from '../auth/[...nextauth]/route';
 import { PrismaClient } from '@prisma/client';
 import Stripe from 'stripe';
+import { CAJA_REGALO_OUT_OF_STOCK } from '@/lib/storeStatus';
 
 const prisma = new PrismaClient();
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
@@ -48,6 +49,13 @@ export async function POST(request) {
       )
       .reduce((acc, item) => acc + (Number(item.quantity) || 1), 0);
     const isGiftOnly = hasGiftCard && !hasPhysical && !isSubscription;
+
+    if (CAJA_REGALO_OUT_OF_STOCK && hasPhysical) {
+      return NextResponse.json(
+        { error: 'La Caja Regalo física se encuentra temporalmente sin existencias. Retírala del carrito para continuar.' },
+        { status: 400 }
+      );
+    }
 
     // Mapear productos del carrito a line_items de Stripe
     const line_items = items.map(item => {

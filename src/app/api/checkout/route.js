@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth/next';
 import { authOptions } from '../auth/[...nextauth]/route';
 import { PrismaClient } from '@prisma/client';
 import Stripe from 'stripe';
+import { CAJA_REGALO_OUT_OF_STOCK } from '@/lib/storeStatus';
 
 const prisma = new PrismaClient();
 // Como el usuario aún no nos ha dado la clave, usamos una dummy key para que no falle en compilación.
@@ -26,6 +27,13 @@ export async function POST(request) {
 
     if (!product) {
       return NextResponse.json({ error: 'Producto no encontrado' }, { status: 404 });
+    }
+
+    if (CAJA_REGALO_OUT_OF_STOCK && (product.id === 'paquete_regalo' || product.type === 'gift_box')) {
+      return NextResponse.json(
+        { error: 'La Caja Regalo física se encuentra temporalmente sin existencias.' },
+        { status: 400 }
+      );
     }
 
     // 3. Configurar parámetros según el tipo de producto
