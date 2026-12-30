@@ -232,6 +232,13 @@ export default async function AdminDashboard() {
             border: null,
           },
           {
+            title: "Repertorio y Calendario",
+            href: "/admin/repertorio",
+            icon: "🎼",
+            desc: "Canciones, recitados, modos, métricas y calendario 26/27",
+            border: "2px solid #F4436C",
+          },
+          {
             title: "Suscriptores Comunidad",
             href: "/admin/suscriptores",
             icon: "⭐",
