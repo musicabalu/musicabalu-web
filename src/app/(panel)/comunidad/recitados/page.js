@@ -11,7 +11,7 @@ const prisma = new PrismaClient();
 export const dynamic = 'force-dynamic';
 
 export default async function RecitadosPage() {
-  const FREE_RECITADOS = ["Chiqui Pan", "Cuando te diga"];
+  const FREE_RECITADOS = ["Chiqui Pan", "Cuando te diga", "Chucu va", "Limpito el lugar"];
   
   const session = await getServerSession(authOptions);
   

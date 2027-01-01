@@ -11,7 +11,7 @@ const prisma = new PrismaClient();
 export const dynamic = 'force-dynamic';
 
 export default async function CancionesPage() {
-  const FREE_CANCIONES = ["Cumbia Balú", "Duérmete"];
+  const FREE_CANCIONES = ["Cumbia Balú", "Duérmete", "Bota la pelota", "El corro especial"];
   
   const session = await getServerSession(authOptions);
   

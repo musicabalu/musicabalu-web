@@ -7,8 +7,19 @@ import AudioPlayer from '@/components/AudioPlayer';
 export default function AudioList({ tracks, hasFullAccess, freeTitles = [] }) {
   const [currentIndex, setCurrentIndex] = useState(null);
 
+  const isTrackLocked = (track, index) =>
+    !hasFullAccess && (freeTitles.length > 0 ? !freeTitles.includes(track.title) : index >= 2);
+
+  // Para usuarios gratuitos, mostrar primero las pistas desbloqueadas para que las encuentren al instante
+  const orderedTracks = hasFullAccess
+    ? tracks
+    : [
+        ...tracks.filter((t, i) => !isTrackLocked(t, i)),
+        ...tracks.filter((t, i) => isTrackLocked(t, i)),
+      ];
+
   const handlePlayPause = (index) => {
-    const isLocked = !hasFullAccess && (freeTitles.length > 0 ? !freeTitles.includes(tracks[index].title) : index >= 2);
+    const isLocked = isTrackLocked(orderedTracks[index], index);
     if (isLocked) {
       alert("Para escuchar esta pista necesitas estar matriculado o suscribirte a La Comunidad.");
       return;
@@ -16,10 +27,10 @@ export default function AudioList({ tracks, hasFullAccess, freeTitles = [] }) {
     setCurrentIndex(index);
     
     // Registrar actividad
-    if (tracks[index]) {
-      const logDetails = tracks[index].type === 'Karaoke'
-        ? `Karaoke: ${tracks[index].title}`
-        : tracks[index].title;
+    if (orderedTracks[index]) {
+      const logDetails = orderedTracks[index].type === 'Karaoke'
+        ? `Karaoke: ${orderedTracks[index].title}`
+        : orderedTracks[index].title;
       fetch('/api/activity', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -29,24 +40,24 @@ export default function AudioList({ tracks, hasFullAccess, freeTitles = [] }) {
   };
 
   const handleNext = () => {
-    if (currentIndex !== null && tracks.length > 0) {
-      let nextIndex = (currentIndex + 1) % tracks.length;
-      const isNextLocked = !hasFullAccess && (freeTitles.length > 0 ? !freeTitles.includes(tracks[nextIndex].title) : nextIndex >= 2);
+    if (currentIndex !== null && orderedTracks.length > 0) {
+      let nextIndex = (currentIndex + 1) % orderedTracks.length;
+      const isNextLocked = isTrackLocked(orderedTracks[nextIndex], nextIndex);
       if (isNextLocked) {
-        nextIndex = tracks.findIndex((t, i) => hasFullAccess || (freeTitles.length > 0 ? freeTitles.includes(t.title) : i < 2));
+        nextIndex = orderedTracks.findIndex((t, i) => !isTrackLocked(t, i));
       }
       setCurrentIndex(nextIndex);
     }
   };
 
   const handlePrev = () => {
-    if (currentIndex !== null && tracks.length > 0) {
-      let prevIndex = (currentIndex - 1 + tracks.length) % tracks.length;
-      const isPrevLocked = !hasFullAccess && (freeTitles.length > 0 ? !freeTitles.includes(tracks[prevIndex].title) : prevIndex >= 2);
+    if (currentIndex !== null && orderedTracks.length > 0) {
+      let prevIndex = (currentIndex - 1 + orderedTracks.length) % orderedTracks.length;
+      const isPrevLocked = isTrackLocked(orderedTracks[prevIndex], prevIndex);
       if (isPrevLocked) {
         // Encontrar el último desbloqueado
-        for (let i = tracks.length - 1; i >= 0; i--) {
-          if (hasFullAccess || (freeTitles.length > 0 ? freeTitles.includes(tracks[i].title) : i < 2)) {
+        for (let i = orderedTracks.length - 1; i >= 0; i--) {
+          if (!isTrackLocked(orderedTracks[i], i)) {
             prevIndex = i;
             break;
           }
@@ -85,8 +96,8 @@ export default function AudioList({ tracks, hasFullAccess, freeTitles = [] }) {
         gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', 
         gap: '15px' 
       }}>
-        {tracks.map((track, index) => {
-          const isLocked = !hasFullAccess && (freeTitles.length > 0 ? !freeTitles.includes(track.title) : index >= 2);
+        {orderedTracks.map((track, index) => {
+          const isLocked = isTrackLocked(track, index);
           const isActive = currentIndex === index;
 
           return (
@@ -138,10 +149,10 @@ export default function AudioList({ tracks, hasFullAccess, freeTitles = [] }) {
         })}
       </div>
 
-      {currentIndex !== null && tracks[currentIndex] && (
+      {currentIndex !== null && orderedTracks[currentIndex] && (
         <AudioPlayer 
-          src={`/${tracks[currentIndex].url}`} 
-          title={tracks[currentIndex].title} 
+          src={`/${orderedTracks[currentIndex].url}`} 
+          title={orderedTracks[currentIndex].title} 
           onClose={() => setCurrentIndex(null)}
           onNext={handleNext}
           onPrev={handlePrev}

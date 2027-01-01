@@ -11,7 +11,7 @@ const prisma = new PrismaClient();
 export const dynamic = 'force-dynamic';
 
 export default async function KaraokesPage() {
-  const FREE_KARAOKES = ["El sol baila contento"];
+  const FREE_KARAOKES = ["El sol baila contento", "La ranita quiere cantar"];
 
   const session = await getServerSession(authOptions);
 
