@@ -120,7 +120,7 @@ export const DEFAULT_REPERTORIO_DATA = {
     { id: 'r-17', titulo: 'Marcha', metrica: 'doble', letra: 'cl', comunidad: true, formaciones: true, gratuito: false, estado: 'publicada', fechaPrevista: '', notas: '' },
 
     // ── YA GRABADOS EN FORMACIONES / PRÓXIMOS PARA COMUNIDAD (8) ──
-    { id: 'r-18', titulo: 'Limpito el lugar', metrica: 'irregular par', letra: 'cl', comunidad: false, formaciones: true, gratuito: false, estado: 'grabada', fechaPrevista: '', notas: 'Ya grabado en Formaciones · Listo para subir a Comunidad' },
+    { id: 'r-18', titulo: 'Limpito el lugar', metrica: 'irregular par', letra: 'cl', comunidad: true, formaciones: true, gratuito: false, estado: 'publicada', fechaPrevista: '2027-01-01', notas: '' },
     { id: 'r-19', titulo: 'Voy caminando', metrica: 'irregular impar', letra: 'cl', comunidad: false, formaciones: true, gratuito: false, estado: 'grabada', fechaPrevista: '', notas: 'Ya grabado en Formaciones · Listo para subir a Comunidad' },
     { id: 'r-20', titulo: 'Pico y pala', metrica: 'triple', letra: 'cl', comunidad: false, formaciones: true, gratuito: false, estado: 'grabada', fechaPrevista: '', notas: 'Ya grabado en Formaciones' },
     { id: 'r-21', titulo: 'El lobo y la loba', metrica: 'triple', letra: 'cl', comunidad: false, formaciones: true, gratuito: false, estado: 'grabada', fechaPrevista: '', notas: 'Ya grabado en Formaciones' },
